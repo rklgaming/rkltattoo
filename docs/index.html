@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RKL Tattoo Studio - Guide</title>
+<meta name="description" content="RKL Tattoo Studio for FiveM: draw and upload tattoos in game, tattoo artists with grades and salaries, shop design, outside stations. Step-by-step guide.">
+<link rel="stylesheet" href="assets/guide.css">
+</head>
+<body>
+<script src="assets/icons.js"></script>
+
+<button class="btn sm" id="navBtn" aria-label="Menu">&#9776; Menu</button>
+<nav id="nav">
+    <a class="brand" href="#home"><svg><use href="#swallow"/></svg><span><b>Tattoo Studio</b><small>RKL Scripts &middot; guide</small></span></a>
+    <div class="group">Start</div>
+    <a class="n" href="#home"><svg class="i"><use href="#f-flash"/></svg>Overview</a>
+    <a class="n" href="#install"><svg class="i"><use href="#i-down"/></svg>Install</a>
+    <a class="n" href="#commands"><svg class="i"><use href="#i-text"/></svg>Commands</a>
+    <div class="group">The studio</div>
+    <a class="n" href="#roles"><svg class="i"><use href="#i-hand"/></svg>Artists &amp; grades</a>
+    <a class="n" href="#session"><svg class="i"><use href="#f-chair"/></svg>A tattoo session</a>
+    <a class="n" href="#studio"><svg class="i"><use href="#i-brush"/></svg>The drawing studio</a>
+    <a class="n" href="#body"><svg class="i"><use href="#z-torso"/></svg>Body parts</a>
+    <a class="n" href="#pictures"><svg class="i"><use href="#i-image"/></svg>Pictures &amp; library</a>
+    <a class="n" href="#sharp"><svg class="i"><use href="#i-eye"/></svg>Sharpness</a>
+    <div class="group">The place</div>
+    <a class="n" href="#design"><svg class="i"><use href="#i-move"/></svg>Design the shop</a>
+    <a class="n" href="#station"><svg class="i"><use href="#f-cart"/></svg>Outside station</a>
+    <a class="n" href="#sit"><svg class="i"><use href="#f-bed"/></svg>Sit &amp; lie down</a>
+    <div class="group">Owners</div>
+    <a class="n" href="#admin"><svg class="i"><use href="#i-edit"/></svg>Admin panel</a>
+    <a class="n" href="#config"><svg class="i"><use href="#i-turn"/></svg>Settings file</a>
+    <a class="n" href="#help"><svg class="i"><use href="#i-erase"/></svg>Problems &amp; fixes</a>
+    <a class="n" href="#changelog"><svg class="i"><use href="#i-redo"/></svg>What's new</a>
+</nav>
+
+<main>
+<!-- ================================================================== OVERVIEW -->
+<section id="home">
+    <div class="hero">
+        <div>
+            <span class="tag red kick">FiveM &middot; ESX &middot; QBCore &middot; Qbox &middot; standalone</span>
+            <h1>RKL Tattoo Studio</h1>
+            <p>Real tattoo artists on your server. They <b>draw tattoos by hand</b> or put <b>uploaded pictures</b> on any body part,
+               the customer <b>sits or lies in the chair</b> and watches the tattoo appear, pays, and <b>every player sees it</b>.</p>
+            <p class="dim">Artists, grades, salaries and the studio money are run in game. Studios, furniture and outside stations are placed in game.
+               No coding needed.</p>
+            <div class="row">
+                <a class="btn red" id="buyBtn" href="#install">Get it on Tebex</a>
+                <a class="btn" href="#install">How to install</a>
+                <a class="btn" href="#help">Problems &amp; fixes</a>
+            </div>
+        </div>
+        <img class="shot" src="img/studio.webp" alt="The drawing studio: a customer, the canvas, layers and the picture library" loading="eager">
+    </div>
+    <div class="feat">
+        <div class="card"><svg><use href="#i-brush"/></svg><div><b>Draw in game</b><span>Brushes, text with banners, layers, 15 inks, mirror, undo. The canvas goes all the way round the body part.</span></div></div>
+        <div class="card"><svg><use href="#i-image"/></svg><div><b>Upload pictures</b><span>File, drag &amp; drop, Ctrl+V or a link. Looks: ink, black &amp; grey, line art, stencil. A shared studio library.</span></div></div>
+        <div class="card"><svg><use href="#f-chair"/></svg><div><b>A real scene</b><span>The customer sits or lies, the artist works with the machine in hand. Everybody around sees it.</span></div></div>
+        <div class="card"><svg><use href="#i-hand"/></svg><div><b>A job without the job</b><span><code>/settattoo</code> makes someone an artist; they keep their normal job. Grades, salaries, studio money.</span></div></div>
+        <div class="card"><svg><use href="#f-cart"/></svg><div><b>Tattoo anywhere</b><span>Place up to 3 chairs and 2 beds outside, piece by piece. Each piece shows for everybody right away.</span></div></div>
+        <div class="card"><svg><use href="#i-move"/></svg><div><b>Design the shop</b><span>Place chairs, beds, carts, stools, lamps, signs and flash walls with a mouse gizmo, like a 3D editor.</span></div></div>
+        <div class="card"><svg><use href="#z-larm"/></svg><div><b>Tattoo yourself</b><span>Only where you can see (arms, leg fronts) while an artist is on duty; anywhere when nobody is.</span></div></div>
+        <div class="card"><svg><use href="#f-bed"/></svg><div><b>The game's own shops</b><span>The chair and bed of the 6 vanilla tattoo shops work out of the box. Target or press E.</span></div></div>
+    </div>
+</section>
+
+<!-- ================================================================== INSTALL -->
+<section id="install" class="win">
+    <svg class="cn tl"><use href="#corner"/></svg><svg class="cn tr"><use href="#corner"/></svg>
+    <div class="win-head"><svg class="sw"><use href="#swallow"/></svg><h2>Install</h2><span class="sub">tick the steps as you go</span></div>
+    <div class="win-body">
+        <div class="progress"><i id="instBar"></i></div>
+        <ol class="steps" id="instSteps">
+            <li data-k="dl"><div class="num"><span>1</span></div><div><b>Download the script</b><p>From the RKL Scripts store on Tebex. This page and GitHub only hold the guide, not the script.</p></div></li>
+            <li data-k="drop"><div class="num"><span>2</span></div><div><b>Put the folder in your resources</b><p>The folder is called <code>rkltattoo</code>. Needs <code>oxmysql</code>. ESX, QBCore and Qbox are found by themselves; nothing = standalone.</p></div></li>
+            <li data-k="cfg"><div class="num"><span>3</span></div><div><b>Start it after your framework</b><p>In <code>server.cfg</code>, after oxmysql and your framework:</p><pre>ensure rkltattoo</pre></div></li>
+            <li data-k="restart"><div class="num"><span>4</span></div><div><b>Restart the whole server and join</b><p>The first start makes the database tables and the grades by itself. The tattoo slots and props are streamed files, so restart the server (not only the resource).</p></div></li>
+            <li data-k="artist"><div class="num"><span>5</span></div><div><b>Make yourself the studio owner</b><p>In game as an admin (1 = your server id, 4 = Studio Owner). In the server console, leave out the <code>/</code>.</p><pre>/settattoo 1 4</pre></div></li>
+            <li data-k="calib"><div class="num"><span>6</span></div><div><b>Optional: check a tattoo and the studio</b><p>Draw a small tattoo on yourself (<code>/selftattoo</code>). If it sits wrong, <code>/tattooadmin</code> &gt; Calibrate. Add your studio where you stand: <code>/tattooadmin</code> &gt; Studios.</p></div></li>
+        </ol>
+        <p class="note"><b>Admins</b> are your framework's admins (ESX owner / admin / superadmin, QBCore + Qbox god / admin). Any framework: <code>add_ace group.admin rkltattoo.admin allow</code>.</p>
+    </div>
+</section>
+
+<!-- ================================================================== COMMANDS -->
+<section id="commands" class="win">
+    <svg class="cn tl"><use href="#corner"/></svg><svg class="cn tr"><use href="#corner"/></svg>
+    <div class="win-head"><svg class="sw"><use href="#swallow"/></svg><h2>Commands</h2><span class="sub">search or pick who you are</span></div>
+    <div class="win-body">
+        <div class="finder">
+            <input class="inp" id="cmdQ" type="search" placeholder="Search: station, debug, grade ...">
+            <div class="row" id="cmdWho"></div>
+        </div>
+        <table><thead><tr><th>Command</th><th>Who</th><th>What it does</th></tr></thead><tbody id="cmdList"></tbody></table>
+        <div class="grid g2" style="margin-top:1.2rem;align-items:center">
+            <img class="shot" src="img/hub.webp" alt="The /tattoo menu" loading="lazy" style="max-width:24rem;justify-self:center">
+            <div class="card"><h3><svg><use href="#f-flash"/></svg>The /tattoo menu</h3><p>Everything an artist needs in one place: on / off duty, a new session with the customers next to you (with the starting price), tattoo yourself, design the shop, the outside station, management and admin. What you see depends on your grade.</p></div>
+        </div>
+    </div>
+</section>
+
+<!-- ================================================================== ROLES -->
+<section id="roles" class="win">
+    <svg class="cn tl"><use href="#corner"/></svg><svg class="cn tr"><use href="#corner"/></svg>
+    <div class="win-head"><svg class="sw"><use href="#swallow"/></svg><h2>Artists &amp; grades</h2><span class="sub">click a grade or a permission</span></div>
+    <div class="win-body">
+        <p class="lead">Artists are on the script's <b>own artist list</b>: <code>/settattoo [id] [grade]</code> or <b>Hire</b> in the management menu.
+           They <b>keep their normal job</b> (police, ambulance ...). Prefer a real framework job? Set <code>Config.Job.Mode = 'framework'</code>.</p>
+        <div class="grid g2" style="margin-top:1.2rem">
+            <div>
+                <table class="matrix"><thead><tr><th>Grade</th><th>Salary</th><th class="c" colspan="9">What they may do</th></tr></thead><tbody id="gradeRows"></tbody></table>
+                <p class="faint">The default grades. The studio owner renames them, adds more and changes salaries and permissions in game (Management &gt; Grades &amp; salary).</p>
+            </div>
+            <div>
+                <div class="card permhelp" id="permHelp"><h3><svg><use href="#i-hand"/></svg>Pick a grade</h3><p>Click a row to see what that grade can do.</p></div>
+                <img class="shot" src="img/boss.webp" alt="Studio management: staff, grades and salary, studio funds, sales" style="margin-top:1rem" loading="lazy">
+                <p class="cap">Management: staff, grades &amp; salary, the studio money and every sale.</p>
+            </div>
+        </div>
+        <div class="grid g3" style="margin-top:1.2rem">
+            <div class="card"><h3><svg><use href="#i-light"/></svg>On duty</h3><p>Artists go on / off duty in <code>/tattoo</code> (or E in a studio). Only on-duty artists count as "an artist is online" for the self-tattoo rule.</p></div>
+            <div class="card"><h3><svg><use href="#i-plus"/></svg>Money</h3><p>The artist keeps 30% of every tattoo (admin setting), the rest goes into the studio funds. Salaries: normal paycheck, from the studio funds, or paid by the script.</p></div>
+            <div class="card"><h3><svg><use href="#i-hand"/></svg>Calling an artist</h3><p>Customers press E in a studio to call every artist on duty.</p></div>
+        </div>
+    </div>
+</section>
+
+<!-- ================================================================== SESSION -->
+<section id="session" class="win">
+    <svg class="cn tl"><use href="#corner"/></svg><svg class="cn tr"><use href="#corner"/></svg>
+    <div class="win-head"><svg class="sw"><use href="#swallow"/></svg><h2>A tattoo session</h2><span class="sub">click the steps</span></div>
+    <div class="win-body">
+        <div class="flow" id="flowBtns"></div>
+        <div class="flowview">
+            <div><div class="who" id="flowWho"></div><h3 id="flowT"></h3><p id="flowD" class="lead"></p>
+                <div class="row" style="margin-top:.8rem"><button class="btn sm" id="flowPrev">&larr; Back</button><button class="btn sm red" id="flowNext">Next &rarr;</button></div></div>
+            <div id="flowPic"></div>
+        </div>
+        <p class="note"><b>Admins</b> can edit anybody's tattoos without asking or paying: <code>/tattooadmin</code> &gt; Players &gt; Edit.</p>
+    </div>
+</section>
+
+<!-- ================================================================== STUDIO -->
+<section id="studio" class="win">
+    <svg class="cn tl"><use href="#corner"/></svg><svg class="cn tr"><use href="#corner"/></svg>
+    <div class="win-head"><svg class="sw"><use href="#swallow"/></svg><h2>The drawing studio</h2><span class="sub">click the red dots</span></div>
+    <div class="win-body">
+        <div class="spots" id="spots"><img class="shot" src="img/studio.webp" alt="The drawing studio" loading="lazy"></div>
+        <div class="spotinfo" id="spotInfo"><div class="num">?</div><div><b>Click a red dot</b><div class="dim">Each part of the studio is explained here.</div></div></div>
+        <div class="grid g3" style="margin-top:1.4rem">
+            <div class="card"><h3><svg><use href="#i-text"/></svg>Text &amp; banners</h3><p>14 fonts (script, old English, typewriter ...), bold, italic, outline, and an <b>Arc</b> slider for curved banner text.</p></div>
+            <div class="card"><h3><svg><use href="#i-undo"/></svg>Undo / redo</h3><p><kbd>Ctrl</kbd>+<kbd>Z</kbd> / <kbd>Ctrl</kbd>+<kbd>Y</kbd>. Hold <kbd>Space</kbd> to scroll around the body. <kbd>Tab</kbd> hides the panel to watch the scene.</p></div>
+            <div class="card"><h3><svg><use href="#i-shirt"/></svg>Finish</h3><p>Fresh &amp; sharp, healed, or old &amp; faded. <b>Clear part</b> = laser removal of that body part.</p></div>
+        </div>
+    </div>
+</section>
+
+<!-- ================================================================== BODY -->
+<section id="body" class="win">
+    <svg class="cn tl"><use href="#corner"/></svg><svg class="cn tr"><use href="#corner"/></svg>
+    <div class="win-head"><svg class="sw"><use href="#swallow"/></svg><h2>Body parts</h2><span class="sub">click the body</span></div>
+    <div class="win-body">
+        <div class="body">
+            <svg class="fig" id="fig" viewBox="0 0 220 440" aria-label="Body parts">
+                <defs><pattern id="halfReach" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" fill="#c99a7a"/><rect width="5" height="10" fill="#3a8f7f"/></pattern></defs>
+                <path class="z" data-z="head" d="M110 8c18 0 30 14 30 32 0 14-7 25-16 30v12h-28v-12c-9-5-16-16-16-30 0-18 12-32 30-32z"/>
+                <path class="z" data-z="torso" d="M72 90c10-6 22-8 38-8s28 2 38 8l8 50-6 58c-2 18-4 32-6 44H78c-2-12-4-26-6-44l-6-58z"/>
+                <path class="z" data-z="rarm" d="M70 92c-14 4-22 14-24 30l-8 66-6 50-4 28c-2 10 2 16 10 16 6 0 9-6 10-14l6-28 10-48 12-56z"/>
+                <path class="z" data-z="larm" d="M150 92c14 4 22 14 24 30l8 66 6 50 4 28c2 10-2 16-10 16-6 0-9-6-10-14l-6-28-10-48-12-56z"/>
+                <path class="z" data-z="rleg" d="M78 246h31v84l-3 64 2 26c0 8-4 12-12 12H80c-6 0-8-6-6-12l4-26-4-64z"/>
+                <path class="z" data-z="lleg" d="M111 246h31l4 84-4 64 4 26c2 6 0 12-6 12h-16c-8 0-12-4-12-12l2-26-3-64z"/>
+            </svg>
+            <div>
+                <div class="zbtns" id="zBtns"></div>
+                <div class="zinfo card" id="zInfo"><h3><svg><use href="#z-torso"/></svg>Pick a body part</h3><p>Every body part is one canvas that goes <b>all the way round</b>: drag past the edge and the drawing carries on on the other side.</p></div>
+                <label class="switch" style="margin-top:1rem"><input type="checkbox" id="artistOn"><i></i>An artist is on duty (self tattoo reach)</label>
+                <p class="faint" id="reachTxt" style="margin-top:.5rem">Nobody on duty: you can tattoo yourself anywhere.</p>
+                <img class="shot" src="img/self.webp" alt="Tattooing yourself: the parts out of reach are red" loading="lazy" style="margin-top:1rem">
+                <p class="cap">Tattooing yourself while an artist is on duty: the parts you cannot reach are marked red.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================================================================== PICTURES -->
+<section id="pictures" class="win">
+    <svg class="cn tl"><use href="#corner"/></svg><svg class="cn tr"><use href="#corner"/></svg>
+    <div class="win-head"><svg class="sw"><use href="#swallow"/></svg><h2>Pictures &amp; library</h2><span class="sub">try the demos</span></div>
+    <div class="win-body">
+        <div class="grid g3">
+            <div class="card"><h3><svg><use href="#i-image"/></svg>4 ways in</h3><p><b>Upload</b> a file, <b>drag &amp; drop</b> it on the canvas, <b>Ctrl+V</b> a copied picture, or paste a <b>picture link</b>.</p></div>
+            <div class="card"><h3><svg><use href="#i-brush"/></svg>Looks</h3><p>Original colours, ink in one colour, black &amp; grey, line art, stencil, remove the white / black background.</p></div>
+            <div class="card"><h3><svg><use href="#f-flash"/></svg>Studio library</h3><p>Artists save pictures for the whole studio. Artists (and players tattooing themselves) use them; staff with the library permission manage them.</p></div>
+        </div>
+
+        <h3 style="margin:1.8rem 0 .6rem">Size, width and height</h3>
+        <p class="dim">Pick the Move tool and click a picture or text. <b style="color:#ff8d84">Red corners</b> = the whole size, <b style="color:#5fc9b6">teal side bars</b> = only the width or only the height (in game the round knob above it turns it). Try it here:</p>
+        <div class="rz" id="rz">
+            <div class="pic" id="rzPic"><svg viewBox="0 0 200 120" preserveAspectRatio="none"><rect x="6" y="6" width="188" height="108" rx="14" fill="none" stroke="#141010" stroke-width="7"/><text x="100" y="78" text-anchor="middle" font-family="Rochester, cursive" font-size="54" fill="#8e1c18" stroke="#141010" stroke-width="1.5">Forever</text></svg></div>
+        </div>
+        <div class="rzread"><span>Size <b id="rzS">100%</b></span><span>Width <b id="rzW">100%</b></span><span>Height <b id="rzH">100%</b></span><button class="btn sm" id="rzReset">Reset shape</button></div>
+        <img class="shot" src="img/resize_handles.webp" alt="In game: a picture made twice as wide and half as tall, with the Width / Height sliders" loading="lazy" style="margin-top:1rem;max-width:44rem">
+        <p class="cap">In game: the same handles, and the Size / Width / Height sliders in the layer panel.</p>
+
+        <h3 style="margin:1.8rem 0 .6rem">Library pictures for some body parts only</h3>
+        <div class="grid g2 limit">
+            <div>
+                <p class="dim">When you <b>Save to library</b> you choose where the design may go. Pick some, then switch the body part being tattooed:</p>
+                <div class="chips" id="limChips"></div>
+                <div class="row" style="margin-bottom:.9rem"><span class="dim">Tattooing now:</span><select class="inp" id="limNow"></select></div>
+                <div class="thumbs" id="limThumbs"></div>
+                <p class="faint" id="limTxt"></p>
+                <img class="shot" src="img/library_limits.webp" alt="In game: the library with ARMS / TORSO tags and greyed-out pictures" loading="lazy" style="margin-top:1rem;max-width:18rem">
+                <p class="cap">In game: tags on the pictures, greyed out when they are for another body part.</p>
+            </div>
+            <div><img class="shot" src="img/library_save.webp" alt="Save to library: name and where it may go" loading="lazy"><p class="cap">The save dialog. Staff with the library permission can change it later with the pencil on the picture.</p></div>
+        </div>
+    </div>
+</section>
+
+<!-- ================================================================== SHARPNESS -->
+<section id="sharp" class="win sharp">
+    <svg class="cn tl"><use href="#corner"/></svg><svg class="cn tr"><use href="#corner"/></svg>
+    <div class="win-head"><svg class="sw"><use href="#swallow"/></svg><h2>Sharpness</h2><span class="sub">/tattooadmin &gt; Settings</span></div>
+    <div class="win-body">
+        <p class="lead">One picture covers a <b>whole body part</b>, all the way round, so a tattoo only gets its share of it. Admins choose how sharp
+           tattoos are saved; sharper costs memory on <b>every player's PC</b> for every tattooed player near them.</p>
+        <div class="tabs" id="shTabs"></div>
+        <div class="grid g2">
+            <div><img class="shot" id="shImg" src="img/sharp_512.webp" alt="The same uploaded picture at the chosen sharpness"><p class="cap" id="shCap"></p></div>
+            <div class="card">
+                <h3><svg><use href="#i-eye"/></svg>Memory check</h3>
+                <div class="calc">
+                    <label>Tattooed players near you<input class="inp" type="number" id="cP" min="1" max="200" value="20"></label>
+                    <label>Tattooed body parts each<input class="inp" type="number" id="cZ" min="1" max="6" value="2"></label>
+                    <label>Sharpness<select class="inp" id="cS"><option value="512">Standard (512)</option><option value="1024">Sharp (1024)</option><option value="2048">Very sharp (2048)</option></select></label>
+                    <div class="out" id="cOut"></div>
+                </div>
+                <p class="faint">Old tattoos keep their sharpness until they are saved again. Drawn lines are sharp up to 1024; 2048 helps uploaded pictures and text.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================================================================== DESIGN -->
+<section id="design" class="win">
+    <svg class="cn tl"><use href="#corner"/></svg><svg class="cn tr"><use href="#corner"/></svg>
+    <div class="win-head"><svg class="sw"><use href="#swallow"/></svg><h2>Design the shop</h2><span class="sub">studio owner, managers, admins</span></div>
+    <div class="win-body">
+        <p class="lead"><code>/tattoo</code> &gt; <b>Design the shop</b>, inside your studio. Pick a piece and place it with the <b>mouse gizmo</b>: the camera goes above the piece, arrows sit on it, a card explains each step.</p>
+        <div class="tabs" id="gzTabs"></div>
+        <div class="grid g2">
+            <div><img class="shot" id="gzImg" src="img/gizmo.webp" alt="The gizmo" loading="lazy"><p class="cap" id="gzCap"></p></div>
+            <div><table><thead><tr><th>Do</th><th>What happens</th></tr></thead><tbody id="gzKeys"></tbody></table></div>
+        </div>
+        <div class="grid g2" style="margin-top:1.4rem;align-items:center">
+            <img class="shot" src="img/design.webp" alt="Design the shop: pick a piece" loading="lazy" style="max-width:18rem;justify-self:center">
+            <div class="card"><h3><svg><use href="#i-move"/></svg>Pick a piece</h3><p>Tattoo chair, tattoo bed, tool cart, artist stool, work lamp, street sign, flash wall, seat spot, bed spot. <b>Move / remove</b> lets you click any placed piece to move, turn or remove it. Pieces are saved and everyone sees them; up to 40 per studio.</p></div>
+        </div>
+        <h3 style="margin:1.6rem 0 .8rem">The pieces (own 3D models)</h3>
+        <div class="props" id="props"></div>
+        <p class="note"><b>Seat spot / Bed spot</b> have no model: put them ON a chair or bed that is already part of a map (custom map shops), so customers can sit / lie there too.</p>
+    </div>
+</section>
+
+<!-- ================================================================== STATION -->
+<section id="station" class="win">
+    <svg class="cn tl"><use href="#corner"/></svg><svg class="cn tr"><use href="#corner"/></svg>
+    <div class="win-head"><svg class="sw"><use href="#swallow"/></svg><h2>Outside station</h2><span class="sub">try the planner</span></div>
+    <div class="win-body">
+        <p class="lead"><code>/tattoostation</code> (or <code>/tattoo</code> &gt; Outside station). You place it <b>by hand, piece by piece</b>, and
+           <b>each piece is out for everybody the moment you press Place</b>. Up to <b>3 chairs, 2 beds, 2 tool carts and 2 lamps</b>, all within 15 m of the first piece.</p>
+        <div class="planner" style="margin-top:1rem">
+            <div class="yard" id="yard"><div class="me" title="You"></div><div class="msg" id="yardMsg"></div></div>
+            <div>
+                <div class="pal" id="pal"></div>
+                <div class="row" style="margin-top:.7rem"><button class="btn sm" id="yUndo">&#8630; Undo last</button><button class="btn sm red" id="yPack">Pack up</button></div>
+                <p class="faint">Pick a piece, click the ground. The dashed ring = 15 m from the first piece.</p>
+            </div>
+        </div>
+        <div class="grid g2" style="margin-top:1.4rem">
+            <div><img class="shot" src="img/station.webp" alt="The outside station gizmo" loading="lazy"><p class="cap">The piece picker with counts, Place, Undo last, Done. (Browser preview: in game the real chair stands where the coloured box is.)</p></div>
+            <div class="card">
+                <h3><svg><use href="#f-cart"/></svg>Good to know</h3>
+                <p><code>/tattoostation</code> again = <b>add more</b>. <code>/tattoostation bed</code> starts with a bed.</p>
+                <p><b>Pack up</b>: <code>/tattoostation pack</code> or <code>/tattoo</code> &gt; Pack up. It also packs up when you go off duty or leave.</p>
+                <p>Customers sit / lie on it with target or E, and you start the session from there.</p>
+                <p>Admins can turn outside stations off (<code>/tattooadmin</code> &gt; Settings).</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================================================================== SIT -->
+<section id="sit" class="win">
+    <svg class="cn tl"><use href="#corner"/></svg><svg class="cn tr"><use href="#corner"/></svg>
+    <div class="win-head"><svg class="sw"><use href="#swallow"/></svg><h2>Sit &amp; lie down</h2><span class="sub">target or E</span></div>
+    <div class="win-body">
+        <div class="tabs" id="sitTabs"></div>
+        <div class="grid g2">
+            <div class="card" id="sitBox"></div>
+            <div class="card"><h3><svg><use href="#f-bed"/></svg>Poses</h3>
+                <p><b>Chair</b>: sit. <b>Bed</b>: lie face down (back tattoos) or face up, and turn round. The artist can switch the customer's pose from the studio at any time.</p>
+                <p>A customer who already sits / lies is tattooed <b>right there, in the same pose</b>. Heights are measured from the game's own data.</p></div>
+        </div>
+        <h3 style="margin:1.6rem 0 .3rem">The game's own tattoo shops work out of the box</h3>
+        <p class="dim">Their chair and bed are part of the building (no model to target), so they have fixed seat points. <code>Config.NativeSeats = false</code> turns them off.</p>
+        <table class="shops"><thead><tr><th>Shop</th><th>Seat</th><th>Where (x, y, z)</th><th></th></tr></thead><tbody id="shopRows"></tbody></table>
+    </div>
+</section>
+
+<!-- ================================================================== ADMIN -->
+<section id="admin" class="win">
+    <svg class="cn tl"><use href="#corner"/></svg><svg class="cn tr"><use href="#corner"/></svg>
+    <div class="win-head"><svg class="sw"><use href="#swallow"/></svg><h2>Admin panel</h2><span class="sub">/tattooadmin</span></div>
+    <div class="win-body">
+        <div class="tabs" id="admTabs"></div>
+        <div class="grid g2">
+            <div id="admPic"></div>
+            <div class="card" id="admTxt"></div>
+        </div>
+    </div>
+</section>
+
+<!-- ================================================================== CONFIG -->
+<section id="config" class="win">
+    <svg class="cn tl"><use href="#corner"/></svg><svg class="cn tr"><use href="#corner"/></svg>
+    <div class="win-head"><svg class="sw"><use href="#swallow"/></svg><h2>Settings file</h2><span class="sub">config.lua</span></div>
+    <div class="win-body">
+        <p class="lead">Most things are changed <b>in game</b> (admin panel, management menu) and saved in the database; that wins over the file.
+           The file is for the first start and for things you set once.</p>
+        <div class="finder"><input class="inp" id="cfgQ" type="search" placeholder="Search: price, station, target, duty ..."></div>
+        <table class="cfg"><thead><tr><th>Setting</th><th>Default</th><th>What it does</th></tr></thead><tbody id="cfgRows"></tbody></table>
+    </div>
+</section>
+
+<!-- ================================================================== HELP -->
+<section id="help" class="win wiz">
+    <svg class="cn tl"><use href="#corner"/></svg><svg class="cn tr"><use href="#corner"/></svg>
+    <div class="win-head"><svg class="sw"><use href="#swallow"/></svg><h2>Problems &amp; fixes</h2><span class="sub">answer a few questions</span></div>
+    <div class="win-body"><div id="wiz"></div></div>
+</section>
+
+<!-- ================================================================== CHANGELOG -->
+<section id="changelog" class="win">
+    <svg class="cn tl"><use href="#corner"/></svg><svg class="cn tr"><use href="#corner"/></svg>
+    <div class="win-head"><svg class="sw"><use href="#swallow"/></svg><h2>What's new</h2></div>
+    <div class="win-body"><ul class="log" id="log"></ul></div>
+</section>
+</main>
+
+<footer>RKL Tattoo Studio &middot; RKL Scripts. Pictures on this page are the script's own screens and models. Fonts: Montserrat (OFL), Rochester (Apache 2.0).</footer>
+<div id="toast"></div>
+<script src="assets/data.js"></script>
+<script src="assets/shops.js"></script>
+<script src="assets/guide.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+# This repository is the guide only. The script itself is sold on Tebex and never goes here.
+rkltattoo/
+*.lua
+stream/
+*.ytd
+*.ydr
+*.ytyp
+*.zip
+Thumbs.db
+.DS_Store

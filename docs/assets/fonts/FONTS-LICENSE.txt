@@ -1,0 +1,9 @@
+Fonts used by this guide
+
+Montserrat (montserrat.woff2, Latin subset of the variable font)
+  Copyright 2011 The Montserrat Project Authors (https://github.com/JulietaUla/Montserrat)
+  SIL Open Font License 1.1 - https://openfontlicense.org
+
+Rochester (rochester.woff2, Latin subset)
+  Copyright (c) 2010 by Font Diner, Inc DBA Sideshow
+  Apache License 2.0 - https://www.apache.org/licenses/LICENSE-2.0
