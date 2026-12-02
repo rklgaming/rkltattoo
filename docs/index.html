@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RKL Tattoo Studio - Guide</title>
-<meta name="description" content="RKL Tattoo Studio for FiveM: draw and upload tattoos in game, tattoo artists with grades and salaries, shop design, outside stations. Step-by-step guide.">
+<meta name="description" content="RKL Tattoo Studio for FiveM: draw and upload tattoos in game, the game's own tattoos with prices, studios with their own artists and rules, grades and salaries, shop design, outside stations. Step-by-step guide.">
 <link rel="stylesheet" href="assets/guide.css">
 </head>
 <body>
@@ -23,12 +23,16 @@
     <a class="n" href="#studio"><svg class="i"><use href="#i-brush"/></svg>The drawing studio</a>
     <a class="n" href="#body"><svg class="i"><use href="#z-torso"/></svg>Body parts</a>
     <a class="n" href="#pictures"><svg class="i"><use href="#i-image"/></svg>Pictures &amp; library</a>
+    <a class="n" href="#game"><svg class="i"><use href="#f-flash"/></svg>Game tattoos &amp; shop</a>
     <a class="n" href="#sharp"><svg class="i"><use href="#i-eye"/></svg>Sharpness</a>
     <div class="group">The place</div>
     <a class="n" href="#design"><svg class="i"><use href="#i-move"/></svg>Design the shop</a>
     <a class="n" href="#station"><svg class="i"><use href="#f-cart"/></svg>Outside station</a>
     <a class="n" href="#sit"><svg class="i"><use href="#f-bed"/></svg>Sit &amp; lie down</a>
     <div class="group">Owners</div>
+    <a class="n" href="#studios"><svg class="i"><use href="#f-sign"/></svg>Studios &amp; rules</a>
+    <a class="n" href="#supply"><svg class="i"><use href="#f-cart"/></svg>Machine, ink &amp; supply</a>
+    <a class="n" href="#saved"><svg class="i"><use href="#i-image"/></svg>Where tattoos are saved</a>
     <a class="n" href="#admin"><svg class="i"><use href="#i-edit"/></svg>Admin panel</a>
     <a class="n" href="#config"><svg class="i"><use href="#i-turn"/></svg>Settings file</a>
     <a class="n" href="#help"><svg class="i"><use href="#i-erase"/></svg>Problems &amp; fixes</a>
@@ -63,6 +67,9 @@
         <div class="card"><svg><use href="#i-move"/></svg><div><b>Design the shop</b><span>Place chairs, beds, carts, stools, lamps, signs and flash walls with a mouse gizmo, like a 3D editor.</span></div></div>
         <div class="card"><svg><use href="#z-larm"/></svg><div><b>Tattoo yourself</b><span>Only where you can see (arms, leg fronts) while an artist is on duty; anywhere when nobody is.</span></div></div>
         <div class="card"><svg><use href="#f-bed"/></svg><div><b>The game's own shops</b><span>The chair and bed of the 6 vanilla tattoo shops work out of the box. Target or press E.</span></div></div>
+        <div class="card"><svg><use href="#f-flash"/></svg><div><b>Game tattoos</b><span>1,187 of the game's own tattoos by body part and area, with prices, tried on with the mouse. A self-service shop when no artist is on duty.</span></div></div>
+        <div class="card"><svg><use href="#f-sign"/></svg><div><b>Every studio its own shop</b><span>Its own artists, money, sales and library, and its own rules: what it may tattoo and its prices.</span></div></div>
+        <div class="card"><svg><use href="#f-cart"/></svg><div><b>Machine &amp; ink</b><span>Custom work needs a tattoo machine and ink, bought in the studio's Tattoo Supply (ox_inventory shop).</span></div></div>
     </div>
 </section>
 
@@ -77,10 +84,12 @@
             <li data-k="drop"><div class="num"><span>2</span></div><div><b>Put the folder in your resources</b><p>The folder is called <code>rkltattoo</code>. Needs <code>oxmysql</code>. ESX, QBCore and Qbox are found by themselves; nothing = standalone.</p></div></li>
             <li data-k="cfg"><div class="num"><span>3</span></div><div><b>Start it after your framework</b><p>In <code>server.cfg</code>, after oxmysql and your framework:</p><pre>ensure rkltattoo</pre></div></li>
             <li data-k="restart"><div class="num"><span>4</span></div><div><b>Restart the whole server and join</b><p>The first start makes the database tables and the grades by itself. The tattoo slots and props are streamed files, so restart the server (not only the resource).</p></div></li>
-            <li data-k="artist"><div class="num"><span>5</span></div><div><b>Make yourself the studio owner</b><p>In game as an admin (1 = your server id, 4 = Studio Owner). In the server console, leave out the <code>/</code>.</p><pre>/settattoo 1 4</pre></div></li>
-            <li data-k="calib"><div class="num"><span>6</span></div><div><b>Optional: check a tattoo and the studio</b><p>Draw a small tattoo on yourself (<code>/selftattoo</code>). If it sits wrong, <code>/tattooadmin</code> &gt; Calibrate. Add your studio where you stand: <code>/tattooadmin</code> &gt; Studios.</p></div></li>
+            <li data-k="items"><div class="num"><span>5</span></div><div><b>Add the tattoo machine and ink to your inventory</b><p>ox_inventory: paste <code>install/ox_inventory_items.lua</code> into <code>ox_inventory/data/items.lua</code> and copy <code>install/images</code> into <code>ox_inventory/web/images</code>. ESX: <code>install/esx_items.sql</code>. QBCore / Qbox: <code>install/qb_items.lua</code>. Not wanted: <code>Config.ArtistItems = false</code>.</p></div></li>
+            <li data-k="artist"><div class="num"><span>6</span></div><div><b>Make yourself the studio owner</b><p>In game as an admin (1 = your server id, 4 = Studio Owner). In the server console, leave out the <code>/</code>.</p><pre>/settattoo 1 4</pre></div></li>
+            <li data-k="calib"><div class="num"><span>7</span></div><div><b>Optional: check a tattoo and the studio</b><p>Draw a small tattoo on yourself (<code>/selftattoo</code>). If it sits wrong, <code>/tattooadmin</code> &gt; Calibrate. Add your studio where you stand: <code>/tattooadmin</code> &gt; Studios.</p></div></li>
         </ol>
         <p class="note"><b>Admins</b> are your framework's admins (ESX owner / admin / superadmin, QBCore + Qbox god / admin). Any framework: <code>add_ace group.admin rkltattoo.admin allow</code>.</p>
+        <p class="note"><b>Updating?</b> Keep the <code>rkltattoo/saved</code> folder (the tattoo pictures) and replace the rest. See <a href="#saved">Where tattoos are saved</a>.</p>
     </div>
 </section>
 
@@ -121,8 +130,8 @@
         </div>
         <div class="grid g3" style="margin-top:1.2rem">
             <div class="card"><h3><svg><use href="#i-light"/></svg>On duty</h3><p>Artists go on / off duty in <code>/tattoo</code> (or E in a studio). Only on-duty artists count as "an artist is online" for the self-tattoo rule.</p></div>
-            <div class="card"><h3><svg><use href="#i-plus"/></svg>Money</h3><p>The artist keeps 30% of every tattoo (admin setting), the rest goes into the studio funds. Salaries: normal paycheck, from the studio funds, or paid by the script.</p></div>
-            <div class="card"><h3><svg><use href="#i-hand"/></svg>Calling an artist</h3><p>Customers press E in a studio to call every artist on duty.</p></div>
+            <div class="card"><h3><svg><use href="#i-plus"/></svg>Money</h3><p>The artist keeps 30% of every tattoo (admin setting), the rest goes into that studio's funds. Salaries: normal paycheck, from the studio's funds, or paid by the script.</p></div>
+            <div class="card"><h3><svg><use href="#i-hand"/></svg>Calling an artist</h3><p>Customers press E in a studio to call that studio's artists on duty. Nobody on duty there: the game tattoo shop opens instead.</p></div>
         </div>
     </div>
 </section>
@@ -220,6 +229,32 @@
     </div>
 </section>
 
+<!-- ================================================================== GAME TATTOOS -->
+<section id="game" class="win">
+    <svg class="cn tl"><use href="#corner"/></svg><svg class="cn tr"><use href="#corner"/></svg>
+    <div class="win-head"><svg class="sw"><use href="#swallow"/></svg><h2>Game tattoos &amp; the shop</h2><span class="sub">1,187 of the game's own tattoos</span></div>
+    <div class="win-body">
+        <p class="lead">Next to the Library, the studio panel has <b>Game tattoos</b>: every tattoo the game's own tattoo shops sell, for the customer's
+           body (male / female). Names come from each player's own game, in their language. They are saved with <b>Finish</b> together with the drawn
+           tattoos and every player sees them.</p>
+        <div class="grid g2" data-pictabs>
+            <div>
+                <div class="tabs"><button class="btn sm on" data-pic="game_shop" data-cap="The game tattoo shop: no artist on duty, the customer picks, tries on and pays.">The shop</button>
+                    <button class="btn sm" data-pic="game_panel" data-cap="In the artist's panel: the same list in the side box.">Artist's panel</button>
+                    <button class="btn sm" data-pic="admin_game" data-cap="/tattooadmin > Game tattoos: on / off, the shop, the price %, own prices per collection.">Admin</button></div>
+                <img class="shot" src="img/game_shop.webp" alt="The game tattoo shop" loading="lazy"><p class="cap">The game tattoo shop: no artist on duty, the customer picks, tries on and pays.</p>
+            </div>
+            <div class="grid">
+                <div class="card"><h3><svg><use href="#z-torso"/></svg>Tabs by body part and area</h3><p>Row 1: Torso, Head &amp; Neck, Left / Right Arm, Left / Right Leg (the camera goes there too).
+                    Row 2: All, Worn, and the game's own areas of that part: chest, stomach, back, sides &middot; face, neck &middot; shoulder, upper arm, forearm, full sleeve, hand &middot; thigh, lower leg, full leg.</p></div>
+                <div class="card"><h3><svg><use href="#i-eye"/></svg>Try it on</h3><p><b>Mouse over</b> a tattoo = it shows on the body (in an artist session the customer sees it on their own body too). <b>Click</b> = add / take off. <b>Clear part</b> also takes the game tattoos off that part.</p></div>
+                <div class="card"><h3><svg><use href="#i-plus"/></svg>A price on every tattoo</h3><p>A share of the game's own shop price (10% by default, rounded to $10, never below $50), or an own price for a whole collection. Each studio can use its own %. Taking a game tattoo off is free.</p></div>
+                <div class="card"><h3><svg><use href="#f-chair"/></svg>The shop: no artist on duty</h3><p>A customer presses <kbd>E</kbd> in a studio while none of its artists is on duty: the shop opens with only game tattoos. The money goes to that studio. With an artist on duty, E calls them. Custom work always needs an artist.</p></div>
+            </div>
+        </div>
+    </div>
+</section>
+
 <!-- ================================================================== SHARPNESS -->
 <section id="sharp" class="win sharp">
     <svg class="cn tl"><use href="#corner"/></svg><svg class="cn tr"><use href="#corner"/></svg>
@@ -308,6 +343,73 @@
         <h3 style="margin:1.6rem 0 .3rem">The game's own tattoo shops work out of the box</h3>
         <p class="dim">Their chair and bed are part of the building (no model to target), so they have fixed seat points. <code>Config.NativeSeats = false</code> turns them off.</p>
         <table class="shops"><thead><tr><th>Shop</th><th>Seat</th><th>Where (x, y, z)</th><th></th></tr></thead><tbody id="shopRows"></tbody></table>
+        <h3 style="margin:1.6rem 0 .6rem">The artist works where the tattoo goes</h3>
+        <p class="dim">The body part chosen in the studio (and Front / Back) moves the artist and changes the animation. Every player sees it.</p>
+        <table><thead><tr><th>Tattooing</th><th>Customer sitting / standing</th><th>Customer lying on a bed</th></tr></thead><tbody>
+            <tr><td><svg class="i"><use href="#z-torso"/></svg> Chest / stomach</td><td>In front, working at chest height</td><td rowspan="6">Beside that part of the body, bending over the bed. The side follows face down / face up / Turn.</td></tr>
+            <tr><td><svg class="i"><use href="#z-torso"/></svg> Back</td><td>Behind the customer (camera on the back)</td></tr>
+            <tr><td><svg class="i"><use href="#z-larm"/></svg> Left / right arm</td><td>At that arm's side</td></tr>
+            <tr><td><svg class="i"><use href="#z-head"/></svg> Head &amp; neck</td><td>Upright, close in front</td></tr>
+            <tr><td><svg class="i"><use href="#z-lleg"/></svg> Left / right leg</td><td>Kneeling in front of that leg</td></tr>
+            <tr><td><svg class="i"><use href="#i-hand"/></svg> Yourself</td><td>Arm: looking at it &middot; leg: crouched &middot; others: the kit pose</td></tr>
+        </tbody></table>
+    </div>
+</section>
+
+<!-- ================================================================== STUDIOS -->
+<section id="studios" class="win">
+    <svg class="cn tl"><use href="#corner"/></svg><svg class="cn tr"><use href="#corner"/></svg>
+    <div class="win-head"><svg class="sw"><use href="#swallow"/></svg><h2>Every studio is its own shop</h2><span class="sub">/tattooadmin &gt; Studios</span></div>
+    <div class="win-body">
+        <div class="grid g2" data-pictabs>
+            <div>
+                <div class="tabs"><button class="btn sm on" data-pic="studio_rules" data-cap="Studios > Rules: what this studio may tattoo and its prices.">Rules</button>
+                    <button class="btn sm" data-pic="studio_ruled" data-cap="Inside that studio: no drawing tools, arms only, its collections, its price range.">In that studio</button>
+                    <button class="btn sm" data-pic="boss" data-cap="Management: admins pick the studio at the top; a boss sees only their own studio.">Management</button></div>
+                <img class="shot" src="img/studio_rules.webp" alt="A studio's rules" loading="lazy"><p class="cap">Studios &gt; Rules: what this studio may tattoo and its prices.</p>
+            </div>
+            <div class="grid">
+                <div class="card"><h3><svg><use href="#i-hand"/></svg>Its own artists</h3><p><code>/settattoo [id] [grade] [studio]</code>. An artist works only in their own studio, or at an outside station, not in someone else's. A boss hires into their own studio. The grades are one ladder for every studio (with more than one studio only an admin changes them).</p></div>
+                <div class="card"><h3><svg><use href="#i-plus"/></svg>Its own money, sales and library</h3><p>Every tattoo pays the studio it was made in; salaries come from that studio's funds. Pictures saved in a studio stay in its library (older pictures are shared by all).</p></div>
+                <div class="card"><h3><svg><use href="#i-edit"/></svg>Its own rules</h3><p>Free drawing and text on / off, own pictures (upload, link, paste) on / off, game tattoos on / off and which collections it sells, which body parts it tattoos, its own lowest / highest price and game tattoo %.</p></div>
+                <div class="card"><h3><svg><use href="#i-erase"/></svg>Removing a studio</h3><p>Its money goes to the first studio, its artists work there, its pictures become shared. Updating from older versions: every artist, the money and the old sales start in the first studio.</p></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================================================================== SUPPLY -->
+<section id="supply" class="win">
+    <svg class="cn tl"><use href="#corner"/></svg><svg class="cn tr"><use href="#corner"/></svg>
+    <div class="win-head"><svg class="sw"><use href="#swallow"/></svg><h2>Machine, ink &amp; the Tattoo Supply</h2><span class="sub">custom work needs supplies</span></div>
+    <div class="win-body">
+        <div class="grid g2">
+            <div class="grid">
+                <div class="row" style="gap:1.2rem;align-items:center">
+                    <img src="img/item_machine.webp" alt="Tattoo Machine" width="96" height="96"><img src="img/item_ink.webp" alt="Tattoo Ink" width="96" height="96">
+                    <p class="dim">The two items, with pictures made from the script's own machine model and an own ink bottle.</p>
+                </div>
+                <img class="shot" src="img/hub_supply.webp" alt="The Tattoo supplies card in the studio menu" loading="lazy" style="max-width:22rem">
+            </div>
+            <div class="grid">
+                <div class="card"><h3><svg><use href="#i-brush"/></svg>What it needs</h3><p>Custom work (drawn or uploaded) needs a <b>Tattoo Machine</b> in the artist's pockets (kept) and one <b>Tattoo Ink</b> per body part with new or changed work, used up when the customer pays. Game tattoos and admin edits need nothing.</p></div>
+                <div class="card"><h3><svg><use href="#f-cart"/></svg>Where to buy them</h3><p>In their own studio: <code>/tattoo</code> &gt; <b>Tattoo supplies</b>. With ox_inventory it is a real ox shop the script makes by itself; only artists inside their own studio (and admins) can open it. Without ox_inventory: buy buttons on the card.</p></div>
+                <div class="card"><h3><svg><use href="#i-edit"/></svg>Prices</h3><p>Machine $2,500, ink $150 each by default: <code>/tattooadmin</code> &gt; Settings. Not wanted at all: <code>Config.ArtistItems = false</code>.</p></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================================================================== SAVED -->
+<section id="saved" class="win">
+    <svg class="cn tl"><use href="#corner"/></svg><svg class="cn tr"><use href="#corner"/></svg>
+    <div class="win-head"><svg class="sw"><use href="#swallow"/></svg><h2>Where tattoos are saved</h2><span class="sub">files + the database</span></div>
+    <div class="win-body">
+        <div class="grid g3">
+            <div class="card"><h3><svg><use href="#i-image"/></svg>Files</h3><p>Every drawn / uploaded tattoo is a real picture file in <code>rkltattoo/saved</code> (pictures, designs, library). The database only keeps the names, so no database limit can stop a big tattoo.</p></div>
+            <div class="card"><h3><svg><use href="#i-undo"/></svg>Updating</h3><p><b>Keep the <code>saved</code> folder</b> when you put in a new version, and back it up with your database. Or set <code>Config.Storage.Folder</code> to a folder outside the resource.</p></div>
+            <div class="card"><h3><svg><use href="#i-eye"/></svg>At start</h3><p>The console says where the files are and how many. Files missing (folder deleted)? It says so in red: put the folder back. Older tattoos from the database move into files by themselves.</p></div>
+        </div>
     </div>
 </section>
 

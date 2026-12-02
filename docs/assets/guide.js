@@ -339,10 +339,11 @@
     // ------------------------------------------------------------------------------------------------- admin tour
     (function () {
         const T = [
-            ['settings', 'Settings', 'admin', 'Prices (lowest, highest, starting), the artist\'s %, self tattoo on / off + ink price + the rule while an artist is on duty, the studio / chair rule, outside stations on / off, and the tattoo sharpness.'],
-            ['studios', 'Studios', null, 'Add a studio where you stand, rename it, its size (radius), a map blip, move it to where you stand, remove it. Artists work inside studios (or next to a tattoo chair / station).'],
-            ['players', 'Players', null, 'Everybody online with their tattoos: edit anybody\'s tattoos (no asking, no payment) or remove all tattoos of a player.'],
-            ['artists', 'Artists', null, 'The same as /settattoo: make someone an artist, change the grade, fire.'],
+            ['settings', 'Settings', 'admin', 'Prices (lowest, highest, starting), the artist\'s %, self tattoo on / off + ink price + the rule while an artist is on duty, the studio / chair rule, outside stations on / off, the tattoo sharpness, and the Tattoo Supply (on / off, machine and ink prices).'],
+            ['studios', 'Studios', 'studio_rules', 'Add a studio where you stand, rename it, its size (radius), a map blip, move it, remove it; each row shows its artists and money. Rules = what that studio may tattoo: free drawing, own pictures, game tattoos + which collections, which body parts, its own prices and game tattoo %.'],
+            ['game', 'Game tattoos', 'admin_game', 'Game tattoos on / off, the game tattoo shop (no artist on duty) on / off, the price as a % of the game\'s own price, the lowest price, and an own price for a whole collection. The table shows each collection\'s tattoos and prices now.'],
+            ['players', 'Players', null, 'Everybody online with their tattoos: edit anybody\'s tattoos (no asking, no payment) or remove all tattoos of a player (drawn and game tattoos).'],
+            ['artists', 'Artists', null, 'The same as /settattoo: make someone an artist in a studio, change the grade, fire.'],
             ['calib', 'Calibrate', 'calib', 'A copy of you wears a test pattern (FRONT / BACK / LEFT / RIGHT, body regions, UP). If the words do not sit where they belong, move the sliders (around, up / down, width, height, mirror, upside down) and save. Every tattoo on that body part follows. Do it once after the first install if tattoos sit wrong.'],
         ];
         $('admTabs').innerHTML = T.map(([k, t], i) => `<button class="btn sm${i ? '' : ' on'}" data-k="${k}">${t}</button>`).join('');
@@ -355,6 +356,19 @@
         $('admTabs').onclick = (e) => { const b = e.target.closest('[data-k]'); if (b) show(b.dataset.k); };
         show('settings');
     })();
+
+    // ------------------------------------------------------------------------------------------------- picture tabs (game tattoos, studios)
+    document.querySelectorAll('[data-pictabs]').forEach((box) => {
+        const img = box.querySelector('img.shot'), cap = box.querySelector('.cap');
+        box.querySelectorAll('[data-pic]').forEach((b) => {
+            b.onclick = () => {
+                box.querySelectorAll('[data-pic]').forEach((x) => x.classList.toggle('on', x === b));
+                img.src = 'img/' + b.dataset.pic + '.webp';
+                img.alt = b.textContent;
+                if (cap) cap.textContent = b.dataset.cap || '';
+            };
+        });
+    });
 
     // ------------------------------------------------------------------------------------------------- config
     function paintCfg() {

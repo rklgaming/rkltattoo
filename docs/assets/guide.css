@@ -272,3 +272,7 @@ footer { margin-left: var(--nav); padding: 1.5rem clamp(1rem, 3vw, 3rem) 2.5rem;
     .hero, .flowview, .body, .planner { grid-template-columns: 1fr; }
     .win-head .sub { display: none; }
 }
+
+/* long setting names / values wrap instead of widening the page (1.11 guide) */
+table.cfg td, table.cfg th { overflow-wrap: anywhere; }
+table.cfg td:first-child { min-width: 9rem; }
