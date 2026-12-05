@@ -1,19 +1,19 @@
 /* RKL Tattoo Studio guide - the words and tables (plain data, no game code) */
 window.TG = {
-    version: '1.11.1',
+    version: '1.14.0',
     tebex: '',              // the Tebex page of the script: the download buttons use it when it is filled in
 
     // ---------------------------------------------------------------------------------------------------------
     commands: [
-        { cmd: '/tattoo', who: ['everyone'], what: 'The studio menu: go on / off duty, start a session with a customer next to you, tattoo yourself, design the shop, outside station, Tattoo supplies, management, admin.' },
+        { cmd: '/tattoo', who: ['everyone'], what: 'The studio menu: go on / off duty, start a session with a customer next to you, design the shop, outside station, Tattoo supplies, management, admin.' },
         { cmd: 'E in a studio', who: ['everyone'], what: 'Artists: opens the studio menu. Everyone else: the game tattoo shop when no artist of that studio is on duty, otherwise it calls that studio\'s artists.' },
-        { cmd: '/selftattoo', who: ['everyone'], what: 'Tattoo yourself. While an artist is on duty: only your arms and the front of your legs. Nobody on duty: anywhere.' },
-        { cmd: '/tattoostation', who: ['artist'], what: 'Place an outside station piece by piece: tattoo chairs, beds, a tool cart, lamps. Each piece is out for everybody as soon as you place it. Again = add more.' },
+        { cmd: '/tattoostation', who: ['artist'], what: 'Place an outside station piece by piece: tattoo chairs, beds, a changing booth, a tool cart, lamps. Each piece is out for everybody as soon as you place it. Again = add more.' },
         { cmd: '/tattoostation bed', who: ['artist'], what: 'The same, starting with a tattoo bed.' },
         { cmd: '/tattoostation pack', who: ['artist'], what: 'Pack your whole outside station up.' },
         { cmd: '/tattoodebug', who: ['everyone'], what: 'Shows on screen which of your tattoos are worn (and more in F8, also your game tattoos). Use it when a tattoo does not show.' },
         { cmd: '/tattoorefresh', who: ['everyone'], what: 'Loads every tattoo picture again and dresses your character again.' },
         { cmd: '/tattoocancel', who: ['everyone'], what: 'Stop the tattoo session you are in.' },
+        { cmd: '/tattooclothes', who: ['everyone'], what: 'Customer of an artist where there is no dressing room or changing booth: clothes off for the tattoo, again = back on. (Since 1.14.0 the artist can also ask from the tattoo screen: the shirt button.) They come back on by themselves when the session ends. No key by default: bind one in FiveM Settings > Key Bindings. Next to a dressing room it says: change there.' },
         { cmd: '/settattoo [id] [grade]', who: ['admin', 'console'], what: 'Make a player a tattoo artist or change their grade (0 = Apprentice ... 4 = Studio Owner). They keep their normal job. A new artist works in the studio you stand in (else the first one).' },
         { cmd: '/settattoo [id] [grade] [studio]', who: ['admin', 'console'], what: 'The same, for one studio: the studio number from /tattooadmin > Studios. Every artist works in one studio.' },
         { cmd: '/settattoo [id] fire', who: ['admin', 'console'], what: 'Take a player off the artist list.' },
@@ -32,7 +32,7 @@ window.TG = {
         { k: 'grade', label: 'Promote / demote', what: 'Give artists another grade.' },
         { k: 'salary', label: 'Grades + salaries', what: 'Add / rename grades, change salaries and what each grade may do.' },
         { k: 'funds', label: 'Studio money', what: 'Take money out of / put money into this studio\'s funds, see its sales.' },
-        { k: 'design', label: 'Design the shop', what: 'Place their own studio\'s furniture: chairs, beds, carts, stools, lamps, signs, flash walls, seat spots.' },
+        { k: 'design', label: 'Design the shop', what: 'Place their own studio\'s furniture: chairs, beds, dressing rooms, changing booths, carts, stools, lamps, signs, flash walls, seat spots.' },
         { k: 'all', label: 'Everything', what: 'The studio owner: all of the above.' },
     ],
     grades: [
@@ -48,6 +48,7 @@ window.TG = {
         { t: 'Ask', img: 'ask', who: 'Artist', text: 'Open /tattoo next to the customer (or target them on a tattoo chair / bed: "Tattoo this customer"), set a starting price and press Ask. The customer gets a card: Accept or Decline (Y / N).' },
         { t: 'Sit or lie down', img: null, who: 'Customer', text: 'The customer sits in the nearest free tattoo chair, or lies on a tattoo bed (face down for back tattoos). Somebody already sitting stays where they are. Everybody around sees it.' },
         { t: 'Draw or pick', img: 'studio', who: 'Artist', text: 'The drawing studio opens. Draw, add text or pictures on any body part, or pick game tattoos in the Game tattoos tab (mouse over = try it on). The artist walks to the part being tattooed and works there with the machine in hand: in front for the chest, behind for the back, at the arm, kneeling at a leg.' },
+        { t: 'Clothes off?', img: 'clothes', who: 'Customer', text: 'Tattoo under the clothes? The artist presses the shirt button in the tattoo screen and the customer gets "Take your clothes off?": Take off (Y) or Keep on (N). Take off = the clothes come off right where they sit, nobody leaves the chair, the tattoos stay on and everyone sees the same. The button stays lit while they are off; again = back on. They also come back on when the session ends.' },
         { t: 'Live look', img: null, who: 'Customer', text: 'The customer sees the tattoo appear on their own body while the artist draws (a lighter preview, every few seconds), and the game tattoos the artist picks.' },
         { t: 'Finish & charge', img: 'studio_panel', who: 'Artist', text: 'Choose the finish (fresh, healed, old & faded) and the price for the custom work. Game tattoos add their own listed price: the button shows the total. Custom work needs a tattoo machine and one tattoo ink per body part.' },
         { t: 'Pay', img: 'pay', who: 'Customer', text: 'The customer gets the bill with both parts (custom work + game tattoos): Pay or Refuse. Refuse = the artist can change the price or keep working.' },
@@ -57,7 +58,7 @@ window.TG = {
     // ---------------------------------------------------------------------------------------------------------
     // dots on docs/img/studio.webp (x / y in % of the picture)
     studioSpots: [
-        { x: 4.0, y: 36.0, t: 'Camera', d: 'Turn the camera around the customer, go closer / further, front / back, pick a pose (Work, Sit, Stand, Arms up, Flex), take the clothes off (preview only) and switch the studio light on.' },
+        { x: 4.0, y: 36.0, t: 'Camera', d: 'Turn the camera around the customer, go closer / further, front / back, pick a pose (Work, Sit, Stand, Arms up, Flex) and switch the studio light on. The shirt button asks the customer "Take your clothes off?" (lit while they are off, again = back on); an admin edit has a clothes-off preview.' },
         { x: 25.0, y: 94.0, t: 'Body parts', d: 'Torso, Head & Neck, Left / Right Arm, Left / Right Leg. Each one is its own canvas that goes all the way round the body part.' },
         { x: 54.4, y: 7.0, t: 'Tools', d: 'Brush, eraser, line, move / size / turn, text, colour picker, scroll around the body, add a picture.' },
         { x: 66.0, y: 64.0, t: 'The canvas', d: 'Draw straight on the body part. The guide lines show front, back, sides and the body regions (chest, ribs, elbow, wrist ...), taken from where the game\'s own tattoos sit.' },
@@ -70,12 +71,12 @@ window.TG = {
 
     // ---------------------------------------------------------------------------------------------------------
     zones: [
-        { id: 'torso', label: 'Torso', icon: 'z-torso', self: false, note: 'Chest, stomach, ribs, upper back, back, lower back. Game tattoo areas: chest, stomach, back, sides.' },
-        { id: 'head', label: 'Head & Neck', icon: 'z-head', self: false, note: 'Face, throat, neck, nape, temples. Game tattoo areas: face & head, neck.' },
-        { id: 'larm', label: 'Left Arm', icon: 'z-larm', self: true, note: 'Shoulder, upper arm, bicep, elbow, forearm, wrist, hand. Game tattoo areas: shoulder, upper arm, forearm, full sleeve, hand.' },
-        { id: 'rarm', label: 'Right Arm', icon: 'z-rarm', self: true, note: 'Shoulder, upper arm, tricep, elbow, forearm, wrist, hand. Game tattoo areas: shoulder, upper arm, forearm, full sleeve, hand.' },
-        { id: 'lleg', label: 'Left Leg', icon: 'z-lleg', self: 'front', note: 'Thigh, knee, calf, ankle, foot. Self tattoo: the front only.' },
-        { id: 'rleg', label: 'Right Leg', icon: 'z-rleg', self: 'front', note: 'Thigh, knee, calf, ankle, foot. Self tattoo: the front only.' },
+        { id: 'torso', label: 'Torso', icon: 'z-torso', note: 'Chest, stomach, ribs, upper back, back, lower back. Game tattoo areas: chest, stomach, back, sides.' },
+        { id: 'head', label: 'Head & Neck', icon: 'z-head', note: 'Face, throat, neck, nape, temples. Game tattoo areas: face & head, neck.' },
+        { id: 'larm', label: 'Left Arm', icon: 'z-larm', note: 'Shoulder, upper arm, bicep, elbow, forearm, wrist, hand. Game tattoo areas: shoulder, upper arm, forearm, full sleeve, hand.' },
+        { id: 'rarm', label: 'Right Arm', icon: 'z-rarm', note: 'Shoulder, upper arm, tricep, elbow, forearm, wrist, hand. Game tattoo areas: shoulder, upper arm, forearm, full sleeve, hand.' },
+        { id: 'lleg', label: 'Left Leg', icon: 'z-lleg', note: 'Thigh, knee, calf, ankle, foot.' },
+        { id: 'rleg', label: 'Right Leg', icon: 'z-rleg', note: 'Thigh, knee, calf, ankle, foot.' },
     ],
 
     // ---------------------------------------------------------------------------------------------------------
@@ -87,8 +88,9 @@ window.TG = {
         { id: 'stool', name: 'Artist stool', model: 'rkltat_stool', d: 'Shop.' },
         { id: 'sign', name: 'Street sign', model: 'rkltat_sign', d: 'Shop (outside the door).' },
         { id: 'flash', name: 'Flash wall', model: 'rkltat_flash', d: 'Shop (a wall of tattoo designs).' },
+        { id: 'dressing', name: 'Dressing room', model: 'rkltat_dressing', d: 'Shop. The customer steps in to take their clothes off for the tattoo and to put them back on (target or E). Everyone sees the same.' },
+        { id: 'booth', name: 'Changing booth', model: 'rkltat_booth', d: 'Outside station + shop. Folding walls on three sides, a curtain at the way in, a mirror and a lantern. The customer steps in to take their clothes off or put them back on (target or E), like the dressing room.' },
         { id: 'machine', name: 'Tattoo machine', model: 'rkltat_machine', d: 'In the artist\'s hand while working.' },
-        { id: 'kit', name: 'Tattoo kit', model: 'rkltat_kit', d: 'Lies open in front of a player who tattoos themselves.' },
     ],
 
     // ---------------------------------------------------------------------------------------------------------
@@ -116,24 +118,27 @@ window.TG = {
         { k: 'Config.Payroll.IntervalMinutes', v: '15', d: 'How often the script pays salaries (when it pays them).' },
         { k: 'Config.Money.ArtistCut', v: '30', d: '% of every tattoo for the artist; the rest goes to the studio funds. Also in /tattooadmin.' },
         { k: 'Config.Prices', v: 'Min 100, Max 50000, Quote 1500', d: 'Lowest / highest price and the price a new session starts with. Also in /tattooadmin.' },
-        { k: 'Config.Self.WhileArtistOnline', v: "'visible'", d: "Self tattoo while an artist is on duty: 'visible' (arms + leg fronts), 'none' or 'any'. Also in /tattooadmin." },
-        { k: 'Config.Self.Item', v: 'false', d: "e.g. 'tattoo_kit' to need an item to tattoo yourself (ox_inventory / ESX / QBCore)." },
-        { k: 'Config.Self.Price', v: '0', d: 'Ink price for a self tattoo.' },
         { k: 'Config.Studios', v: '1 studio', d: 'First start only. Admins add / move / remove studios in game: /tattooadmin > Studios.' },
         { k: 'Config.RequireStudio', v: 'true', d: 'Artists must be in a studio or next to a tattoo chair to start a session.' },
         { k: 'Config.Canvas.Output', v: '512', d: 'The standard tattoo sharpness. Admins pick 512 / 1024 / 2048 in game.' },
         { k: 'Config.Canvas.MaxUploadKB', v: '900', d: 'Biggest uploaded picture.' },
         { k: 'Config.Canvas.MaxLibrary', v: '200', d: 'Pictures in the studio library.' },
         { k: 'Config.Slots', v: '64', d: 'Tattooed players online at the same time (63 + 1 preview). More: make more slots with the included tool.' },
-        { k: 'Config.Furniture', v: '9 pieces', d: 'Chair, bed, cart, stool, lamp, sign, flash wall, seat spot, bed spot.' },
+        { k: 'Config.Furniture', v: '11 pieces', d: 'Chair, bed, dressing room, changing booth, cart, stool, lamp, sign, flash wall, seat spot, bed spot.' },
         { k: 'Config.NativeSeats', v: 'true', d: 'The tattoo chair / bed built into the game\'s 6 tattoo shops work as seats.' },
         { k: 'Config.Interact.Mode', v: "'auto'", d: "'auto' = ox_target or qb-target when running, else the E key. 'target' or 'key' to force one." },
         { k: 'Config.Interact.Key / AltKey / LeaveKey', v: 'E / G / X', d: 'Sit / lie face down, lie face up, stand up.' },
-        { k: 'Config.Outside.Limits', v: 'chair 3, bed 2, cart 2, lamp 2', d: 'Most of each piece in one artist\'s outside station.' },
+        { k: 'Config.Outside.Pieces', v: 'chair, bed, booth, cart, lamp', d: 'The pieces an artist can put in an outside station (in this order).' },
+        { k: 'Config.Outside.Limits', v: 'chair 3, bed 2, booth 1, cart 2, lamp 2', d: 'Most of each piece in one artist\'s outside station.' },
         { k: 'Config.Outside.StationRadius', v: '15.0', d: 'Every piece of a station stays this close (metres) to its first piece.' },
         { k: 'Config.Outside.PackOnDutyOff', v: 'true', d: 'Going off duty / leaving packs the station up.' },
         { k: 'Config.Scene.SitOffset / LieOffset', v: 'measured', d: 'Where the customer sits / lies. Measured from the game\'s own data; change only if a custom map chair is odd.' },
-        { k: 'Config.Commands', v: 'tattoo, tattooadmin, settattoo, tattoostation', d: 'Rename the commands.' },
+        { k: 'Config.Commands', v: 'tattoo, tattooadmin, settattoo, tattoostation, tattooclothes', d: 'Rename the commands.' },
+        { k: 'Config.Session.ClothesKey', v: "''", d: "A key for /tattooclothes (customers where there is no dressing room). Empty = no key; players can bind one in FiveM Settings > Key Bindings." },
+        { k: 'Config.Session.ClothesAskWait', v: '10', d: 'After a Keep on, the artist can ask "Take your clothes off?" again after this many seconds.' },
+        { k: 'Config.Dressing.Anim / Seconds', v: "clothingshirt, 3.0", d: 'The changing moment in the dressing room (the clothes come off / on halfway).' },
+        { k: 'Config.Dressing.KeepDistance', v: '30.0', d: 'Walk this far from the dressing room / changing booth (and not in a tattoo session) and the clothes come back on by themselves.' },
+        { k: 'Config.Dressing.CommandDistance', v: '25.0', d: 'A dressing room this close: /tattooclothes tells the customer to change there.' },
         { k: 'Config.Storage.Folder', v: "'saved'", d: 'Where the tattoo pictures are kept as files (the database only keeps their names). Keep this folder when you update the script, or give a full path outside the resource.' },
         { k: 'Config.Catalog.Enabled / Max', v: 'true / 60', d: 'Game tattoos on / off; how many one character may wear. Also in /tattooadmin > Game tattoos.' },
         { k: 'Config.Catalog.Pct / MinPrice', v: '10 / 50', d: 'A game tattoo costs this % of the game\'s own shop price (rounded to $10), never below the lowest price. Also in game; each studio can use its own %.' },
@@ -141,6 +146,10 @@ window.TG = {
         { k: 'Config.ArtistItems', v: 'tattoo_machine + tattoo_ink', d: 'Custom work by an artist needs a machine (kept) and InkPerPart ink per body part (used up). false = no items.' },
         { k: 'Config.Supply', v: 'Machine 2500, Ink 150', d: 'The Tattoo Supply: where artists buy machines and ink in their own studio. Prices and on / off also in /tattooadmin > Settings.' },
         { k: 'Config.Scene.Work', v: '6 body parts', d: 'Where the artist stands and which animation plays for each body part (front / back, at a bed). Every clip is from the game.' },
+        { k: 'Config.Performance.PictureCacheMB / Count', v: '64 / 200', d: 'Server: recently used tattoo pictures kept in memory (they are files too, so a picture read again is quick).' },
+        { k: 'Config.Performance.LoadDistance', v: '0', d: "Players' PCs: other players' tattoos load as soon as the game has their character (in range, about 400 m). A number = only this close; a player who walks into that range then gets their look rebuilt once. Keep 0." },
+        { k: 'Config.Performance.PrefetchDistance', v: '800', d: 'With LoadDistance 0: tattoos of players within this many metres load BEFORE their character appears on screen (the game shows characters from about 420 m and builds their tattoos right then). Keep it above 500. 0 = off.' },
+        { k: 'Config.Performance.LoadAll', v: 'false', d: 'true = load every tattooed player online, wherever they are (the old way, more graphics memory).' },
         { k: 'Config.HttpBase', v: 'nil', d: 'Leave empty. Only behind a proxy / domain: the address of the server\'s web port, e.g. https://my-domain.com/rkltattoo' },
     ],
 
@@ -158,13 +167,14 @@ window.TG = {
             ['The customer sits too high / low', 'seat'],
             ['"You need a tattoo machine" / not enough ink', 'items'],
             ['A customer cannot buy game tattoos', 'shopno'],
+            ['Tattoos vanish after joining / changing clothes (illenium-appearance)', 'illenium'],
             ['The tattoos are gone after I updated the script', 'savedgone'],
             ['A big / sharp tattoo did not save (older versions)', 'bigsave'],
         ] },
         show1: { q: 'Type /tattoodebug. What does it say for that body part?', a: [
             ['worn', 'clothes'], ['NOT worn', 'notworn'], ['picture not here yet', 'web'], ['No saved tattoo for this character', 'nosave'],
         ] },
-        clothes: { fix: 'The tattoo is on your character. Clothes cover tattoos: look at that body part without a shirt / sleeves (the studio has a "Take clothes off" preview). Still nothing: type /tattoorefresh. If it only shows after /tattoorefresh, tell us your appearance script (illenium-appearance is supported).' },
+        clothes: { fix: 'The tattoo is on your character. Clothes cover tattoos: look at that body part without a shirt / sleeves (the artist can ask "Take your clothes off?" with the shirt button in the tattoo screen). Still nothing: type /tattoorefresh. If it only shows after /tattoorefresh, tell us your appearance script (illenium-appearance is supported).' },
         notworn: { fix: 'Type /tattoorefresh. Wait 5 seconds. If it is still "NOT worn", another script keeps removing tattoos from your character (a clothing / appearance script): tell us which one you use.' },
         nosave: { fix: 'This character has no saved tattoo, or the session was not paid. Only a paid (or admin) session saves. With a multi-character script, check you are on the right character.' },
         kick: { fix: 'Update to 1.0.2 or newer: pictures no longer go through the game network, they go through the server\'s own web port (like screenshot-basic).' },
@@ -181,6 +191,7 @@ window.TG = {
         otherstudio: { fix: 'Every artist works in one studio. Work in your own studio (or at an outside station), or an admin moves you: /settattoo [id] [grade] [studio].' },
         items: { fix: 'Custom work needs a tattoo machine and one tattoo ink per body part. Buy them in your own studio: /tattoo > Tattoo supplies (an ox_inventory shop). The items must be in your inventory script first: see Install. Do not want items: Config.ArtistItems = false.' },
         shopno: { fix: 'The shop opens with E in a studio only while no artist of that studio is on duty (with one on duty, E calls them). Check /tattooadmin > Game tattoos: game tattoos and the shop switched on, and the studio\'s Rules: Game tattoos ticked.' },
+        illenium: { fix: 'illenium-appearance clears every tattoo when it sets clothes / hair. In illenium-appearance/shared/config.lua set Config.RCoreTattoosCompatibility = true (rcore is NOT needed, the setting only has that name): illenium then hides its own tattoo shop and tells rkltattoo to put the tattoos back at once. Without it they come back within a second or two. Tattoos bought in illenium before stay.' },
         savedgone: { fix: 'The pictures are files in rkltattoo/saved. If that folder was deleted with the old files, put it back from a backup (the console says how many files are missing at start). Keep the saved folder when you update.' },
         bigsave: { fix: 'Update to 1.6.0 or newer. Databases like XAMPP only take 1 MB per query; since 1.7.0 the pictures are files and the database only keeps their names. A save that fails gives the money and the kit back.' },
         seat: { fix: 'Our chairs / beds and the game\'s own tattoo shops are measured. On a custom map chair: place a Seat spot ON the seat surface (Design the shop). Fine tuning: Config.Scene SpotSitZ / SpotLieZ.' },
@@ -188,6 +199,15 @@ window.TG = {
 
     // ---------------------------------------------------------------------------------------------------------
     changelog: [
+        ['1.14.0', 'Clothes off in the chair: the artist presses the shirt button in the tattoo screen and the customer gets "Take your clothes off?" (Take off / Keep on). Take off = the clothes come off right where they sit, the tattoos stay on, everyone sees the same; the button stays lit and puts them back on. Changing booth: a new piece for the outside station (and Design the shop), our own model with folding walls, a curtain, a mirror and a lantern; it works like the dressing room. The station help lists its pieces from Config.Outside.Pieces.'],
+        ['1.13.0', 'Dressing room: a new studio piece in Design the shop (our own model). The customer steps in, changes, and the clothes come off for the tattoo; again = back on (they also come back on when the session ends or they walk away). Everyone sees the same. Self tattoo is gone: every custom tattoo is done by an artist (the game tattoo shop is still there when no artist is on duty). /tattooclothes has no key by default and is meant for places without a dressing room. An admin edit that cannot be saved now says so.'],
+        ['1.12.3', 'The customer takes their own clothes off for the tattoo (/tattooclothes or the J key, back on when the session ends) and everyone sees the same; the artist\'s view follows. The artist\'s view no longer leaves the customer undressed after a session. Players who come into view (or join) later now see the tattoos of players who were already there: their pictures load ahead.'],
+        ['1.12.2', 'Tattoos show the moment they are drawn, saved or loaded: the tattoo slots are set up only once the game has their file loaded (before, a slot set up too early stayed invisible until the next save).'],
+        ['1.12.1', 'The live look shows on the body while tattooing (yourself, and on the artist\'s view of the customer): a new picture now really replaces the old one.'],
+        ['1.12.0', 'Lighter: the server keeps at most 64 MB of pictures in memory (a setting), and players only load the tattoos of players in range, not of everyone online.'],
+        ['1.11.4', 'illenium-appearance: with its setting Config.RCoreTattoosCompatibility = true (no rcore needed) tattoos are put back the moment illenium changes clothes / hair, and its own tattoo shop is hidden.'],
+        ['1.11.3', 'Tattoos show again right after joining.'],
+        ['1.11.2', 'A drawn / uploaded tattoo shows on the body at once while it is being made (no save and come back needed).'],
         ['1.11.1', 'The game tattoo tabs keep their full height in the artist\'s panel.'],
         ['1.11.0', 'The artist works where the tattoo goes: in front for the chest, behind for the back, at the arm, kneeling at a leg, bending over a bed beside that part. Self tattoo: looking at the arm, crouched for a leg.'],
         ['1.10.3', 'Game tattoo tabs by body part and the game\'s own areas (chest, stomach, back, sides, upper arm, forearm ...); the hair fades left out: 1,187 real tattoos.'],

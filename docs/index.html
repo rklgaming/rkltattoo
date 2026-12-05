@@ -33,6 +33,7 @@
     <a class="n" href="#studios"><svg class="i"><use href="#f-sign"/></svg>Studios &amp; rules</a>
     <a class="n" href="#supply"><svg class="i"><use href="#f-cart"/></svg>Machine, ink &amp; supply</a>
     <a class="n" href="#saved"><svg class="i"><use href="#i-image"/></svg>Where tattoos are saved</a>
+    <a class="n" href="#perf"><svg class="i"><use href="#i-light"/></svg>Server &amp; players' PCs</a>
     <a class="n" href="#admin"><svg class="i"><use href="#i-edit"/></svg>Admin panel</a>
     <a class="n" href="#config"><svg class="i"><use href="#i-turn"/></svg>Settings file</a>
     <a class="n" href="#help"><svg class="i"><use href="#i-erase"/></svg>Problems &amp; fixes</a>
@@ -63,9 +64,9 @@
         <div class="card"><svg><use href="#i-image"/></svg><div><b>Upload pictures</b><span>File, drag &amp; drop, Ctrl+V or a link. Looks: ink, black &amp; grey, line art, stencil. A shared studio library.</span></div></div>
         <div class="card"><svg><use href="#f-chair"/></svg><div><b>A real scene</b><span>The customer sits or lies, the artist works with the machine in hand. Everybody around sees it.</span></div></div>
         <div class="card"><svg><use href="#i-hand"/></svg><div><b>A job without the job</b><span><code>/settattoo</code> makes someone an artist; they keep their normal job. Grades, salaries, studio money.</span></div></div>
-        <div class="card"><svg><use href="#f-cart"/></svg><div><b>Tattoo anywhere</b><span>Place up to 3 chairs and 2 beds outside, piece by piece. Each piece shows for everybody right away.</span></div></div>
-        <div class="card"><svg><use href="#i-move"/></svg><div><b>Design the shop</b><span>Place chairs, beds, carts, stools, lamps, signs and flash walls with a mouse gizmo, like a 3D editor.</span></div></div>
-        <div class="card"><svg><use href="#z-larm"/></svg><div><b>Tattoo yourself</b><span>Only where you can see (arms, leg fronts) while an artist is on duty; anywhere when nobody is.</span></div></div>
+        <div class="card"><svg><use href="#f-cart"/></svg><div><b>Tattoo anywhere</b><span>Place up to 3 chairs, 2 beds and a changing booth outside, piece by piece. Each piece shows for everybody right away.</span></div></div>
+        <div class="card"><svg><use href="#i-move"/></svg><div><b>Design the shop</b><span>Place chairs, beds, a dressing room, a changing booth, carts, stools, lamps, signs and flash walls with a mouse gizmo, like a 3D editor.</span></div></div>
+        <div class="card"><svg><use href="#f-dressing"/></svg><div><b>Clothes off, tattoos on</b><span>The artist asks &quot;Take your clothes off?&quot; from the tattoo screen, or the customer changes in the dressing room / changing booth. Everyone sees the same, and the clothes come back on after.</span></div></div>
         <div class="card"><svg><use href="#f-bed"/></svg><div><b>The game's own shops</b><span>The chair and bed of the 6 vanilla tattoo shops work out of the box. Target or press E.</span></div></div>
         <div class="card"><svg><use href="#f-flash"/></svg><div><b>Game tattoos</b><span>1,187 of the game's own tattoos by body part and area, with prices, tried on with the mouse. A self-service shop when no artist is on duty.</span></div></div>
         <div class="card"><svg><use href="#f-sign"/></svg><div><b>Every studio its own shop</b><span>Its own artists, money, sales and library, and its own rules: what it may tattoo and its prices.</span></div></div>
@@ -86,7 +87,8 @@
             <li data-k="restart"><div class="num"><span>4</span></div><div><b>Restart the whole server and join</b><p>The first start makes the database tables and the grades by itself. The tattoo slots and props are streamed files, so restart the server (not only the resource).</p></div></li>
             <li data-k="items"><div class="num"><span>5</span></div><div><b>Add the tattoo machine and ink to your inventory</b><p>ox_inventory: paste <code>install/ox_inventory_items.lua</code> into <code>ox_inventory/data/items.lua</code> and copy <code>install/images</code> into <code>ox_inventory/web/images</code>. ESX: <code>install/esx_items.sql</code>. QBCore / Qbox: <code>install/qb_items.lua</code>. Not wanted: <code>Config.ArtistItems = false</code>.</p></div></li>
             <li data-k="artist"><div class="num"><span>6</span></div><div><b>Make yourself the studio owner</b><p>In game as an admin (1 = your server id, 4 = Studio Owner). In the server console, leave out the <code>/</code>.</p><pre>/settattoo 1 4</pre></div></li>
-            <li data-k="calib"><div class="num"><span>7</span></div><div><b>Optional: check a tattoo and the studio</b><p>Draw a small tattoo on yourself (<code>/selftattoo</code>). If it sits wrong, <code>/tattooadmin</code> &gt; Calibrate. Add your studio where you stand: <code>/tattooadmin</code> &gt; Studios.</p></div></li>
+            <li data-k="illenium"><div class="num"><span>7</span></div><div><b>illenium-appearance? One setting</b><p>In <code>illenium-appearance/shared/config.lua</code>. rcore is <b>not</b> needed, the setting only has that name: illenium then leaves tattoos to rkltattoo (its own tattoo shop is hidden) and tells it to put them back every time it changes clothes / hair. Other appearance scripts: nothing to do.</p><pre>Config.RCoreTattoosCompatibility = true</pre></div></li>
+            <li data-k="calib"><div class="num"><span>8</span></div><div><b>Optional: check a tattoo and the studio</b><p>Tattoo a friend next to you (<code>/tattoo</code> &gt; new session, or as an admin <code>/tattooadmin</code> &gt; Players &gt; Edit tattoos). If it sits wrong, <code>/tattooadmin</code> &gt; Calibrate. Add your studio where you stand: <code>/tattooadmin</code> &gt; Studios.</p></div></li>
         </ol>
         <p class="note"><b>Admins</b> are your framework's admins (ESX owner / admin / superadmin, QBCore + Qbox god / admin). Any framework: <code>add_ace group.admin rkltattoo.admin allow</code>.</p>
         <p class="note"><b>Updating?</b> Keep the <code>rkltattoo/saved</code> folder (the tattoo pictures) and replace the rest. See <a href="#saved">Where tattoos are saved</a>.</p>
@@ -105,7 +107,7 @@
         <table><thead><tr><th>Command</th><th>Who</th><th>What it does</th></tr></thead><tbody id="cmdList"></tbody></table>
         <div class="grid g2" style="margin-top:1.2rem;align-items:center">
             <img class="shot" src="img/hub.webp" alt="The /tattoo menu" loading="lazy" style="max-width:24rem;justify-self:center">
-            <div class="card"><h3><svg><use href="#f-flash"/></svg>The /tattoo menu</h3><p>Everything an artist needs in one place: on / off duty, a new session with the customers next to you (with the starting price), tattoo yourself, design the shop, the outside station, management and admin. What you see depends on your grade.</p></div>
+            <div class="card"><h3><svg><use href="#f-flash"/></svg>The /tattoo menu</h3><p>Everything an artist needs in one place: on / off duty, a new session with the customers next to you (with the starting price), design the shop, the outside station, management and admin. What you see depends on your grade.</p></div>
         </div>
     </div>
 </section>
@@ -129,7 +131,7 @@
             </div>
         </div>
         <div class="grid g3" style="margin-top:1.2rem">
-            <div class="card"><h3><svg><use href="#i-light"/></svg>On duty</h3><p>Artists go on / off duty in <code>/tattoo</code> (or E in a studio). Only on-duty artists count as "an artist is online" for the self-tattoo rule.</p></div>
+            <div class="card"><h3><svg><use href="#i-light"/></svg>On duty</h3><p>Artists go on / off duty in <code>/tattoo</code> (or E in a studio). Only on-duty artists count: with none of a studio's artists on duty, E there opens the game tattoo shop instead of calling them.</p></div>
             <div class="card"><h3><svg><use href="#i-plus"/></svg>Money</h3><p>The artist keeps 30% of every tattoo (admin setting), the rest goes into that studio's funds. Salaries: normal paycheck, from the studio's funds, or paid by the script.</p></div>
             <div class="card"><h3><svg><use href="#i-hand"/></svg>Calling an artist</h3><p>Customers press E in a studio to call that studio's artists on duty. Nobody on duty there: the game tattoo shop opens instead.</p></div>
         </div>
@@ -184,10 +186,7 @@
             <div>
                 <div class="zbtns" id="zBtns"></div>
                 <div class="zinfo card" id="zInfo"><h3><svg><use href="#z-torso"/></svg>Pick a body part</h3><p>Every body part is one canvas that goes <b>all the way round</b>: drag past the edge and the drawing carries on on the other side.</p></div>
-                <label class="switch" style="margin-top:1rem"><input type="checkbox" id="artistOn"><i></i>An artist is on duty (self tattoo reach)</label>
-                <p class="faint" id="reachTxt" style="margin-top:.5rem">Nobody on duty: you can tattoo yourself anywhere.</p>
-                <img class="shot" src="img/self.webp" alt="Tattooing yourself: the parts out of reach are red" loading="lazy" style="margin-top:1rem">
-                <p class="cap">Tattooing yourself while an artist is on duty: the parts you cannot reach are marked red.</p>
+                <div class="card" style="margin-top:1rem"><h3><svg><use href="#f-dressing"/></svg>Clothes off for the tattoo</h3><p><b>In the chair</b> (1.14.0): the artist presses the <b>shirt button</b> in the tattoo screen and the customer gets <b>&quot;Take your clothes off?&quot;</b> (Take off <kbd>Y</kbd> / Keep on <kbd>N</kbd>). Take off = the clothes come off right where they sit and the tattoos stay on. The button stays lit; press it again = back on.</p><p><b>Or they change</b> in the studio's <b>dressing room</b> (Design the shop) or an outside station's <b>changing booth</b>: step in, target it or press <kbd>E</kbd>. Again = back on.</p><p>The clothes also come back on when the session ends or the customer walks away. Real clothes, so everyone sees the same. Nowhere to change: <code>/tattooclothes</code>.</p></div>
             </div>
         </div>
     </div>
@@ -201,7 +200,7 @@
         <div class="grid g3">
             <div class="card"><h3><svg><use href="#i-image"/></svg>4 ways in</h3><p><b>Upload</b> a file, <b>drag &amp; drop</b> it on the canvas, <b>Ctrl+V</b> a copied picture, or paste a <b>picture link</b>.</p></div>
             <div class="card"><h3><svg><use href="#i-brush"/></svg>Looks</h3><p>Original colours, ink in one colour, black &amp; grey, line art, stencil, remove the white / black background.</p></div>
-            <div class="card"><h3><svg><use href="#f-flash"/></svg>Studio library</h3><p>Artists save pictures for the whole studio. Artists (and players tattooing themselves) use them; staff with the library permission manage them.</p></div>
+            <div class="card"><h3><svg><use href="#f-flash"/></svg>Studio library</h3><p>Artists save pictures for the whole studio. Artists use them; staff with the library permission manage them.</p></div>
         </div>
 
         <h3 style="margin:1.8rem 0 .6rem">Size, width and height</h3>
@@ -292,7 +291,7 @@
         </div>
         <div class="grid g2" style="margin-top:1.4rem;align-items:center">
             <img class="shot" src="img/design.webp" alt="Design the shop: pick a piece" loading="lazy" style="max-width:18rem;justify-self:center">
-            <div class="card"><h3><svg><use href="#i-move"/></svg>Pick a piece</h3><p>Tattoo chair, tattoo bed, tool cart, artist stool, work lamp, street sign, flash wall, seat spot, bed spot. <b>Move / remove</b> lets you click any placed piece to move, turn or remove it. Pieces are saved and everyone sees them; up to 40 per studio.</p></div>
+            <div class="card"><h3><svg><use href="#i-move"/></svg>Pick a piece</h3><p>Tattoo chair, tattoo bed, dressing room, changing booth, tool cart, artist stool, work lamp, street sign, flash wall, seat spot, bed spot. <b>Move / remove</b> lets you click any placed piece to move, turn or remove it. Pieces are saved and everyone sees them; up to 40 per studio.</p></div>
         </div>
         <h3 style="margin:1.6rem 0 .8rem">The pieces (own 3D models)</h3>
         <div class="props" id="props"></div>
@@ -306,7 +305,7 @@
     <div class="win-head"><svg class="sw"><use href="#swallow"/></svg><h2>Outside station</h2><span class="sub">try the planner</span></div>
     <div class="win-body">
         <p class="lead"><code>/tattoostation</code> (or <code>/tattoo</code> &gt; Outside station). You place it <b>by hand, piece by piece</b>, and
-           <b>each piece is out for everybody the moment you press Place</b>. Up to <b>3 chairs, 2 beds, 2 tool carts and 2 lamps</b>, all within 15 m of the first piece.</p>
+           <b>each piece is out for everybody the moment you press Place</b>. Up to <b>3 chairs, 2 beds, 1 changing booth, 2 tool carts and 2 lamps</b>, all within 15 m of the first piece.</p>
         <div class="planner" style="margin-top:1rem">
             <div class="yard" id="yard"><div class="me" title="You"></div><div class="msg" id="yardMsg"></div></div>
             <div>
@@ -322,6 +321,7 @@
                 <p><code>/tattoostation</code> again = <b>add more</b>. <code>/tattoostation bed</code> starts with a bed.</p>
                 <p><b>Pack up</b>: <code>/tattoostation pack</code> or <code>/tattoo</code> &gt; Pack up. It also packs up when you go off duty or leave.</p>
                 <p>Customers sit / lie on it with target or E, and you start the session from there.</p>
+                <p><b>Changing booth</b> (1.14.0): the customer steps in and presses <kbd>E</kbd> (or the target option) to take their clothes off / put them back on. Or ask them in the chair with the shirt button.</p>
                 <p>Admins can turn outside stations off (<code>/tattooadmin</code> &gt; Settings).</p>
             </div>
         </div>
@@ -351,7 +351,6 @@
             <tr><td><svg class="i"><use href="#z-larm"/></svg> Left / right arm</td><td>At that arm's side</td></tr>
             <tr><td><svg class="i"><use href="#z-head"/></svg> Head &amp; neck</td><td>Upright, close in front</td></tr>
             <tr><td><svg class="i"><use href="#z-lleg"/></svg> Left / right leg</td><td>Kneeling in front of that leg</td></tr>
-            <tr><td><svg class="i"><use href="#i-hand"/></svg> Yourself</td><td>Arm: looking at it &middot; leg: crouched &middot; others: the kit pose</td></tr>
         </tbody></table>
     </div>
 </section>
@@ -409,6 +408,19 @@
             <div class="card"><h3><svg><use href="#i-image"/></svg>Files</h3><p>Every drawn / uploaded tattoo is a real picture file in <code>rkltattoo/saved</code> (pictures, designs, library). The database only keeps the names, so no database limit can stop a big tattoo.</p></div>
             <div class="card"><h3><svg><use href="#i-undo"/></svg>Updating</h3><p><b>Keep the <code>saved</code> folder</b> when you put in a new version, and back it up with your database. Or set <code>Config.Storage.Folder</code> to a folder outside the resource.</p></div>
             <div class="card"><h3><svg><use href="#i-eye"/></svg>At start</h3><p>The console says where the files are and how many. Files missing (folder deleted)? It says so in red: put the folder back. Older tattoos from the database move into files by themselves.</p></div>
+        </div>
+    </div>
+</section>
+
+<!-- ================================================================== PERFORMANCE -->
+<section id="perf" class="win">
+    <svg class="cn tl"><use href="#corner"/></svg><svg class="cn tr"><use href="#corner"/></svg>
+    <div class="win-head"><svg class="sw"><use href="#swallow"/></svg><h2>Server &amp; players' PCs</h2><span class="sub">how light it is</span></div>
+    <div class="win-body">
+        <div class="grid g3">
+            <div class="card"><h3><svg><use href="#i-light"/></svg>The server</h3><p>Almost nothing runs on a timer (a session check every 2 s, clean-ups every 15-20 s, the payroll); the rest only when someone does something. Pictures go over the web port, not the game network. At most <b>64 MB</b> of recently used pictures stay in memory: <code>Config.Performance.PictureCacheMB</code>.</p></div>
+            <div class="card"><h3><svg><use href="#i-eye"/></svg>Players' PCs</h3><p>Only the tattoos of players <b>in range</b> are loaded (players the game shows, about 400 m), not of everyone online. A tattooed body part takes 1 MB of graphics memory at Standard, 4 MB at Sharp, 16 MB at Very sharp.</p></div>
+            <div class="card"><h3><svg><use href="#i-turn"/></svg>Settings</h3><p><code>Config.Performance.LoadDistance = 0</code> (keep it: a smaller range means a player's look is rebuilt when they walk into it). <code>PrefetchDistance = 800</code>: tattoos of players that close load before their character appears, so they show straight away. <code>LoadAll = true</code> = everyone online, the old way. Many players with Very sharp tattoos: Sharp (1024) is the lighter choice.</p></div>
         </div>
     </div>
 </section>

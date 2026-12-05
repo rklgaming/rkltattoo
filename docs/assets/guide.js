@@ -105,23 +105,14 @@
     let zone = null;
     $('zBtns').innerHTML = D.zones.map((z) => `<button class="btn sm" data-z="${z.id}">${icon(z.icon)}${esc(z.label)}</button>`).join('');
     function paintBody() {
-        const on = $('artistOn').checked;
-        document.querySelectorAll('#fig .z').forEach((p) => {
-            const z = D.zones.find((x) => x.id === p.dataset.z);
-            p.classList.toggle('on', z.id === zone);
-            p.classList.toggle('reach', on && z.self === true);
-            p.classList.toggle('half', on && z.self === 'front');
-        });
+        document.querySelectorAll('#fig .z').forEach((p) => p.classList.toggle('on', p.dataset.z === zone));
         $('zBtns').querySelectorAll('button').forEach((b) => b.classList.toggle('on', b.dataset.z === zone));
-        $('reachTxt').innerHTML = on ? '<b style="color:#5fc9b6">Green</b> = you can reach it yourself (striped = the front only). The rest needs an artist.' : 'Nobody on duty: you can tattoo yourself anywhere.';
         if (!zone) return;
         const z = D.zones.find((x) => x.id === zone);
-        const selfTxt = !on ? 'Self tattoo: yes (nobody on duty).' : z.self === true ? 'Self tattoo: yes, you can see it.' : z.self === 'front' ? 'Self tattoo: the front only.' : 'Self tattoo: no - an artist has to do it.';
-        $('zInfo').innerHTML = `<h3>${icon(z.icon)}${esc(z.label)}</h3><p>${esc(z.note)}</p><p><b>${esc(selfTxt)}</b></p>`;
+        $('zInfo').innerHTML = `<h3>${icon(z.icon)}${esc(z.label)}</h3><p>${esc(z.note)}</p>`;
     }
     $('fig').onclick = (e) => { const p = e.target.closest('.z'); if (p) { zone = p.dataset.z; paintBody(); } };
     $('zBtns').onclick = (e) => { const b = e.target.closest('[data-z]'); if (b) { zone = b.dataset.z; paintBody(); } };
-    $('artistOn').onchange = paintBody;
     paintBody();
 
     // ------------------------------------------------------------------------------------------------- resize demo
@@ -274,7 +265,7 @@
     // ------------------------------------------------------------------------------------------------- station planner
     (function () {
         const yard = $('yard'), W = 24, H = 14, R = 15;
-        const kinds = [['chair', 'Tattoo chair', 'f-chair', 3], ['bed', 'Tattoo bed', 'f-bed', 2], ['cart', 'Tool cart', 'f-cart', 2], ['lamp', 'Work lamp', 'f-lamp', 2]];
+        const kinds = [['chair', 'Tattoo chair', 'f-chair', 3], ['bed', 'Tattoo bed', 'f-bed', 2], ['booth', 'Changing booth', 'f-booth', 1], ['cart', 'Tool cart', 'f-cart', 2], ['lamp', 'Work lamp', 'f-lamp', 2]];
         let cur = 'chair', placed = [], msgT = 0;
         const me = { x: W / 2, y: H * 0.86 };
         const count = (k) => placed.filter((p) => p.k === k).length;
@@ -339,7 +330,7 @@
     // ------------------------------------------------------------------------------------------------- admin tour
     (function () {
         const T = [
-            ['settings', 'Settings', 'admin', 'Prices (lowest, highest, starting), the artist\'s %, self tattoo on / off + ink price + the rule while an artist is on duty, the studio / chair rule, outside stations on / off, the tattoo sharpness, and the Tattoo Supply (on / off, machine and ink prices).'],
+            ['settings', 'Settings', 'admin', 'Prices (lowest, highest, starting), the artist\'s %, the studio / chair rule, outside stations on / off, the tattoo sharpness, and the Tattoo Supply (on / off, machine and ink prices).'],
             ['studios', 'Studios', 'studio_rules', 'Add a studio where you stand, rename it, its size (radius), a map blip, move it, remove it; each row shows its artists and money. Rules = what that studio may tattoo: free drawing, own pictures, game tattoos + which collections, which body parts, its own prices and game tattoo %.'],
             ['game', 'Game tattoos', 'admin_game', 'Game tattoos on / off, the game tattoo shop (no artist on duty) on / off, the price as a % of the game\'s own price, the lowest price, and an own price for a whole collection. The table shows each collection\'s tattoos and prices now.'],
             ['players', 'Players', null, 'Everybody online with their tattoos: edit anybody\'s tattoos (no asking, no payment) or remove all tattoos of a player (drawn and game tattoos).'],
