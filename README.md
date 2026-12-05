@@ -65,7 +65,7 @@ and **every player sees it**. Artists, grades, salaries, studios, rules and furn
 1. Download **rkltattoo** from the RKL Scripts store on Tebex. (This repository is the guide only, it does not hold the script.)
 2. Put the `rkltattoo` folder in your resources and add `ensure rkltattoo` to `server.cfg`, after `oxmysql` and your framework.
 3. **Restart the whole server** and join. The database tables and the grades are made by themselves.
-4. Add the tattoo machine and ink to your inventory: `install/ox_inventory_items.lua` + `install/images` (ESX / QBCore files included too).
+4. Add the tattoo machine and ink to your inventory: the code to paste (ox_inventory, QBCore / Qbox, ESX) is in the script's `README.md` under Install > Items and in the [guide](https://rklgaming.github.io/rkltattoo/#install); the pictures are in `install/images`.
 5. Make yourself the studio owner: `/settattoo [your id] 4` (server console: without the `/`).
 6. Add your studio where you stand: `/tattooadmin` > Studios. Done.
 7. Using illenium-appearance? Set `Config.RCoreTattoosCompatibility = true` in `illenium-appearance/shared/config.lua` (rcore is not needed).

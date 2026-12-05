@@ -85,7 +85,24 @@
             <li data-k="drop"><div class="num"><span>2</span></div><div><b>Put the folder in your resources</b><p>The folder is called <code>rkltattoo</code>. Needs <code>oxmysql</code>. ESX, QBCore and Qbox are found by themselves; nothing = standalone.</p></div></li>
             <li data-k="cfg"><div class="num"><span>3</span></div><div><b>Start it after your framework</b><p>In <code>server.cfg</code>, after oxmysql and your framework:</p><pre>ensure rkltattoo</pre></div></li>
             <li data-k="restart"><div class="num"><span>4</span></div><div><b>Restart the whole server and join</b><p>The first start makes the database tables and the grades by itself. The tattoo slots and props are streamed files, so restart the server (not only the resource).</p></div></li>
-            <li data-k="items"><div class="num"><span>5</span></div><div><b>Add the tattoo machine and ink to your inventory</b><p>ox_inventory: paste <code>install/ox_inventory_items.lua</code> into <code>ox_inventory/data/items.lua</code> and copy <code>install/images</code> into <code>ox_inventory/web/images</code>. ESX: <code>install/esx_items.sql</code>. QBCore / Qbox: <code>install/qb_items.lua</code>. Not wanted: <code>Config.ArtistItems = false</code>.</p></div></li>
+            <li data-k="items"><div class="num"><span>5</span></div><div><b>Add the tattoo machine and ink to your inventory</b><p><strong>ox_inventory</strong> (any framework): paste this into <code>ox_inventory/data/items.lua</code>, inside the big <code>return { ... }</code>, and copy the two pictures from <code>install/images</code> into <code>ox_inventory/web/images</code>.</p><pre>    ['tattoo_machine'] = {
+        label = 'Tattoo Machine',
+        weight = 800,
+        stack = false,
+        close = true,
+        description = 'A coil tattoo machine. Tattoo artists need one for custom work.',
+    },
+
+    ['tattoo_ink'] = {
+        label = 'Tattoo Ink',
+        weight = 100,
+        stack = true,
+        close = true,
+        description = 'A bottle of tattoo ink. An artist uses one per body part of custom work.',
+    },</pre><p><strong>QBCore / Qbox without ox_inventory</strong>: paste into <code>qb-core/shared/items.lua</code> and copy the pictures to <code>qb-inventory/html/images</code>.</p><pre>tattoo_machine = { name = 'tattoo_machine', label = 'Tattoo Machine', weight = 800, type = 'item', image = 'tattoo_machine.png', unique = true, useable = false, shouldClose = true, description = 'A coil tattoo machine. Tattoo artists need one for custom work.' },
+tattoo_ink     = { name = 'tattoo_ink', label = 'Tattoo Ink', weight = 100, type = 'item', image = 'tattoo_ink.png', unique = false, useable = false, shouldClose = true, description = 'A bottle of tattoo ink. An artist uses one per body part of custom work.' },</pre><p><strong>ESX without ox_inventory</strong>: run once in your database (also in <code>install/esx_items.sql</code>).</p><pre>INSERT IGNORE INTO `items` (`name`, `label`, `weight`, `rare`, `can_remove`) VALUES
+    ('tattoo_machine', 'Tattoo Machine', 1, 0, 1),
+    ('tattoo_ink', 'Tattoo Ink', 1, 0, 1);</pre><p>The same code is in the script's <code>README.md</code> (Install &gt; Items). Restart the server after adding them. Not wanted: <code>Config.ArtistItems = false</code>.</p></div></li>
             <li data-k="artist"><div class="num"><span>6</span></div><div><b>Make yourself the studio owner</b><p>In game as an admin (1 = your server id, 4 = Studio Owner). In the server console, leave out the <code>/</code>.</p><pre>/settattoo 1 4</pre></div></li>
             <li data-k="illenium"><div class="num"><span>7</span></div><div><b>illenium-appearance? One setting</b><p>In <code>illenium-appearance/shared/config.lua</code>. rcore is <b>not</b> needed, the setting only has that name: illenium then leaves tattoos to rkltattoo (its own tattoo shop is hidden) and tells it to put them back every time it changes clothes / hair. Other appearance scripts: nothing to do.</p><pre>Config.RCoreTattoosCompatibility = true</pre></div></li>
             <li data-k="calib"><div class="num"><span>8</span></div><div><b>Optional: check a tattoo and the studio</b><p>Tattoo a friend next to you (<code>/tattoo</code> &gt; new session, or as an admin <code>/tattooadmin</code> &gt; Players &gt; Edit tattoos). If it sits wrong, <code>/tattooadmin</code> &gt; Calibrate. Add your studio where you stand: <code>/tattooadmin</code> &gt; Studios.</p></div></li>

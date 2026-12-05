@@ -106,8 +106,8 @@ input.inp:focus, select.inp:focus { outline: 3px solid var(--mustard); }
 .feat .card span { font-size: .86rem; color: var(--txt-dim); }
 
 /* ---------- install checklist ---------- */
-.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: .7rem; }
-.steps li { display: grid; grid-template-columns: auto 1fr; gap: .9rem; align-items: start; padding: .8rem 1rem; background: var(--ink-2); border: 2px solid var(--line); border-radius: .45rem; box-shadow: var(--hard); cursor: pointer; }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: .7rem; }
+.steps li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .9rem; align-items: start; padding: .8rem 1rem; background: var(--ink-2); border: 2px solid var(--line); border-radius: .45rem; box-shadow: var(--hard); cursor: pointer; }
 .steps li .num { width: 2.1rem; height: 2.1rem; border-radius: 50%; display: grid; place-items: center; font-weight: 900; color: var(--paper); background: var(--red);
     border: 2px solid var(--line); box-shadow: 2px 2px 0 var(--line); }
 .steps li.done .num { background: var(--teal); }
@@ -115,7 +115,7 @@ input.inp:focus, select.inp:focus { outline: 3px solid var(--mustard); }
 .steps li.done .num span { display: none; }
 .steps li b { display: block; }
 .steps li p { margin: .2rem 0 0; color: var(--txt-dim); font-size: .92rem; }
-.steps li pre { margin: .5rem 0 0; padding: .55rem .8rem; background: #0a0908; border: 2px solid #2c2622; border-radius: .35rem; color: #ffd9a0; overflow-x: auto; font-size: .85rem; }
+.steps li pre { margin: .5rem 0 0; padding: .55rem .8rem; background: #0a0908; border: 2px solid #2c2622; border-radius: .35rem; color: #ffd9a0; overflow-x: auto; font-size: .85rem; cursor: text; }
 .progress { height: .8rem; border: 2px solid var(--line); border-radius: 1rem; background: var(--ink-3); overflow: hidden; margin: 0 0 1rem; box-shadow: 2px 2px 0 var(--line); }
 .progress i { display: block; height: 100%; width: 0; background: repeating-linear-gradient(45deg, var(--teal) 0 8px, var(--teal-dk) 8px 16px); transition: width .3s; }
 
