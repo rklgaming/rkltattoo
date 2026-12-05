@@ -1,6 +1,6 @@
 /* RKL Tattoo Studio guide - the words and tables (plain data, no game code) */
 window.TG = {
-    version: '1.14.0',
+    version: '1.14.1',
     tebex: '',              // the Tebex page of the script: the download buttons use it when it is filled in
 
     // ---------------------------------------------------------------------------------------------------------
@@ -18,6 +18,7 @@ window.TG = {
         { cmd: '/settattoo [id] [grade] [studio]', who: ['admin', 'console'], what: 'The same, for one studio: the studio number from /tattooadmin > Studios. Every artist works in one studio.' },
         { cmd: '/settattoo [id] fire', who: ['admin', 'console'], what: 'Take a player off the artist list.' },
         { cmd: '/tattooadmin', who: ['admin'], what: 'The admin panel: settings (+ Tattoo Supply prices), studios (+ each studio\'s rules), game tattoos, players, artists, calibration.' },
+        { cmd: '/selftattoo', who: ['admin'], what: 'Tattoo yourself to test designs, the body guide and game tattoos: your own body, every body part, free, saved straight away. Players get their tattoos from an artist (they get "Admins only").' },
         { cmd: '/tattooprop x y z rx ry rz', who: ['admin'], what: 'Move the tattoo machine in the artist\'s hand; the numbers for the config are printed in F8.' },
         { cmd: 'rkltattoo', who: ['console'], what: 'Server console: a one-line status (framework, artists, studios, slots in use).' },
     ],
@@ -199,7 +200,8 @@ window.TG = {
 
     // ---------------------------------------------------------------------------------------------------------
     changelog: [
-        ['1.14.0', 'Clothes off in the chair: the artist presses the shirt button in the tattoo screen and the customer gets "Take your clothes off?" (Take off / Keep on). Take off = the clothes come off right where they sit, the tattoos stay on, everyone sees the same; the button stays lit and puts them back on. Changing booth: a new piece for the outside station (and Design the shop), our own model with folding walls, a curtain, a mirror and a lantern; it works like the dressing room. The station help lists its pieces from Config.Outside.Pieces. The inventory item code (ox_inventory, QBCore / Qbox) is now in the README and in Install step 5 instead of .lua files.'],
+        ['1.14.1', 'Admins can tattoo themselves again to test: /selftattoo (free, every body part, saved straight away). Players still get every custom tattoo from an artist. The inventory item code moved into the README (no .lua files in install).'],
+        ['1.14.0', 'Clothes off in the chair: the artist presses the shirt button in the tattoo screen and the customer gets "Take your clothes off?" (Take off / Keep on). Take off = the clothes come off right where they sit, the tattoos stay on, everyone sees the same; the button stays lit and puts them back on. Changing booth: a new piece for the outside station (and Design the shop), our own model with folding walls, a curtain, a mirror and a lantern; it works like the dressing room. The station help lists its pieces from Config.Outside.Pieces.'],
         ['1.13.0', 'Dressing room: a new studio piece in Design the shop (our own model). The customer steps in, changes, and the clothes come off for the tattoo; again = back on (they also come back on when the session ends or they walk away). Everyone sees the same. Self tattoo is gone: every custom tattoo is done by an artist (the game tattoo shop is still there when no artist is on duty). /tattooclothes has no key by default and is meant for places without a dressing room. An admin edit that cannot be saved now says so.'],
         ['1.12.3', 'The customer takes their own clothes off for the tattoo (/tattooclothes or the J key, back on when the session ends) and everyone sees the same; the artist\'s view follows. The artist\'s view no longer leaves the customer undressed after a session. Players who come into view (or join) later now see the tattoos of players who were already there: their pictures load ahead.'],
         ['1.12.2', 'Tattoos show the moment they are drawn, saved or loaded: the tattoo slots are set up only once the game has their file loaded (before, a slot set up too early stayed invisible until the next save).'],
