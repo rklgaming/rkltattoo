@@ -26,6 +26,7 @@
     <a class="n" href="#game"><svg class="i"><use href="#f-flash"/></svg>Game tattoos &amp; shop</a>
     <a class="n" href="#sharp"><svg class="i"><use href="#i-eye"/></svg>Sharpness</a>
     <a class="n" href="#extras"><svg class="i"><use href="#f-flash"/></svg>Extras (1.15.0)</a>
+    <a class="n" href="#lettering"><svg class="i"><use href="#i-text"/></svg>Lettering (1.16.0)</a>
     <div class="group">The place</div>
     <a class="n" href="#design"><svg class="i"><use href="#i-move"/></svg>Design the shop</a>
     <a class="n" href="#station"><svg class="i"><use href="#f-cart"/></svg>Outside station</a>
@@ -190,7 +191,7 @@ tattoo_cream   = { name = 'tattoo_cream', label = 'Aftercare Cream', weight = 10
         <div class="spots" id="spots"><img class="shot" src="img/studio.webp" alt="The drawing studio" loading="lazy"></div>
         <div class="spotinfo" id="spotInfo"><div class="num">?</div><div><b>Click a red dot</b><div class="dim">Each part of the studio is explained here.</div></div></div>
         <div class="grid g3" style="margin-top:1.4rem">
-            <div class="card"><h3><svg><use href="#i-text"/></svg>Text &amp; banners</h3><p>14 fonts (script, old English, typewriter ...), bold, italic, outline, and an <b>Arc</b> slider for curved banner text.</p></div>
+            <div class="card"><h3><svg><use href="#i-text"/></svg>Text &amp; banners</h3><p>36 tattoo fonts, bold, italic, outline, an <b>Arc</b> slider for curved text, shade, fade and ribbon banners; ready-made <b>Text designs</b>. See <a href="#lettering">Lettering</a>.</p></div>
             <div class="card"><h3><svg><use href="#i-undo"/></svg>Undo / redo</h3><p><kbd>Ctrl</kbd>+<kbd>Z</kbd> / <kbd>Ctrl</kbd>+<kbd>Y</kbd>. Hold <kbd>Space</kbd> to scroll around the body. <kbd>Tab</kbd> hides the panel to watch the scene.</p></div>
             <div class="card"><h3><svg><use href="#i-shirt"/></svg>Finish</h3><p>Fresh &amp; sharp, healed, or old &amp; faded. <b>Clear part</b> = laser removal of that body part.</p></div>
         </div>
@@ -337,6 +338,32 @@ tattoo_cream   = { name = 'tattoo_cream', label = 'Aftercare Cream', weight = 10
             <div class="card"><h3><svg><use href="#i-light"/></svg>Discord sales log + self tattoo price</h3><p>Paste a <b>Discord webhook</b> link: every sale (artist, customer, body parts, price, studio) is posted there; <b>Send a test</b> checks it. Only admins see the link. <b>Self tattoo price</b>: what a player pays per body part of their own work at <code>/selftattoo</code> (while no artist is on duty). 0 = free.</p></div>
         </div>
         <img class="shot" src="img/extras.webp" alt="/tattooadmin > Extras" loading="lazy" style="margin-top:1.2rem;max-width:40rem">
+    </div>
+</section>
+
+<!-- ================================================================== LETTERING (1.16.0) -->
+<section id="lettering" class="win">
+    <svg class="cn tl"><use href="#corner"/></svg><svg class="cn tr"><use href="#corner"/></svg>
+    <div class="win-head"><svg class="sw"><use href="#swallow"/></svg><h2>Lettering</h2><span class="sub">1.16.0 &middot; tattoo fonts, text designs, your own fonts</span></div>
+    <div class="win-body">
+        <p class="lead">Tattoo text that looks like real tattoo lettering: <b>36 fonts</b>, shade, fade, double outlines and <b>ribbon banners</b>, ready-made <b>text designs</b>, and fonts the artists import themselves.</p>
+        <img class="shot" src="img/lettering.webp" alt="A ribbon banner, a Chicano shade and a Roman date on the torso" loading="lazy" style="display:block;max-width:30rem;margin:0 auto">
+        <div class="grid g2" style="margin-top:1.2rem;align-items:center">
+            <img class="shot" src="img/letter.webp" alt="Text designs" loading="lazy">
+            <div class="card"><h3><svg><use href="#i-text"/></svg>Text designs</h3><p>The <b>ribbon button</b> under the text tool (or <kbd>G</kbd>). Type your <b>Words</b> and a <b>Second line</b> (a date, a name) and click a design: Classic script, Fine line, Old English, Chest arc, Chicano shade, Black &amp; grey, Old school banner, Red banner, Pennant, Memorial, Roman date, Typewriter quote, Knuckles, Stencil, Western, Gothic fade, Traditional red, Neo traditional, Double outline, Medieval smile, Marker, Metal. <b>Roman numerals</b> turns <code>12.06.2026</code> into <code>XII &middot; VI &middot; MMXXVI</code>. A design becomes normal text layers: change anything after. <b>Studio's</b> = the designs your artists saved.</p></div>
+        </div>
+        <div class="grid g2" style="margin-top:1.2rem;align-items:center">
+            <div class="card"><h3><svg><use href="#i-brush"/></svg>The font list</h3><p>The <b>Font</b> button of a text opens every font written in your own words: Script, Old English, Old school, Roman, Hand + typewriter, Dark + medieval, the studio's <b>Imported</b> fonts and <b>This PC</b> (fonts of your own computer, only when it has them). Find one by name. The new fonts are free fonts (SIL Open Font License / Apache 2.0), shipped unchanged with their licences.</p></div>
+            <img class="shot" src="img/fonts.webp" alt="The font list" loading="lazy">
+        </div>
+        <div class="grid g2" style="margin-top:1.2rem;align-items:center">
+            <img class="shot" src="img/lettering_fx.webp" alt="Lettering effects" loading="lazy" style="max-width:16rem;justify-self:center">
+            <div class="card"><h3><svg><use href="#i-edit"/></svg>Lettering effects</h3><p>Under the text's settings: <b>Letter spacing</b>, <b>Second outline</b> (a double outline in another colour), <b>Shade</b> (a drop shade: distance, direction, colour), <b>Fade</b> (black and grey: full ink at the top, lighter at the bottom) and <b>Banner</b>: a <b>Ribbon</b> with folded ends or a <b>Pennant band</b> behind the words, following the arc, filled or left as skin. <b>Save as text design</b> keeps the look (not the words) for the whole studio.</p></div>
+        </div>
+        <div class="grid g2" style="margin-top:1.2rem">
+            <div class="card"><h3><svg><use href="#i-image"/></svg>Import your own font</h3><p><b>Import a font</b> in the font list (or the <b>+</b> beside Font), or drop the file on the list: a <code>.ttf</code>, <code>.otf</code>, <code>.woff</code> or <code>.woff2</code> up to 800 KB. It is checked, you name it, and every artist on the server can use it. Only import fonts you may use (free fonts are fine). The one who added it, or an admin, removes it with the x. Finished tattoos are pictures: removing a font never changes a tattoo already made.</p></div>
+            <div class="card"><h3><svg><use href="#i-light"/></svg>Switches</h3><p><code>/tattooadmin</code> &gt; Extras &gt; <b>Lettering</b>: artists may import fonts (admins always can), the biggest font (KB), the most fonts, artists may save text designs, the most text designs. First values: <code>Config.Extras</code> (ImportFonts, FontMaxKB, FontLimit, TextDesigns, TextDesignLimit).</p></div>
+        </div>
     </div>
 </section>
 
