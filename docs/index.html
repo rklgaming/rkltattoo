@@ -25,6 +25,7 @@
     <a class="n" href="#pictures"><svg class="i"><use href="#i-image"/></svg>Pictures &amp; library</a>
     <a class="n" href="#game"><svg class="i"><use href="#f-flash"/></svg>Game tattoos &amp; shop</a>
     <a class="n" href="#sharp"><svg class="i"><use href="#i-eye"/></svg>Sharpness</a>
+    <a class="n" href="#extras"><svg class="i"><use href="#f-flash"/></svg>Extras (1.15.0)</a>
     <div class="group">The place</div>
     <a class="n" href="#design"><svg class="i"><use href="#i-move"/></svg>Design the shop</a>
     <a class="n" href="#station"><svg class="i"><use href="#f-cart"/></svg>Outside station</a>
@@ -85,7 +86,7 @@
             <li data-k="drop"><div class="num"><span>2</span></div><div><b>Put the folder in your resources</b><p>The folder is called <code>rkltattoo</code>. Needs <code>oxmysql</code>. ESX, QBCore and Qbox are found by themselves; nothing = standalone.</p></div></li>
             <li data-k="cfg"><div class="num"><span>3</span></div><div><b>Start it after your framework</b><p>In <code>server.cfg</code>, after oxmysql and your framework:</p><pre>ensure rkltattoo</pre></div></li>
             <li data-k="restart"><div class="num"><span>4</span></div><div><b>Restart the whole server and join</b><p>The first start makes the database tables and the grades by itself. The tattoo slots and props are streamed files, so restart the server (not only the resource).</p></div></li>
-            <li data-k="items"><div class="num"><span>5</span></div><div><b>Add the tattoo machine and ink to your inventory</b><p><strong>ox_inventory</strong> (any framework): paste this into <code>ox_inventory/data/items.lua</code>, inside the big <code>return { ... }</code>, and copy the two pictures from <code>install/images</code> into <code>ox_inventory/web/images</code>.</p><pre>    ['tattoo_machine'] = {
+            <li data-k="items"><div class="num"><span>5</span></div><div><b>Add the tattoo machine, ink and aftercare cream to your inventory</b><p><strong>ox_inventory</strong> (any framework): paste this into <code>ox_inventory/data/items.lua</code>, inside the big <code>return { ... }</code>, and copy the three pictures from <code>install/images</code> into <code>ox_inventory/web/images</code>.</p><pre>    ['tattoo_machine'] = {
         label = 'Tattoo Machine',
         weight = 800,
         stack = false,
@@ -99,10 +100,21 @@
         stack = true,
         close = true,
         description = 'A bottle of tattoo ink. An artist uses one per body part of custom work.',
+    },
+
+    ['tattoo_cream'] = {
+        label = 'Aftercare Cream',
+        weight = 100,
+        stack = true,
+        close = true,
+        description = 'Tattoo aftercare cream. Put it on a fresh tattoo and it heals faster.',
+        client = { export = 'rkltattoo.useCream' },
     },</pre><p><strong>QBCore / Qbox without ox_inventory</strong>: paste into <code>qb-core/shared/items.lua</code> and copy the pictures to <code>qb-inventory/html/images</code>.</p><pre>tattoo_machine = { name = 'tattoo_machine', label = 'Tattoo Machine', weight = 800, type = 'item', image = 'tattoo_machine.png', unique = true, useable = false, shouldClose = true, description = 'A coil tattoo machine. Tattoo artists need one for custom work.' },
-tattoo_ink     = { name = 'tattoo_ink', label = 'Tattoo Ink', weight = 100, type = 'item', image = 'tattoo_ink.png', unique = false, useable = false, shouldClose = true, description = 'A bottle of tattoo ink. An artist uses one per body part of custom work.' },</pre><p><strong>ESX without ox_inventory</strong>: run once in your database (also in <code>install/esx_items.sql</code>).</p><pre>INSERT IGNORE INTO `items` (`name`, `label`, `weight`, `rare`, `can_remove`) VALUES
+tattoo_ink     = { name = 'tattoo_ink', label = 'Tattoo Ink', weight = 100, type = 'item', image = 'tattoo_ink.png', unique = false, useable = false, shouldClose = true, description = 'A bottle of tattoo ink. An artist uses one per body part of custom work.' },
+tattoo_cream   = { name = 'tattoo_cream', label = 'Aftercare Cream', weight = 100, type = 'item', image = 'tattoo_cream.png', unique = false, useable = true, shouldClose = true, description = 'Tattoo aftercare cream. Put it on a fresh tattoo and it heals faster.' },</pre><p><strong>ESX without ox_inventory</strong>: run once in your database (also in <code>install/esx_items.sql</code>).</p><pre>INSERT IGNORE INTO `items` (`name`, `label`, `weight`, `rare`, `can_remove`) VALUES
     ('tattoo_machine', 'Tattoo Machine', 1, 0, 1),
-    ('tattoo_ink', 'Tattoo Ink', 1, 0, 1);</pre><p>The same code is in the script's <code>README.md</code> (Install &gt; Items). Restart the server after adding them. Not wanted: <code>Config.ArtistItems = false</code>.</p></div></li>
+    ('tattoo_ink', 'Tattoo Ink', 1, 0, 1),
+    ('tattoo_cream', 'Aftercare Cream', 1, 0, 1);</pre><p>The same code is in the script's <code>README.md</code> (Install &gt; Items). Restart the server after adding them. ESX, QBCore and Qbox make the cream usable by themselves; ox_inventory uses the <code>client = { export = ... }</code> line. Not wanted: <code>Config.ArtistItems = false</code> (machine + ink), the cream in <code>/tattooadmin</code> &gt; Extras.</p></div></li>
             <li data-k="artist"><div class="num"><span>6</span></div><div><b>Make yourself the studio owner</b><p>In game as an admin (1 = your server id, 4 = Studio Owner). In the server console, leave out the <code>/</code>.</p><pre>/settattoo 1 4</pre></div></li>
             <li data-k="illenium"><div class="num"><span>7</span></div><div><b>illenium-appearance? One setting</b><p>In <code>illenium-appearance/shared/config.lua</code>. rcore is <b>not</b> needed, the setting only has that name: illenium then leaves tattoos to rkltattoo (its own tattoo shop is hidden) and tells it to put them back every time it changes clothes / hair. Other appearance scripts: nothing to do.</p><pre>Config.RCoreTattoosCompatibility = true</pre></div></li>
             <li data-k="calib"><div class="num"><span>8</span></div><div><b>Optional: check a tattoo and the studio</b><p>Tattoo a friend next to you (<code>/tattoo</code> &gt; new session, or as an admin <code>/tattooadmin</code> &gt; Players &gt; Edit tattoos). If it sits wrong, <code>/tattooadmin</code> &gt; Calibrate. Add your studio where you stand: <code>/tattooadmin</code> &gt; Studios.</p></div></li>
@@ -295,12 +307,45 @@ tattoo_ink     = { name = 'tattoo_ink', label = 'Tattoo Ink', weight = 100, type
     </div>
 </section>
 
+<!-- ================================================================== EXTRAS (1.15.0) -->
+<section id="extras" class="win">
+    <svg class="cn tl"><use href="#corner"/></svg><svg class="cn tr"><use href="#corner"/></svg>
+    <div class="win-head"><svg class="sw"><use href="#swallow"/></svg><h2>Extras</h2><span class="sub">1.15.0 &middot; all in /tattooadmin &gt; Extras</span></div>
+    <div class="win-body">
+        <p class="lead">Six extras for the studio. Every switch and number is changed <b>in game</b> (<code>/tattooadmin</code> &gt; Extras) and works at once; <code>Config.Extras</code> only holds the first values.</p>
+        <div class="grid g2" style="align-items:center">
+            <img class="shot" src="img/flash.webp" alt="The flash wall window" loading="lazy">
+            <div class="card"><h3><svg><use href="#f-flash"/></svg>Flash wall</h3><p>Place a <b>Flash wall</b> with Design the shop. Customers stand in front of it and press <b>E</b> (or the target option): a window shows the studio's library designs (and the shared ones). They pick one and press <b>Call an artist with it</b>. The artists on duty are told which design, and in the session it waits on top of the library as <b>Customer's pick</b> (Use it).</p></div>
+        </div>
+        <div class="grid g2" style="margin-top:1.2rem;align-items:center">
+            <div class="card"><h3><svg><use href="#i-eye"/></svg>Show design: the customer says yes</h3><p>Before Finish the artist presses <b>Show design</b>. The customer sees the design on their own body and answers <b>Looks good</b> or <b>Change it</b>. Finish only works for body parts the customer said yes to; a change after the yes needs a new yes. Off: untick it in Extras.</p></div>
+            <img class="shot" src="img/approveask.webp" alt="The customer is asked about the design" loading="lazy" style="max-width:24rem;justify-self:center">
+        </div>
+        <div class="grid g2" style="margin-top:1.2rem;align-items:center">
+            <img class="shot" src="img/fresh.webp" alt="Healed, healing and fresh" loading="lazy">
+            <div class="card"><h3><svg><use href="#i-brush"/></svg>Healing + aftercare cream</h3><p>A new or changed tattoo looks <b>fresh</b>: red, swollen skin around the ink (right). After half the time it is lighter (middle), then healed (left). <b>Hours to heal</b>: 12. The <b>Aftercare Cream</b> item (sold in the Tattoo Supply, used from the inventory or with <code>/tattoocream</code>) takes 50% of the time left off. The hub shows an <b>Aftercare</b> card while a tattoo is fresh.</p></div>
+        </div>
+        <div class="grid g2" style="margin-top:1.2rem;align-items:center">
+            <div class="grid">
+                <img class="shot" src="img/rate.webp" alt="Rate your artist" loading="lazy" style="max-width:20rem">
+                <img class="shot" src="img/hub_extras.webp" alt="Aftercare and Our artists on the hub" loading="lazy">
+            </div>
+            <div class="card"><h3><svg><use href="#i-hand"/></svg>Ratings + portfolio</h3><p>After paying, the customer may give the artist <b>1 - 5 stars</b> and a short note (keys 1 - 5 work too). The hub (<code>/tattoo</code> in a studio) shows <b>Our artists</b> with their stars; a click opens the artist's portfolio: a small picture of every finished body part (the newest 12) and what customers said.</p><img class="shot" src="img/folio.webp" alt="An artist's portfolio" loading="lazy" style="margin-top:.8rem"></div>
+        </div>
+        <div class="grid g2" style="margin-top:1.2rem;align-items:center">
+            <div class="card"><h3><svg><use href="#i-edit"/></svg>Crew / gang designs</h3><p>Edit a library design (the pencil) and type a job or gang name under <b>Only for one crew / gang</b>. Only members see it on the flash wall, and no artist can put it on anyone else. Empty = everyone.</p></div>
+            <div class="card"><h3><svg><use href="#i-light"/></svg>Discord sales log + self tattoo price</h3><p>Paste a <b>Discord webhook</b> link: every sale (artist, customer, body parts, price, studio) is posted there; <b>Send a test</b> checks it. Only admins see the link. <b>Self tattoo price</b>: what a player pays per body part of their own work at <code>/selftattoo</code> (while no artist is on duty). 0 = free.</p></div>
+        </div>
+        <img class="shot" src="img/extras.webp" alt="/tattooadmin > Extras" loading="lazy" style="margin-top:1.2rem;max-width:40rem">
+    </div>
+</section>
+
 <!-- ================================================================== DESIGN -->
 <section id="design" class="win">
     <svg class="cn tl"><use href="#corner"/></svg><svg class="cn tr"><use href="#corner"/></svg>
     <div class="win-head"><svg class="sw"><use href="#swallow"/></svg><h2>Design the shop</h2><span class="sub">studio owner, managers, admins</span></div>
     <div class="win-body">
-        <p class="lead"><code>/tattoo</code> &gt; <b>Design the shop</b>, inside your studio. Pick a piece and place it with the <b>mouse gizmo</b>: the camera goes above the piece, arrows sit on it, a card explains each step.</p>
+        <p class="lead"><code>/tattoo</code> &gt; <b>Design the shop</b>, inside your studio. Pick a piece and place it with the <b>mouse gizmo</b>: the camera goes above the piece, arrows sit on it, a card explains each step. Since 1.15.0 a piece can also <b>lean</b> (X / Y rings, Fit slope, Level): see the tab "Lean it".</p>
         <div class="tabs" id="gzTabs"></div>
         <div class="grid g2">
             <div><img class="shot" id="gzImg" src="img/gizmo.webp" alt="The gizmo" loading="lazy"><p class="cap" id="gzCap"></p></div>
@@ -402,8 +447,8 @@ tattoo_ink     = { name = 'tattoo_ink', label = 'Tattoo Ink', weight = 100, type
         <div class="grid g2">
             <div class="grid">
                 <div class="row" style="gap:1.2rem;align-items:center">
-                    <img src="img/item_machine.webp" alt="Tattoo Machine" width="96" height="96"><img src="img/item_ink.webp" alt="Tattoo Ink" width="96" height="96">
-                    <p class="dim">The two items, with pictures made from the script's own machine model and an own ink bottle.</p>
+                    <img src="img/item_machine.webp" alt="Tattoo Machine" width="96" height="96"><img src="img/item_ink.webp" alt="Tattoo Ink" width="96" height="96"><img src="img/item_cream.webp" alt="Aftercare Cream" width="96" height="96">
+                    <p class="dim">The three items, with pictures made from the script's own machine model, an own ink bottle and an own cream tube. The cream (1.15.0) is for the customer: see Extras.</p>
                 </div>
                 <img class="shot" src="img/hub_supply.webp" alt="The Tattoo supplies card in the studio menu" loading="lazy" style="max-width:22rem">
             </div>

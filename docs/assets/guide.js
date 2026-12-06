@@ -249,6 +249,7 @@
             ['gizmo', 'Place a piece', 'Click the ground or drag the arrows, turn it, Snap to ground, Place. (Browser preview: in game the real piece stands where the coloured box is.)'],
             ['gizmopick', 'Move / remove', 'Click a piece (or a spot marker), move / turn it, then Save, Remove or Choose another. Done when finished. (Browser preview: in game you see your shop.)'],
             ['station', 'Outside station', 'Pick Chair / Bed / Cart / Lamp at the bottom, Place: out for everybody at once, the next one follows the mouse.'],
+            ['gizmo_tilt', 'Lean it (1.15.0)', 'In Turn the red and green rings lean the piece, or type X / Y / Z in degrees. Fit slope leans it like the ground under it, Level stands it straight again.'],
         ];
         $('gzTabs').innerHTML = T.map(([k, t], i) => `<button class="btn sm${i ? '' : ' on'}" data-k="${k}">${t}</button>`).join('');
         $('gzTabs').onclick = (e) => {
@@ -331,6 +332,7 @@
     (function () {
         const T = [
             ['settings', 'Settings', 'admin', 'Prices (lowest, highest, starting), the artist\'s %, the studio / chair rule, outside stations on / off, the tattoo sharpness, and the Tattoo Supply (on / off, machine and ink prices).'],
+            ['extras', 'Extras', 'extras', '1.15.0: the self tattoo price, Show design (the customer says yes first), the flash wall, healing (hours) + the aftercare cream (price, % it takes off), ratings + portfolio, crew / gang designs and the Discord sales log (Send a test). All saved in game and working at once.'],
             ['studios', 'Studios', 'studio_rules', 'Add a studio where you stand, rename it, its size (radius), a map blip, move it, remove it; each row shows its artists and money. Rules = what that studio may tattoo: free drawing, own pictures, game tattoos + which collections, which body parts, its own prices and game tattoo %.'],
             ['game', 'Game tattoos', 'admin_game', 'Game tattoos on / off, the game tattoo shop (no artist on duty) on / off, the price as a % of the game\'s own price, the lowest price, and an own price for a whole collection. The table shows each collection\'s tattoos and prices now.'],
             ['players', 'Players', null, 'Everybody online with their tattoos: edit anybody\'s tattoos (no asking, no payment) or remove all tattoos of a player (drawn and game tattoos).'],

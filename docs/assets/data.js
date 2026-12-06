@@ -1,6 +1,6 @@
 /* RKL Tattoo Studio guide - the words and tables (plain data, no game code) */
 window.TG = {
-    version: '1.14.2',
+    version: '1.15.0',
     tebex: '',              // the Tebex page of the script: the download buttons use it when it is filled in
 
     // ---------------------------------------------------------------------------------------------------------
@@ -10,6 +10,8 @@ window.TG = {
         { cmd: '/tattoostation', who: ['artist'], what: 'Place an outside station piece by piece: tattoo chairs, beds, a changing booth, a tool cart, lamps. Each piece is out for everybody as soon as you place it. Again = add more.' },
         { cmd: '/tattoostation bed', who: ['artist'], what: 'The same, starting with a tattoo bed.' },
         { cmd: '/tattoostation pack', who: ['artist'], what: 'Pack your whole outside station up.' },
+        { cmd: '/tattoocream', who: ['everyone'], what: 'Put aftercare cream on your fresh tattoos: they heal faster (uses one Aftercare Cream; the item from the inventory does the same).' },
+        { cmd: 'E at a flash wall', who: ['everyone'], what: 'Look at the flash wall: browse the studio\'s designs, pick one and call an artist with it.' },
         { cmd: '/tattoodebug', who: ['everyone'], what: 'Shows on screen which of your tattoos are worn (and more in F8, also your game tattoos). Use it when a tattoo does not show.' },
         { cmd: '/tattoorefresh', who: ['everyone'], what: 'Loads every tattoo picture again and dresses your character again.' },
         { cmd: '/tattoocancel', who: ['everyone'], what: 'Stop the tattoo session you are in.' },
@@ -17,7 +19,7 @@ window.TG = {
         { cmd: '/settattoo [id] [grade]', who: ['admin', 'console'], what: 'Make a player a tattoo artist or change their grade (0 = Apprentice ... 4 = Studio Owner). They keep their normal job. A new artist works in the studio you stand in (else the first one).' },
         { cmd: '/settattoo [id] [grade] [studio]', who: ['admin', 'console'], what: 'The same, for one studio: the studio number from /tattooadmin > Studios. Every artist works in one studio.' },
         { cmd: '/settattoo [id] fire', who: ['admin', 'console'], what: 'Take a player off the artist list.' },
-        { cmd: '/tattooadmin', who: ['admin'], what: 'The admin panel: settings (+ Tattoo Supply prices), studios (+ each studio\'s rules), game tattoos, players, artists, calibration.' },
+        { cmd: '/tattooadmin', who: ['admin'], what: 'The admin panel: settings (+ Tattoo Supply prices), Extras (flash wall, Show design, healing + cream, ratings, crew designs, Discord log, self tattoo price), studios (+ each studio\'s rules), game tattoos, players, artists, calibration.' },
         { cmd: '/selftattoo', who: ['admin'], what: 'Tattoo yourself to test designs, the body guide and game tattoos: your own body, every body part, free, saved straight away.' },
         { cmd: '/selftattoo', who: ['everyone'], what: 'Only with the admin setting "Players can tattoo themselves while no tattoo artist is on duty" and nobody on duty: tattoo yourself anywhere, your own drawings and pictures too (free), game tattoos at their listed price. Also the Tattoo yourself card in /tattoo.' },
         { cmd: '/tattooprop x y z rx ry rz', who: ['admin'], what: 'Move the tattoo machine in the artist\'s hand; the numbers for the config are printed in F8.' },
@@ -100,6 +102,9 @@ window.TG = {
         ['Click the ground', 'put the piece there'],
         ['Drag an arrow', 'red / green = slide, blue = up / down'],
         ['Turn (R) + drag the ring', 'turn it; Q / E = 15° steps'],
+        ['Turn: red / green ring', 'lean it (1.15.0): X forward / back, Y to the side; or type X / Y / Z'],
+        ['Fit slope (K)', 'lean it like the ground under it (a hill, a ramp)'],
+        ['Level (L)', 'stand it straight again'],
         ['Snap to ground (G)', 'flat on the floor'],
         ['Drag empty space / right-drag', 'look around'],
         ['Mouse wheel', 'zoom'],
@@ -153,6 +158,18 @@ window.TG = {
         { k: 'Config.Performance.LoadDistance', v: '0', d: "Players' PCs: other players' tattoos load as soon as the game has their character (in range, about 400 m). A number = only this close; a player who walks into that range then gets their look rebuilt once. Keep 0." },
         { k: 'Config.Performance.PrefetchDistance', v: '800', d: 'With LoadDistance 0: tattoos of players within this many metres load BEFORE their character appears on screen (the game shows characters from about 420 m and builds their tattoos right then). Keep it above 500. 0 = off.' },
         { k: 'Config.Performance.LoadAll', v: 'false', d: 'true = load every tattooed player online, wherever they are (the old way, more graphics memory).' },
+        { k: 'Config.Extras', v: 'see the rows below', d: '1.15.0: only the FIRST values. Admins change every one of them in game: /tattooadmin > Extras (saved there).' },
+        { k: 'Config.Extras.SelfPrice', v: '0', d: 'A player\'s /selftattoo (no artist on duty): price per body part of their own work. 0 = free.' },
+        { k: 'Config.Extras.Approve', v: 'true', d: 'Show design: the customer sees the design on their body and says yes before the artist can finish. A change after the yes needs a new yes.' },
+        { k: 'Config.Extras.FlashWall', v: 'true', d: 'Press E at a flash wall: browse the studio\'s designs, pick one, the artists are called with it.' },
+        { k: 'Config.Extras.Heal / HealHours', v: 'true / 12', d: 'New / changed tattoos look fresh (red, swollen skin around the ink) and heal over this many real hours.' },
+        { k: 'Config.Extras.Cream / CreamItem', v: "true / 'tattoo_cream'", d: 'The aftercare cream item: sold in the Tattoo Supply, used by the customer.' },
+        { k: 'Config.Extras.CreamPrice / CreamCut', v: '75 / 50', d: 'Its Tattoo Supply price; % of the healing time left that one cream takes off.' },
+        { k: 'Config.Extras.Ratings / PortfolioSize', v: 'true / 12', d: 'Customers rate the artist (1 - 5 stars + a note) after paying; the hub shows the stars and the newest works.' },
+        { k: 'Config.Extras.CrewDesigns', v: 'true', d: 'A library design can be kept for one job / gang: only its members see and get it.' },
+        { k: 'Config.Extras.Webhook', v: "''", d: 'A Discord webhook for every sale. Better pasted in game (/tattooadmin > Extras); never sent to players.' },
+        { k: 'Config.Design.Tilt', v: 'true', d: '1.15.0: the gizmo can lean a piece (slopes, a sign on a wall). false = turn only.' },
+        { k: 'Config.Commands', v: '+ tattoocream', d: '1.15.0: Cream = the aftercare cream command.' },
         { k: 'Config.HttpBase', v: 'nil', d: 'Leave empty. Only behind a proxy / domain: the address of the server\'s web port, e.g. https://my-domain.com/rkltattoo' },
     ],
 
@@ -169,6 +186,8 @@ window.TG = {
             ['I cannot start a session', 'session'],
             ['The customer sits too high / low', 'seat'],
             ['"You need a tattoo machine" / not enough ink', 'items'],
+            ['The artist cannot press Finish ("Show the design first")', 'approve'],
+            ['The tattoo looks red / swollen', 'fresh'],
             ['A customer cannot buy game tattoos', 'shopno'],
             ['Tattoos vanish after joining / changing clothes (illenium-appearance)', 'illenium'],
             ['The tattoos are gone after I updated the script', 'savedgone'],
@@ -193,6 +212,8 @@ window.TG = {
         artist: { fix: 'An admin types /settattoo [id] [grade] (or the studio owner hires you in Management).' },
         otherstudio: { fix: 'Every artist works in one studio. Work in your own studio (or at an outside station), or an admin moves you: /settattoo [id] [grade] [studio].' },
         items: { fix: 'Custom work needs a tattoo machine and one tattoo ink per body part. Buy them in your own studio: /tattoo > Tattoo supplies (an ox_inventory shop). The items must be in your inventory script first: see Install. Do not want items: Config.ArtistItems = false.' },
+        approve: { fix: 'Since 1.15.0 the customer says yes to the design first: press Show design, the customer answers Looks good / Change it, then Finish. A change after the yes needs a new Show design. Not wanted: /tattooadmin > Extras > untick "The customer sees the design first".' },
+        fresh: { fix: 'That is a fresh tattoo (1.15.0): it heals by itself (Extras > Hours to heal, 12 by default; lighter after half the time). Aftercare cream heals it faster: use the item or /tattoocream. Not wanted: /tattooadmin > Extras > untick the healing (every fresh look goes away at once).' },
         shopno: { fix: 'The shop opens with E in a studio only while no artist of that studio is on duty (with one on duty, E calls them). Check /tattooadmin > Game tattoos: game tattoos and the shop switched on, and the studio\'s Rules: Game tattoos ticked.' },
         illenium: { fix: 'illenium-appearance clears every tattoo when it sets clothes / hair. In illenium-appearance/shared/config.lua set Config.RCoreTattoosCompatibility = true (rcore is NOT needed, the setting only has that name): illenium then hides its own tattoo shop and tells rkltattoo to put the tattoos back at once. Without it they come back within a second or two. Tattoos bought in illenium before stay.' },
         savedgone: { fix: 'The pictures are files in rkltattoo/saved. If that folder was deleted with the old files, put it back from a backup (the console says how many files are missing at start). Keep the saved folder when you update.' },
@@ -202,6 +223,7 @@ window.TG = {
 
     // ---------------------------------------------------------------------------------------------------------
     changelog: [
+        ['1.15.0', 'Six extras, each switched and tuned in game (/tattooadmin > Extras): a flash wall customers browse to pick a design (the artist gets it as Customer\'s pick); Show design: the customer says yes before Finish; fresh tattoos look red and heal over time, with an aftercare cream item; a self tattoo price; artist ratings (stars + a note) and a portfolio of each artist\'s newest work on the hub; crew / gang-only library designs and a Discord sales log. The gizmo can lean a piece now: red / green rings, X / Y / Z in degrees, Fit slope and Level.'],
         ['1.14.2', 'A new admin setting (a checkbox in /tattooadmin > Settings): players can tattoo themselves while no tattoo artist is on duty, their own drawings and pictures too (free; game tattoos at their listed price). /selftattoo or the Tattoo yourself card in /tattoo. Off by default.'],
         ['1.14.1', 'Admins can tattoo themselves again to test: /selftattoo (free, every body part, saved straight away). Players still get every custom tattoo from an artist. The inventory item code moved into the README (no .lua files in install).'],
         ['1.14.0', 'Clothes off in the chair: the artist presses the shirt button in the tattoo screen and the customer gets "Take your clothes off?" (Take off / Keep on). Take off = the clothes come off right where they sit, the tattoos stay on, everyone sees the same; the button stays lit and puts them back on. Changing booth: a new piece for the outside station (and Design the shop), our own model with folding walls, a curtain, a mirror and a lantern; it works like the dressing room. The station help lists its pieces from Config.Outside.Pieces.'],
