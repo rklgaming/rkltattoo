@@ -1,6 +1,6 @@
 /* RKL Spray Paint guide - the words and tables (plain data, no game code) */
 window.SG = {
-    version: '1.2.0',
+    version: '1.3.0',
     tebex: '',              // the Tebex page of the script: the download buttons use it when it is filled in
 
     // ---------------------------------------------------------------------------------------------------------
@@ -16,7 +16,8 @@ window.SG = {
         { cmd: '/sprayperf', who: ['everyone'], what: '5 seconds: how many sprays are drawn near you and how long it takes (F8).' },
         { cmd: '/sprayadmin', who: ['admin'], what: 'The admin panel: Settings, Sprays (near / all: remove, go to, remove a player\'s, remove in a radius, save as a crew design), Zones (no-spray zones + legal walls), Crew designs, Turf (crew colours), Discord log.' },
         { cmd: '/sprayhand', who: ['admin'], what: 'Move the can, the sponge and the paint mist in the hand, live; saved for everyone.' },
-        { cmd: 'rklspray', who: ['console'], what: 'Server console: sprays, players, framework, the pictures folder.' },
+        { cmd: 'rklspray', who: ['console'], what: 'Server console: sprays, players, framework, the pictures folder, turf, police mode, where crews come from.' },
+        { cmd: 'rklspray crews <id>', who: ['console'], what: 'The crews (and their names) rklspray sees for a player: check that your gang system is connected.' },
     ],
 
     // ---------------------------------------------------------------------------------------------------------
@@ -63,7 +64,7 @@ window.SG = {
         ['set', 'Settings', 'spray_admin_set', 'Every number of the script, in groups: rules (spraying on, own pictures, players removing their own, sprays per player / on the server, sizes, spray time, cooldown, lifetime, uses per can, cleaning time), drawing (distance, how many, sharp ones, night and indoor shade, weathering), sound, police, turf and cleaning pay. Saved on the server, no restart. Double click a value to reset it.'],
         ['sprays', 'Sprays', null, 'Sprays near you or all of them: go to one, remove it, remove every spray of a player or every spray in a radius, or save one as a crew design.'],
         ['zones', 'Zones', 'spray_admin_zones', 'No-spray zones (nobody can spray there, e.g. hospitals) and legal walls (spraying there never calls the police). Add one where you stand with a radius; the ones from config.lua are shown too.'],
-        ['designs', 'Crew designs', 'spray_admin_designs', 'The saved crew designs: rename, change the crew (a job or gang name, several with commas, empty = everyone) or remove. Sprays already on walls stay.'],
+        ['designs', 'Crew designs', 'spray_admin_designs', 'The saved crew designs: rename, change the crew (pick one of the crews your gang system has, or type a gang / job name; several with commas, empty = everyone) or remove. The tab also says where crews come from on your server. Sprays already on walls stay.'],
         ['turf', 'Turf', 'spray_admin_turf', 'Every crew with its areas and tags. Pick a crew\'s colour on the map, or remove all sprays of a crew.'],
         ['discord', 'Discord log', 'spray_admin_discord', 'Paste a Discord webhook link and pick what is posted: new sprays (with the picture), sprays cleaned off by others and admin removals, turf changes. Save, then Test. The link stays on the server.'],
     ],
@@ -75,6 +76,7 @@ window.SG = {
         { k: 'Config.Ace / AdminGroups', v: "'rklspray.admin'", d: 'Admins: the framework admin groups (ESX owner / admin / superadmin, QBCore + Qbox god / admin) and anyone with this ACE.' },
         { k: 'Config.HttpBase', v: "''", d: 'Leave empty. Only behind a proxy / domain: the address of the server\'s web port, e.g. https://my.host/rklspray' },
         { k: 'Config.Commands', v: 'spray, sprayclean ...', d: 'The command names: Spray, Clean, Mine, Admin, Hand, Perf, Turf.' },
+        { k: 'Config.Gangs', v: 'Framework / Jobs / Scripts: on', d: 'Where crews come from: QBCore / Qbox gangs and ESX job2, the job, gang scripts in server/gangs.lua (rcore_gangs built in). Any other gang script: Gangs.Custom or SetPlayerCrew (see Your gang system).' },
         { k: 'Config.Item.Required', v: 'true', d: 'false = no items at all: /spray opens the studio for everyone, cans never run out, anyone cleans anything.' },
         { k: 'Config.Item.Name / Cleaner', v: "'spray_can' / 'spray_cleaner'", d: 'The item names. Cleaner \'\' = anyone can clean other people\'s sprays.' },
         { k: 'Config.Storage.Folder', v: "'saved'", d: 'Where the pictures are kept: saved = <resource>/saved/pictures, or a full path. Every spray and setting is in the server\'s own KVP store (no database).' },
@@ -91,7 +93,8 @@ window.SG = {
         { k: 'Weathering / WeatherFrom / WeatherMin', v: 'on / 0.6 / 0.35', d: 'After 60 % of its life a spray fades, down to 35 % on its last day.' },
         { k: 'NightShade / IndoorShade', v: '0.45 / 0.8', d: 'Sprays follow the light: brightness at midnight outdoors / inside interiors.' },
         { k: 'Winding / DoubleSided', v: "'ccw' / off", d: 'Only if sprays are invisible on your game build: Winding \'cw\' (DoubleSided only to test, it costs 2x).' },
-        { k: 'Sound / SoundVolume / SoundRange', v: 'on / 0.7 / 25 m', d: 'The hiss, the can being shaken and the sponge, made in the page (no sound files); others hear them by distance and side.' },
+        { k: 'Sound / SoundVolume / SoundRange', v: 'on / 0.7 / 25 m', d: 'The soft hiss of the can, the can being shaken and the sponge, made in the page (no sound files); others hear them by distance and side.' },
+        { k: 'Haze / HazeSize', v: '0.3 / 1.8', d: 'A soft cloud in the paint\'s colour round the spray jet (0 = off, 1 = thick) and how far it spreads.' },
         { k: 'PoliceAlert / AlertChance / AlertCooldown', v: 'on / 35 % / 120 s', d: 'A spray may be reported; one alert per player per cooldown. Never on legal walls, for admins or police.' },
         { k: 'AlertBlipTime / AlertRadius / AlertTellSprayer', v: '90 s / 60 m / on', d: 'Our own alert: how long the area stays on the map, how big it is (not centred on the spray), and the sprayer hears about it.' },
         { k: 'PoliceJobs', v: "'police,sheriff'", d: 'Jobs that get our own alert (and cd / qs dispatch).' },
@@ -135,7 +138,13 @@ window.SG = {
         aim: { fix: 'Look straight at the surface (Config.Aim.MinFacing) within reach (3.5 m). Very uneven spots (deeper than MaxDepth) and ceilings (Config.Aim.Ceiling) are refused. Make the piece smaller with the mouse wheel.' },
         hand: { fix: 'Admins: /sprayhand moves the can, the sponge and the mist live; Save keeps it for everyone (Settings CanPos / CanRot / MistPos / SpongePos ...).' },
         police: { fix: 'Check /sprayadmin > Settings: PoliceAlert on, AlertChance (35 % per spray), AlertCooldown (one alert per player per 120 s). Never reported: legal walls, admins, police players. Our own alert goes to the PoliceJobs jobs (QBCore / Qbox: on duty). With ps / cd / qs dispatch (Config.Police.Dispatch auto) the call is made from the sprayer\'s game: see client/police.lua if your dispatch version wants other fields.' },
-        turf: { fix: 'Turf runs on CREW DESIGNS only (plain sprays never count): an admin saves a design with a crew (a job / gang name exactly as the framework has it), members spray it. A square needs TurfMin (2) of a crew\'s designs. Check Turf and TurfMap are on. /sprayturf shows the counts where you stand.' },
+        turf: { q: 'What do you see?', a: [
+            ['No areas on the map at all', 'turfnone'], ['My gang\'s sprays do not count', 'turfcrew'], ['The map shows a key (grovestreet), not the gang name', 'turflabel'], ['Police or other jobs count as crews', 'turfjobs'],
+        ] },
+        turfnone: { fix: 'Turf runs on CREW DESIGNS only (plain sprays never count): an admin saves a design with a crew, members spray it. A square needs TurfMin (2) of a crew\'s designs and more than any other crew. Check Turf and TurfMap are on. /sprayturf shows the counts where you stand.' },
+        turfcrew: { fix: 'The sprayer must be in the design\'s crew, as your gang system has it. Type rklspray crews <id> in the server console: it lists the crews rklspray sees for that player. Empty? Your gang script is not read by itself: fill Gangs.Custom in server/gangs.lua or call exports.rklspray:SetPlayerCrew (see Your gang system). An admin who is not in the crew sprays for the design\'s first crew.' },
+        turflabel: { fix: 'Your gang system gives no name for the gang: pass a label in add(name, label) / SetPlayerCrew, or set one with exports.rklspray:SetCrewLabel(\'grovestreet\', \'Grove Street Families\') (kept after restarts).' },
+        turfjobs: { fix: 'Jobs count as crews (many ESX servers make gangs jobs), but only when a crew design is kept for that job. If your gangs are not jobs: Config.Gangs.Jobs = false.' },
         pay: { fix: 'Cleaning pays only for OTHER people\'s sprays, older than CleanPayMinAge (30 min), at most CleanPayHourMax (10) an hour, and only for CleanPayJobs if set. CleanPay 0 = off. Standalone has no money.' },
         sound: { fix: 'The sounds are made in the page (Web Audio), no files. Check Settings > Sound on, SoundVolume (0.7) and SoundRange (25 m for others). FiveM\'s own volume for the NUI / browser counts too.' },
         discord: { fix: '/sprayadmin > Discord log: paste the webhook link (channel settings > Integrations > Webhooks), tick what to post, Save, then Test. If Discord refuses the picture, a text post goes out instead.' },
@@ -144,6 +153,7 @@ window.SG = {
 
     // ---------------------------------------------------------------------------------------------------------
     changelog: [
+        ['1.3.0', 'Crews come from your own gang system (server/gangs.lua, Config.Gangs): QBCore / Qbox gangs, ESX jobs (+ job2), rcore_gangs built in; any other with Gangs.Custom, the SCRIPTS list or exports.rklspray:SetPlayerCrew. Gang names wherever players read a crew (/sprayturf, map areas, messages, Discord, /sprayadmin). Pick the crew from the crews the server knows. New exports PlayerCrews, SetPlayerCrew, SetCrewLabel, CrewLabel, CrewKey, TurfBoard, TurfAt; event rklspray:crewSprayed; console rklspray crews <id>. A soft paint haze round the spray jet. A softer, real can sound with uneven shake knocks.'],
         ['1.2.0', 'Spray sounds (shake, hiss, sponge) made in the page, heard by players nearby by distance and side. Police alerts: a chance per spray, a cooldown, legal walls, ps-dispatch / cd_dispatch / qs-dispatch or our own alert (note, sound, an area on the map). Gang turf from crew designs: squares held by the crew with the most tags, map areas in crew colours, crossing out rival tags, /sprayturf, /sprayadmin > Turf, exports and events. Pay for cleaning other people\'s sprays, with rules against abuse.'],
         ['1.1.0', '8 graffiti fonts and one-click text styles (Clean, Tag, Bubble, Wild, Stencil, Drippy, Spray, Marker) + Shuffle: bounce, fat letters, drips per letter, overspray colour, stencil cuts. 24 built-in stickers. Crew designs (job / gang). Discord log with the picture. Weathering.'],
         ['1.0.0', 'First release: the spray studio, sprays on walls, roads and poles that everyone sees and that stay after restarts, own can and sponge props, cleaning, /mysprays, /sprayadmin.'],

@@ -12,7 +12,7 @@
 
 <button class="btn sm" id="navBtn" aria-label="Menu">&#9776; Menu</button>
 <nav id="nav">
-    <div class="prods"><a href="index.html">Tattoo Studio</a><a class="on" href="spray.html">Spray Paint</a></div>
+    <div class="prods"><a href="index.html">Tattoo Studio</a><a class="on" href="spray.html">Spray Paint</a><a href="carspray.html">Car Spray</a></div>
     <a class="brand" href="#home"><svg><use href="#swallow"/></svg><span><b>Spray Paint</b><small>RKL Scripts &middot; guide</small></span></a>
     <div class="group">Start</div>
     <a class="n" href="#home"><svg class="i"><use href="#f-flash"/></svg>Overview</a>
@@ -26,6 +26,7 @@
     <a class="n" href="#clean"><svg class="i"><use href="#i-erase"/></svg>Cleaning &amp; pay</a>
     <div class="group">The streets</div>
     <a class="n" href="#turf"><svg class="i"><use href="#i-hand"/></svg>Gang turf</a>
+    <a class="n" href="#gangs"><svg class="i"><use href="#i-turn"/></svg>Your gang system</a>
     <a class="n" href="#police"><svg class="i"><use href="#i-eye"/></svg>Police alerts</a>
     <a class="n" href="#sound"><svg class="i"><use href="#i-light"/></svg>Sound &amp; weathering</a>
     <div class="group">Owners</div>
@@ -61,7 +62,7 @@
         <div class="card"><svg><use href="#i-text"/></svg><div><b>Graffiti text</b><span>8 graffiti fonts and one-click styles: Tag, Bubble, Wild, Stencil, Drippy ... Bouncing letters, real drips, overspray.</span></div></div>
         <div class="card"><svg><use href="#i-image"/></svg><div><b>Pictures &amp; stickers</b><span>Your own picture by file, link or Ctrl+V, with filters (stencil, poster, line ...), or one of 24 stickers.</span></div></div>
         <div class="card"><svg><use href="#i-move"/></svg><div><b>Anywhere</b><span>Walls, the road, poles, corners and kerbs: uneven surfaces get up to 4 x 4 pieces that follow them.</span></div></div>
-        <div class="card"><svg><use href="#i-hand"/></svg><div><b>Gang turf</b><span>Crew designs claim the part of the map they are sprayed in. Held areas show on the map in the crew's colour.</span></div></div>
+        <div class="card"><svg><use href="#i-hand"/></svg><div><b>Gang turf</b><span>Crew designs claim the part of the map they are sprayed in. Held areas show on the map in the crew's colour, with the gang's name. Crews come from your own gang system.</span></div></div>
         <div class="card"><svg><use href="#i-eye"/></svg><div><b>Police alerts</b><span>A witness may call it in: ps-dispatch, cd_dispatch, qs-dispatch or our own alert. Never on legal walls.</span></div></div>
         <div class="card"><svg><use href="#i-erase"/></svg><div><b>Clean it off, get paid</b><span>Scrub sprays off with the sponge. The city pays for cleaning other people's sprays, with rules against abuse.</span></div></div>
         <div class="card"><svg><use href="#i-light"/></svg><div><b>Light for 200 players</b><span>Pictures go over the web port, only nearby sprays are drawn, no database. Measure it with <code>/sprayperf</code>.</span></div></div>
@@ -152,7 +153,7 @@
             <div class="card"><h3><svg><use href="#i-image"/></svg>24 stickers</h3><p>Crown, skull, heart, star, bolt, flame, spade, dice, 8-ball, eye, lips, arrow, smiley, wings, burst, rose, bomb, spray can, money bag, diamond, ace, dollar, mask, cloud. Click one: it lands on the canvas in its own colours, or press <b>My colour</b> to use your paint colour. Mix them with your own drawing and text.</p></div>
         </div>
         <div class="grid g2" style="margin-top:1.2rem;align-items:center">
-            <div class="card"><h3><svg><use href="#i-hand"/></svg>Crew designs</h3><p>Admins save a finished piece with <b>Save as design</b> (next to SPRAY IT, or from <code>/sprayadmin</code> &gt; Sprays): a name and a crew, a job or gang name as the framework has it (<code>ballas</code>, or several: <code>ballas,vagos</code>; empty = everyone).</p><p style="margin-top:.6rem">Members see their crew's designs at the top of the studio and spray them with one click. The lock follows the picture itself: someone else uploading the same picture can't spray it either. Extra members without the job / gang: <code>add_ace identifier.license:xxxx rklspray.crew.ballas allow</code>. Up to 40 designs. Crew designs are what <a href="#turf">gang turf</a> counts.</p></div>
+            <div class="card"><h3><svg><use href="#i-hand"/></svg>Crew designs</h3><p>Admins save a finished piece with <b>Save as design</b> (next to SPRAY IT, or from <code>/sprayadmin</code> &gt; Sprays): a name and a crew. Pick one of the crews your gang system has, or type a gang / job name (<code>ballas</code>, or several: <code>ballas,vagos</code>; empty = everyone). Where crews come from: <a href="#gangs">Your gang system</a>.</p><p style="margin-top:.6rem">Members see their crew's designs at the top of the studio and spray them with one click. The lock follows the picture itself: someone else uploading the same picture can't spray it either. Extra members without the job / gang: <code>add_ace identifier.license:xxxx rklspray.crew.ballas allow</code>. Up to 40 designs. Crew designs are what <a href="#turf">gang turf</a> counts.</p></div>
             <img class="shot" src="img/spray_designs.webp" alt="Crew designs and stickers in the studio" loading="lazy" style="max-width:17rem;justify-self:center">
         </div>
     </div>
@@ -226,6 +227,25 @@
     </div>
 </section>
 
+<!-- ================================================================== GANG SYSTEM -->
+<section id="gangs" class="win">
+    <svg class="cn tl"><use href="#corner"/></svg><svg class="cn tr"><use href="#corner"/></svg>
+    <div class="win-head"><svg class="sw"><use href="#swallow"/></svg><h2>Your gang system</h2><span class="sub">crews come from your server</span></div>
+    <div class="win-body">
+        <p class="lead">rklspray has <b>no gang system of its own</b>: it reads the one your server already has. A player can be in several crews; they add up from everything below (switch parts off in <code>Config.Gangs</code>). Pick your server:</p>
+        <div class="tabs" id="gangTabs"></div>
+        <div class="card" id="gangTxt"></div>
+        <div class="grid g2" style="margin-top:1rem">
+            <div class="card">
+                <h3><svg><use href="#i-text"/></svg>Crew key <span class="faint" style="font-weight:400;font-size:.8em">(what a gang name becomes)</span></h3>
+                <div class="calc"><label>Gang or job name<input class="inp" type="text" id="ckIn" value="Grove Street" maxlength="40"></label><div class="out" id="ckOut"></div></div>
+                <p class="faint" style="margin-top:.5rem">Keys are what crew designs, the ACE (<code>rklspray.crew.&lt;key&gt;</code>) and the exports use; players read the gang's name when your gang system gives one. <code>exports.rklspray:CrewKey(name)</code> gives the same key.</p>
+            </div>
+            <div class="card"><h3><svg><use href="#i-eye"/></svg>Check it</h3><p>Type <code>rklspray crews &lt;player id&gt;</code> in the server console: it lists the crews and names rklspray sees for that player. <code>rklspray</code> says where crews come from. <code>/sprayadmin</code> &gt; Crew designs shows the same and lists every crew the server knows in the Crew box.</p></div>
+        </div>
+    </div>
+</section>
+
 <!-- ================================================================== POLICE -->
 <section id="police" class="win">
     <svg class="cn tl"><use href="#corner"/></svg><svg class="cn tr"><use href="#corner"/></svg>
@@ -253,7 +273,7 @@
     <div class="win-head"><svg class="sw"><use href="#swallow"/></svg><h2>Sound &amp; weathering</h2><span class="sub">it feels real</span></div>
     <div class="win-body">
         <div class="grid g2">
-            <div class="card"><h3><svg><use href="#i-light"/></svg>Sound</h3><p>The can being shaken, the hiss of the spray and the scrub of the sponge, made in the game itself (no sound files to download). Players nearby hear it too, quieter with distance and from the side it comes from (<b>SoundRange</b> 25 m, <b>SoundVolume</b> 0.7). Nothing runs while nobody sprays near you.</p></div>
+            <div class="card"><h3><svg><use href="#i-light"/></svg>Sound</h3><p>The can being shaken (uneven knocks, like a hand), the soft "pssshh" of a real aerosol can and the scrub of the sponge, made in the game itself (no sound files to download). A soft haze in the paint's colour hangs round the spray jet (Haze, HazeSize). Players nearby hear it too, quieter with distance and from the side it comes from (<b>SoundRange</b> 25 m, <b>SoundVolume</b> 0.7). Nothing runs while nobody sprays near you.</p></div>
             <div class="card"><h3><svg><use href="#i-eye"/></svg>Weathering &amp; light</h3><p>A spray lives <b>14 days</b> (LifetimeDays, 0 = forever). After 60 % of its life it fades, down to 35 % on its last day. Sprays follow the light: darker outside at night (NightShade) and a little darker inside (IndoorShade).</p>
                 <div class="calc" style="margin-top:.6rem"><label>Days old<input class="inp" type="range" id="wxD" min="0" max="14" step="0.5" value="11"></label><div class="out" id="wxOut"></div></div></div>
         </div>
@@ -304,16 +324,24 @@
     <div class="win-head"><svg class="sw"><use href="#swallow"/></svg><h2>For developers</h2><span class="sub">exports &amp; events</span></div>
     <div class="win-body">
         <div class="grid g2">
-            <div class="card"><h3><svg><use href="#i-plus"/></svg>Server exports</h3><pre class="code">exports.rklspray:Count()              -- sprays on the server
-exports.rklspray:Remove(id)           -- remove a spray
-exports.rklspray:TurfOwner(coords)    -- crew holding that spot, or nil
-exports.rklspray:TurfAreas('ballas')  -- squares the crew holds
-exports.rklspray:TurfSquares()        -- { ['3:-12'] = crew }, square size</pre></div>
-            <div class="card"><h3><svg><use href="#i-plus"/></svg>Server events</h3><pre class="code">AddEventHandler('rklspray:alert', function(src, coords) end)
+            <div class="card"><h3><svg><use href="#i-plus"/></svg>Server exports</h3><pre class="code">exports.rklspray:Count()                -- sprays on the server
+exports.rklspray:Remove(id)             -- remove a spray
+exports.rklspray:TurfOwner(coords)      -- crew key holding that spot + its name, or nil
+exports.rklspray:TurfAt(coords)         -- { square, holder, crews = { { crew, label, n } } }
+exports.rklspray:TurfAreas('ballas')    -- areas the crew holds (no crew: { [crew] = areas })
+exports.rklspray:TurfBoard()            -- { { crew, label, areas, sprays, colour } }
+exports.rklspray:TurfSquares()          -- { ['2:-5'] = 'ballas' }, square size
+exports.rklspray:PlayerCrews(source)    -- { ballas = 'Ballas' }
+exports.rklspray:SetPlayerCrew(source, name, label)
+exports.rklspray:SetCrewLabel(crew, label)
+exports.rklspray:CrewLabel(crew) / CrewKey(name)</pre></div>
+            <div class="card"><h3><svg><use href="#i-plus"/></svg>Server events</h3><pre class="code">AddEventHandler('rklspray:crewSprayed', function(src, crew, sprayId, coords, square, covered) end)
 AddEventHandler('rklspray:turfChanged', function(square, newCrew, oldCrew, centre) end)
-AddEventHandler('rklspray:cleaned', function(src, sprayId, ownerKey, paid) end)</pre></div>
+AddEventHandler('rklspray:cleaned', function(src, sprayId, ownerKey, paid, crew) end)
+AddEventHandler('rklspray:alert', function(src, coords) end)</pre>
+                <p style="margin-top:.6rem">Turf is yours to use: give rep or money, unlock a drug corner or a stash for the gang that holds an area, show it in a HUD. Client: <code>local crew, label = exports.rklspray:TurfOwner()</code> (where the player stands).</p></div>
         </div>
-        <p class="note" style="margin-top:1rem"><b>Client exports</b> for your inventory: <code>exports.rklspray:useCan()</code> and <code>exports.rklspray:useCleaner()</code>. The dispatch calls are in <code>client/police.lua</code>, open to edit.</p>
+        <p class="note" style="margin-top:1rem"><b>Client exports</b> for your inventory: <code>exports.rklspray:useCan()</code> and <code>exports.rklspray:useCleaner()</code>. The dispatch calls are in <code>client/police.lua</code> and the crews in <code>server/gangs.lua</code>, both open to edit.</p>
     </div>
 </section>
 

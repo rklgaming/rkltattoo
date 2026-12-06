@@ -278,8 +278,8 @@ table.cfg td, table.cfg th { overflow-wrap: anywhere; }
 table.cfg td:first-child { min-width: 9rem; }
 
 /* ---------- product switch (Tattoo Studio | Spray Paint) ---------- */
-#nav .prods { display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin: 0 .1rem .9rem; border: 2px solid var(--line); border-radius: .4rem; overflow: hidden; box-shadow: var(--hard); }
-#nav .prods a { padding: .38rem .3rem; text-align: center; font-size: .68rem; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; text-decoration: none; color: var(--txt-dim); background: var(--ink-3); }
+#nav .prods { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin: 0 .1rem .9rem; border: 2px solid var(--line); border-radius: .4rem; overflow: hidden; box-shadow: var(--hard); }
+#nav .prods a { padding: .38rem .25rem; text-align: center; font-size: .62rem; line-height: 1.2; font-weight: 900; letter-spacing: .05em; text-transform: uppercase; text-decoration: none; color: var(--txt-dim); background: var(--ink-3); }
 #nav .prods a + a { border-left: 2px solid var(--line); }
 #nav .prods a:hover { color: var(--txt); }
 #nav .prods a.on { background: var(--paper); color: var(--on-paper); }
@@ -336,3 +336,13 @@ table.cfg td:first-child code, table.cfg td:nth-child(2) { white-space: normal; 
 }
 .log li { grid-template-columns: 4.5rem minmax(0, 1fr); }
 .log li > span:last-child { overflow-wrap: anywhere; }
+
+/* ---------- the Car Spray page (body.spray.car): the spray look with a chrome blue accent ---------- */
+body.spray.car { --teal: #1d9bf0; --teal-dk: #1366a3; }
+body.spray.car .hero h1 { color: #e9f2ff; text-shadow: 3px 3px 0 var(--red), 6px 6px 0 var(--teal-dk); }
+body.spray.car .win-head::after { background: repeating-linear-gradient(90deg, var(--teal) 0 14px, var(--paper) 14px 20px, var(--red) 20px 34px, var(--paper) 34px 40px); }
+/* whose car: the answer rows */
+.vd { display: flex; gap: .7rem; align-items: flex-start; margin-top: .7rem; padding: .6rem .7rem; border: 2px solid var(--line); border-radius: .4rem; background: var(--ink-3); }
+.vd > b { flex: 0 0 auto; min-width: 2.6rem; text-align: center; padding: .15rem .4rem; border-radius: .3rem; border: 2px solid var(--line); color: var(--paper); font-size: .8rem; letter-spacing: .06em; text-transform: uppercase; }
+.vd.yes > b { background: var(--teal); } .vd.no > b { background: var(--red); }
+.vd .dim { font-size: .88rem; margin-top: .15rem; }

@@ -191,6 +191,43 @@
     $('tfReset').onclick = () => { resetTurf(); paintTurf(); };
     resetTurf(); paintTurf();
 
+    // ------------------------------------------------------------------------------------------------- your gang system (1.3.0)
+    const GANG = [
+        { t: 'QBCore / Qbox gangs', d: 'Nothing to do: <code>PlayerData.gang</code> is the crew (<code>Config.Gangs.Framework</code>), with the gang\'s own name.' },
+        { t: 'ESX gangs as jobs', d: 'Nothing to do: the job is a crew (<code>Config.Gangs.Jobs</code>). A <code>ballas</code> job sprays the <code>ballas</code> designs.' },
+        { t: 'ESX job2', d: 'Nothing to do: a second job (<code>job2</code>) for gangs is read when your ESX build has one (<code>Config.Gangs.Framework</code>).' },
+        { t: 'rcore_gangs', d: 'Nothing to do: used when it is started (<code>Config.Gangs.Scripts</code>, the SCRIPTS list in <code>server/gangs.lua</code>).' },
+        { t: 'Another gang script', d: '<b>Recommended:</b> fill <code>Gangs.Custom</code> at the bottom of <code>server/gangs.lua</code> (not escrowed). rklspray asks it each time it needs a player\'s crews, so it is always up to date. Keep a copy of your change when you update.',
+            c: "function Gangs.Custom(src, add)\n    local g = exports['my_gangs']:GetPlayerGang(src)      -- your gang script's own export\n    if g and g.name then add(g.name, g.label) end         -- add(name, label): label = what players read\nend",
+            more: 'Or tell rklspray from your gang script (server side) when a player\'s gang loads or changes. A crew set this way is forgotten when the player leaves or rklspray restarts, so also send it on character load and when rklspray starts.',
+            c2: "exports.rklspray:SetPlayerCrew(source, gang.name, gang.label)   -- joined / loaded\nexports.rklspray:SetPlayerCrew(source, nil)                       -- left the gang" },
+        { t: 'No gang script', d: 'A few players, standalone: give them a crew with an ACE in server.cfg.', c: 'add_ace identifier.license:xxxx rklspray.crew.ballas allow' },
+    ];
+    let gang = Math.min(GANG.length - 1, store('gang') || 0);
+    $('gangTabs').innerHTML = GANG.map((g, i) => `<button class="btn sm${i === gang ? ' on' : ''}" data-g="${i}">${esc(g.t)}</button>`).join('');
+    function paintGang() {
+        const g = GANG[gang];
+        const blk = (c, i) => `<pre class="code">${esc(c)}</pre><button class="btn sm" data-copy="${i}" style="margin-top:.5rem">Copy</button>`;
+        $('gangTabs').querySelectorAll('button').forEach((b, j) => b.classList.toggle('on', j === gang));
+        $('gangTxt').innerHTML = `<h3>${icon('i-hand')}${esc(g.t)}</h3><p>${g.d}</p>` + (g.c ? blk(g.c, 1) : '') + (g.more ? `<p style="margin-top:.8rem">${g.more}</p>` + blk(g.c2, 2) : '');
+    }
+    $('gangTabs').onclick = (e) => { const b = e.target.closest('[data-g]'); if (!b) return; gang = +b.dataset.g; store('gang', gang); paintGang(); };
+    $('gangTxt').onclick = (e) => {
+        const b = e.target.closest('[data-copy]'); if (!b) return;
+        const g = GANG[gang], txt = b.dataset.copy === '2' ? g.c2 : g.c;
+        (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(() => toast('Copied'), () => toast('Select the text and copy it'));
+    };
+    paintGang();
+    // crew key: lower case, only letters, digits, _ and - (server/gangs.lua Gangs.Key)
+    function paintKey() {
+        const raw = $('ckIn').value;
+        const k = raw.toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 40);
+        $('ckOut').innerHTML = !k || k === 'none' || k === 'unemployed' ? '<span class="dim">Not a crew (empty, none or unemployed).</span>'
+            : `Key <code>${esc(k)}</code>, players read <b>${esc(raw.trim() || k)}</b>.`;
+    }
+    $('ckIn').oninput = paintKey;
+    paintKey();
+
     // ------------------------------------------------------------------------------------------------- police
     const DSP = [
         ['auto', 'Auto (default)', 'ps-dispatch, cd_dispatch or qs-dispatch when one of them is started, else our own alert. Nothing to set up.'],

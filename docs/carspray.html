@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RKL Car Spray - Guide</title>
+<meta name="description" content="RKL Car Spray for FiveM: make your own car stickers (draw them or use a picture) and put them on any car. They bend with the body, drive with the car and stay through garages and restarts. Owners from your garage, wrap-shop jobs, crew designs. Step-by-step guide.">
+<link rel="stylesheet" href="assets/guide.css">
+</head>
+<body class="spray car">
+<script src="assets/icons.js"></script>
+
+<button class="btn sm" id="navBtn" aria-label="Menu">&#9776; Menu</button>
+<nav id="nav">
+    <div class="prods"><a href="index.html">Tattoo Studio</a><a href="spray.html">Spray Paint</a><a class="on" href="carspray.html">Car Spray</a></div>
+    <a class="brand" href="#home"><svg><use href="#swallow"/></svg><span><b>Car Spray</b><small>RKL Scripts &middot; guide</small></span></a>
+    <div class="group">Start</div>
+    <a class="n" href="#home"><svg class="i"><use href="#f-flash"/></svg>Overview</a>
+    <a class="n" href="#install"><svg class="i"><use href="#i-down"/></svg>Install</a>
+    <a class="n" href="#commands"><svg class="i"><use href="#i-text"/></svg>Commands</a>
+    <div class="group">Stickers</div>
+    <a class="n" href="#studio"><svg class="i"><use href="#i-brush"/></svg>The sticker studio</a>
+    <a class="n" href="#styles"><svg class="i"><use href="#i-image"/></svg>Sticker or spray</a>
+    <a class="n" href="#aim"><svg class="i"><use href="#i-move"/></svg>Put it on a car</a>
+    <a class="n" href="#scrape"><svg class="i"><use href="#i-erase"/></svg>Scrape off &amp; your lists</a>
+    <div class="group">The cars</div>
+    <a class="n" href="#whose"><svg class="i"><use href="#i-hand"/></svg>Whose car</a>
+    <a class="n" href="#garage"><svg class="i"><use href="#i-turn"/></svg>Connect your garage</a>
+    <a class="n" href="#crews"><svg class="i"><use href="#i-plus"/></svg>Crew designs &amp; gangs</a>
+    <div class="group">Owners</div>
+    <a class="n" href="#admin"><svg class="i"><use href="#i-edit"/></svg>Admin panel</a>
+    <a class="n" href="#perf"><svg class="i"><use href="#i-light"/></svg>200 players</a>
+    <a class="n" href="#config"><svg class="i"><use href="#i-turn"/></svg>Settings</a>
+    <a class="n" href="#dev"><svg class="i"><use href="#i-plus"/></svg>For developers</a>
+    <a class="n" href="#help"><svg class="i"><use href="#i-erase"/></svg>Problems &amp; fixes</a>
+    <a class="n" href="#changelog"><svg class="i"><use href="#i-redo"/></svg>What's new</a>
+</nav>
+
+<main>
+<!-- ================================================================== OVERVIEW -->
+<section id="home">
+    <div class="hero">
+        <div>
+            <span class="tag red kick">FiveM &middot; ESX &middot; QBCore &middot; Qbox &middot; ox_inventory &middot; standalone</span>
+            <h1>RKL Car Spray</h1>
+            <p>Make your own <b>car stickers</b> (draw them or use a picture: a file, a link or Ctrl+V) and put them on <b>any car</b>: doors, hood, roof, windows.
+               The sticker <b>drives with the car</b>, everyone near sees it, and it is still there after the garage and after restarts.</p>
+            <p class="dim">The RKL Spray Paint studio, made for cars. A squeegee, a scraper and a spray can of our own, the peel and smooth of the vinyl,
+               owners from your garage, wrap-shop jobs and gang designs.</p>
+            <div class="row">
+                <a class="btn red" id="buyBtn" href="#install">Get it on Tebex</a>
+                <a class="btn" href="#install">How to install</a>
+                <a class="btn" href="#help">Problems &amp; fixes</a>
+            </div>
+        </div>
+        <img class="shot" src="img/car_studio.webp" alt="The sticker studio: RKL RACING on red car paint" loading="eager">
+    </div>
+    <div class="feat">
+        <div class="card"><svg><use href="#i-brush"/></svg><div><b>A real sticker studio</b><span>Spray, fat cap, marker, splatter, line, fill, drips, 16 layers, undo. Try it on black, white, red, blue paint or carbon.</span></div></div>
+        <div class="card"><svg><use href="#i-text"/></svg><div><b>Graffiti text &amp; shapes</b><span>8 graffiti fonts, one-click styles, glow, outline, 3D block, fade. 24 shapes: crown, skull, flame, dice, money ...</span></div></div>
+        <div class="card"><svg><use href="#i-move"/></svg><div><b>Bends with the body</b><span>Up to 4 x 4 pieces follow curved panels. Stickers over stickers stack in the order they went on.</span></div></div>
+        <div class="card"><svg><use href="#i-redo"/></svg><div><b>Stays with the car</b><span>Kept on plate + model: back from the garage, after a restart, at any speed, the sticker is there.</span></div></div>
+        <div class="card"><svg><use href="#i-hand"/></svg><div><b>Whose car</b><span>Owners from your garage table. Only the owner, a wrap shop (mechanic) and admins put stickers on an owned car.</span></div></div>
+        <div class="card"><svg><use href="#i-erase"/></svg><div><b>Scrape it off</b><span>By hand for your own; the scraper item for others, and on owned cars a mechanic or police job.</span></div></div>
+        <div class="card"><svg><use href="#i-plus"/></svg><div><b>Crew designs</b><span>A gang logo for every gang car, a shop's own wraps: designs only that crew sees, from your own gang system.</span></div></div>
+        <div class="card"><svg><use href="#i-light"/></svg><div><b>Light for 200 players</b><span>Pictures over the web port, stickers asked for only when a car comes near, no database. <code>/carsprayperf</code>.</span></div></div>
+    </div>
+</section>
+
+<!-- ================================================================== INSTALL -->
+<section id="install" class="win">
+    <svg class="cn tl"><use href="#corner"/></svg><svg class="cn tr"><use href="#corner"/></svg>
+    <div class="win-head"><svg class="sw"><use href="#swallow"/></svg><h2>Install</h2><span class="sub">tick the steps as you go</span></div>
+    <div class="win-body">
+        <div class="progress"><i id="instBar"></i></div>
+        <ol class="steps" id="instSteps">
+            <li data-k="dl"><div class="num"><span>1</span></div><div><b>Download the script</b><p>From the RKL Scripts store on Tebex. This page and GitHub only hold the guide, not the script.</p></div></li>
+            <li data-k="drop"><div class="num"><span>2</span></div><div><b>Put the folder in your resources and start it after your framework</b><p>The folder is called <code>rklcarspray</code>. ESX, QBCore, Qbox and ox_inventory are found by themselves; nothing = standalone. Car owners are read from your garage table through oxmysql. No new database tables.</p><pre>ensure rklcarspray</pre></div></li>
+            <li data-k="items"><div class="num"><span>3</span></div><div><b>Add the Sticker Roll and the Sticker Scraper to your inventory</b><p>Pick your inventory. The pictures are in <code>install/images</code>. Sell both in a shop (a mechanic or tool shop). Not wanted: <code>Config.Item.Required = false</code> (then <code>/carspray</code> opens the studio for everyone).</p>
+                <div class="tabs" id="invTabs" style="margin:.6rem 0 0"></div><div id="invBox"></div></div></li>
+            <li data-k="ace"><div class="num"><span>4</span></div><div><b>Optional: an admin ACE</b><p>Framework admins already count (ESX owner / admin / superadmin, QBCore + Qbox god / admin). Any other group:</p><pre>add_ace group.admin rklcarspray.admin allow</pre></div></li>
+            <li data-k="start"><div class="num"><span>5</span></div><div><b>Start the server, rejoin once</b><p>The squeegee, the can and the scraper are new streamed props: players who were already in the server rejoin once.</p></div></li>
+            <li data-k="owner"><div class="num"><span>6</span></div><div><b>Check that the garage is connected</b><p>In the server console: <code>rklcarspray owner ABC123</code> with the plate of an owned car. It should name the owner. Another garage script? See <a href="#garage">Connect your garage</a>.</p></div></li>
+            <li data-k="test"><div class="num"><span>7</span></div><div><b>Put your first sticker on</b><p>As an admin type <code>/carspray</code> (players use a Sticker Roll). Make something, press <b>STICK IT</b>, look at a car that stands still and left click.</p></div></li>
+        </ol>
+        <p class="note"><b>Updating?</b> Keep the <code>rklcarspray/saved</code> folder (the pictures), and your changes in <code>server/vehicles.lua</code> and <code>server/gangs.lua</code>. The stickers themselves are in the server's own store.</p>
+    </div>
+</section>
+
+<!-- ================================================================== COMMANDS -->
+<section id="commands" class="win">
+    <svg class="cn tl"><use href="#corner"/></svg><svg class="cn tr"><use href="#corner"/></svg>
+    <div class="win-head"><svg class="sw"><use href="#swallow"/></svg><h2>Commands</h2><span class="sub">search or pick who you are</span></div>
+    <div class="win-body">
+        <div class="finder">
+            <input class="inp" id="cmdQ" type="search" placeholder="Search: scrape, plate, hand ...">
+            <div class="row" id="cmdWho"></div>
+        </div>
+        <table><thead><tr><th>Command</th><th>Who</th><th>What it does</th></tr></thead><tbody id="cmdList"></tbody></table>
+        <p class="faint" style="margin-top:.6rem">The names are in <code>Config.Commands</code>.</p>
+    </div>
+</section>
+
+<!-- ================================================================== STUDIO -->
+<section id="studio" class="win">
+    <svg class="cn tl"><use href="#corner"/></svg><svg class="cn tr"><use href="#corner"/></svg>
+    <div class="win-head"><svg class="sw"><use href="#swallow"/></svg><h2>The sticker studio</h2><span class="sub">click the dots</span></div>
+    <div class="win-body">
+        <div class="spots" id="spots"><img class="shot" src="img/car_studio.webp" alt="The sticker studio" loading="lazy"></div>
+        <div class="spotinfo" id="spotInfo"><div class="num">?</div><div><b>Click a dot</b><div class="dim">Each part of the studio is explained here.</div></div></div>
+        <div class="grid g3" style="margin-top:1rem">
+            <div class="card"><h3><svg><use href="#i-image"/></svg>Your own picture</h3><p>Paste a link (https://...), press <b>Ctrl+V</b> with a copied picture, or drop a file on the studio. Filters: no white, no black, stencil, ink, poster, line, grey. Up to 6 pictures in one sticker. Off for players: Settings &gt; Uploads.</p></div>
+            <div class="card"><h3><svg><use href="#i-redo"/></svg>My stickers</h3><p>Your last 8 stickers stay in the studio: one click and put it on another car. The same picture used twice is stored once.</p></div>
+            <div class="card"><h3><svg><use href="#i-brush"/></svg>Fonts</h3><p>8 graffiti fonts ship with the script (free licences), plus Montserrat and the fonts every Windows PC has. The words are baked into the sticker picture, so viewers never need the font.</p></div>
+        </div>
+        <div class="grid g2" style="margin-top:1.2rem;align-items:center">
+            <img class="shot" src="img/car_stickers.webp" alt="Shapes on white car paint" loading="lazy">
+            <div class="card"><h3><svg><use href="#i-image"/></svg>24 shapes</h3><p>Crown, skull, heart, star, bolt, flame, spade, dice, 8-ball, eye, lips, arrow, smiley, wings, burst, rose, bomb, spray can, money bag, diamond, ace, dollar, mask, cloud. Click one: it lands on the canvas in its own colours, or press <b>My colour</b> to use your paint colour. Mix them with text and your own drawing.</p><p style="margin-top:.6rem">What you leave empty on the canvas stays see-through on the car: the car's own paint shows round the sticker.</p></div>
+        </div>
+    </div>
+</section>
+
+<!-- ================================================================== STYLES -->
+<section id="styles" class="win">
+    <svg class="cn tl"><use href="#corner"/></svg><svg class="cn tr"><use href="#corner"/></svg>
+    <div class="win-head"><svg class="sw"><use href="#swallow"/></svg><h2>Sticker or spray</h2><span class="sub">admin setting Style</span></div>
+    <div class="win-body">
+        <p class="lead">One setting decides how designs go on the cars of your server. The sticker itself looks the same on the car; what changes is what is in the hand, the animation and the sound.</p>
+        <div class="tabs" id="styTabs"></div>
+        <div class="grid g2" style="align-items:center">
+            <div class="stybig" id="styPic" style="display:grid;place-items:center"></div>
+            <div class="card" id="styTxt"></div>
+        </div>
+    </div>
+</section>
+
+<!-- ================================================================== AIM -->
+<section id="aim" class="win">
+    <svg class="cn tl"><use href="#corner"/></svg><svg class="cn tr"><use href="#corner"/></svg>
+    <div class="win-head"><svg class="sw"><use href="#swallow"/></svg><h2>Put it on a car</h2><span class="sub">after STICK IT</span></div>
+    <div class="win-body">
+        <div class="grid g2" style="align-items:center">
+            <div><table><thead><tr><th>Do</th><th>What happens</th></tr></thead><tbody id="aimKeys"></tbody></table></div>
+            <div class="grid">
+                <img class="shot" src="img/car_hud.webp" alt="Putting a sticker on: the progress and the keys" loading="lazy" style="max-width:24rem;justify-self:center">
+                <div class="card"><h3><svg><use href="#i-light"/></svg>Putting it on takes time</h3><p><b>3 s</b> per metre of the long side, plus <b>2 s</b> per square metre: <span id="stkT"></span></p>
+                    <div class="calc" style="margin-top:.6rem"><label>Long side (m)<input class="inp" type="number" id="stkW" min="0.1" max="1.5" step="0.1" value="0.6"></label><label>Shape<select class="inp" id="stkR"><option value="1">1:1</option><option value="0.75" selected>4:3</option><option value="0.5">2:1</option><option value="0.333">3:1</option></select></label></div></div>
+            </div>
+        </div>
+        <p class="note" style="margin-top:1rem"><b>Good to know:</b> stickers are flat pictures on the paint. They do not swing with a door or the hood when it opens, and dents do not bend them.</p>
+    </div>
+</section>
+
+<!-- ================================================================== SCRAPE -->
+<section id="scrape" class="win">
+    <svg class="cn tl"><use href="#corner"/></svg><svg class="cn tr"><use href="#corner"/></svg>
+    <div class="win-head"><svg class="sw"><use href="#swallow"/></svg><h2>Scrape off &amp; your lists</h2><span class="sub">the scraper, /mystickers, /carstickers</span></div>
+    <div class="win-body">
+        <div class="grid g2" style="align-items:center">
+            <div class="row" style="gap:1.5rem;justify-content:center;align-items:center">
+                <img src="img/item_car_sticker.webp" alt="Sticker Roll" width="96" height="96"><img src="img/item_sticker_scraper.webp" alt="Sticker Scraper" width="96" height="96">
+                <img src="img/car_prop_scraper.webp" alt="The scraper model" height="110">
+            </div>
+            <div class="card"><h3><svg><use href="#i-erase"/></svg>Scrape it off</h3><p>Look at a sticker and press <kbd>E</kbd> (<code>/carscrape</code>, or use the Sticker Scraper): you scrape it off in <b>5 s</b>. Your own stickers and the ones on your own car: by hand. Anything else needs the <b>Sticker Scraper</b> (kept, not used up), and on someone else's car a job like mechanic or police. <a href="#whose">Try it in Whose car</a>.</p></div>
+        </div>
+        <div class="grid g2" style="margin-top:1.2rem;align-items:center">
+            <img class="shot" src="img/car_mine.webp" alt="/mystickers" loading="lazy">
+            <div class="card"><h3><svg><use href="#i-right"/></svg>/mystickers</h3><p>Every sticker you put on: the car, its plate, how far it is and how long a sticker on a car nobody owns has left. The pin sets a waypoint to the car (dimmed when the car is in a garage); the bin removes the sticker without walking there.</p></div>
+        </div>
+        <div class="grid g2" style="margin-top:1.2rem;align-items:center">
+            <div class="card"><h3><svg><use href="#i-eye"/></svg>/carstickers</h3><p>Stand next to a car: its stickers, who put each one on and whether this is your car, someone else's or a car nobody owns. The car's owner removes any of them here.</p></div>
+            <img class="shot" src="img/car_car.webp" alt="/carstickers" loading="lazy">
+        </div>
+    </div>
+</section>
+
+<!-- ================================================================== WHOSE CAR -->
+<section id="whose" class="win">
+    <svg class="cn tl"><use href="#corner"/></svg><svg class="cn tr"><use href="#corner"/></svg>
+    <div class="win-head"><svg class="sw"><use href="#swallow"/></svg><h2>Whose car</h2><span class="sub">try it: who may stick, who may scrape</span></div>
+    <div class="win-body">
+        <p class="lead">A car someone owns is theirs: only its owner, a wrap shop and admins put stickers on it. Cars nobody owns (locals, rentals, stolen cars) are open, and their stickers come off by themselves after a day. Pick who you are and the car, the answer uses the same rules as the script.</p>
+        <div class="grid g2">
+            <div class="card">
+                <h3><svg><use href="#i-hand"/></svg>Who are you?</h3>
+                <div class="row" id="wcWho" style="margin-top:.4rem"></div>
+                <h3 style="margin-top:.9rem"><svg><use href="#i-move"/></svg>The car</h3>
+                <div class="row" id="wcCar" style="margin-top:.4rem"></div>
+                <div class="row" style="margin-top:.9rem;gap:.6rem 1.2rem">
+                    <label class="chk"><input type="checkbox" id="wcOwnerOnly" checked> OwnerOnly</label>
+                    <label class="chk"><input type="checkbox" id="wcUnowned" checked> Unowned</label>
+                    <label class="chk"><input type="checkbox" id="wcOwnerRemove" checked> OwnerRemove</label>
+                    <label class="chk"><input type="checkbox" id="wcScraper"> I have a Sticker Scraper</label>
+                </div>
+            </div>
+            <div class="card" id="wcOut"></div>
+        </div>
+        <p class="faint" style="margin-top:.6rem">Mechanic = in StickJobs and ScrapeJobs, police = in ScrapeJobs (the defaults). Putting a sticker on also needs a Sticker Roll, except for admins.</p>
+    </div>
+</section>
+
+<!-- ================================================================== GARAGE -->
+<section id="garage" class="win">
+    <svg class="cn tl"><use href="#corner"/></svg><svg class="cn tr"><use href="#corner"/></svg>
+    <div class="win-head"><svg class="sw"><use href="#swallow"/></svg><h2>Connect your garage</h2><span class="sub">who owns a car</span></div>
+    <div class="win-body">
+        <p class="lead">rklcarspray has <b>no garage of its own</b>: it asks your server who owns a car, by its plate (<code>server/vehicles.lua</code>, open to edit). Pick your server:</p>
+        <div class="tabs" id="garTabs"></div>
+        <div class="card" id="garTxt"></div>
+        <div class="grid g2" style="margin-top:1.2rem">
+            <div class="card"><h3><svg><use href="#i-redo"/></svg>Plate + model</h3><p>A sticker is kept on the <b>plate + model</b> of the car. Every car with that plate and model shows it, so when the owner takes the car out of the garage again it is still there. A new plate hides the stickers until the old plate is back: plate changer and fake plate scripts should call <code>PlateChanged</code> (see <a href="#dev">For developers</a>).</p></div>
+            <div class="card"><h3><svg><use href="#i-eye"/></svg>Check it</h3><p>Server console: <code>rklcarspray owner &lt;plate&gt;</code> says who rklcarspray thinks owns that plate, and <code>rklcarspray</code> says where owners come from. The answer for a plate is remembered 60 s (<code>Config.Vehicles.Cache</code>), and only looked up when someone sticks or scrapes.</p></div>
+        </div>
+    </div>
+</section>
+
+<!-- ================================================================== CREWS -->
+<section id="crews" class="win">
+    <svg class="cn tl"><use href="#corner"/></svg><svg class="cn tr"><use href="#corner"/></svg>
+    <div class="win-head"><svg class="sw"><use href="#swallow"/></svg><h2>Crew designs &amp; gangs</h2><span class="sub">a logo only the crew uses</span></div>
+    <div class="win-body">
+        <div class="grid g2" style="align-items:center">
+            <div class="card"><h3><svg><use href="#i-plus"/></svg>Crew designs</h3><p>Admins save a finished sticker with <b>Save as design</b> (next to STICK IT, or from <code>/carsprayadmin</code> &gt; Stickers): a name and a crew. Pick a crew the server knows, or type a gang or job name (<code>ballas</code>, <code>mechanic</code>, or several: <code>mechanic,bennys</code>); empty = everyone.</p><p style="margin-top:.6rem">Members see their crew's designs at the top of the studio and use them with one click: <b>a gang's logo on every gang car</b>, a <b>mechanic shop's own wraps</b>, a police livery sticker. The lock follows the picture itself: someone uploading the same picture can't use it either. Up to 40 designs.</p></div>
+            <img class="shot" src="img/car_designs.webp" alt="Crew designs in the studio" loading="lazy">
+        </div>
+        <h3 style="margin:1.4rem 0 .5rem">Connect your gang system</h3>
+        <p class="dim">rklcarspray has <b>no gang system of its own</b>: it reads the one your server already has (<code>server/gangs.lua</code>, open to edit; switch parts off in <code>Config.Gangs</code>). Pick yours:</p>
+        <div class="tabs" id="gangTabs" style="margin-top:.6rem"></div>
+        <div class="card" id="gangTxt"></div>
+        <div class="card" style="margin-top:1rem">
+            <h3><svg><use href="#i-text"/></svg>Crew key <span class="faint" style="font-weight:400;font-size:.8em">(what a gang name becomes)</span></h3>
+            <div class="calc"><label>Gang or job name<input class="inp" type="text" id="ckIn" value="Grove Street" maxlength="40"></label><div class="out" id="ckOut"></div></div>
+            <p class="faint" style="margin-top:.5rem">Keys are what crew designs, the ACE and the exports use; players read the gang's name. Extra members without the gang or job: <code>add_ace identifier.license:xxxx rklcarspray.crew.&lt;key&gt; allow</code>.</p>
+        </div>
+    </div>
+</section>
+
+<!-- ================================================================== ADMIN -->
+<section id="admin" class="win">
+    <svg class="cn tl"><use href="#corner"/></svg><svg class="cn tr"><use href="#corner"/></svg>
+    <div class="win-head"><svg class="sw"><use href="#swallow"/></svg><h2>Admin panel</h2><span class="sub">/carsprayadmin</span></div>
+    <div class="win-body">
+        <div class="tabs" id="admTabs"></div>
+        <div class="grid g2">
+            <div id="admPic"></div>
+            <div class="card" id="admTxt"></div>
+        </div>
+        <p class="note" style="margin-top:1rem"><b>/carsprayhand</b> moves the squeegee, the can, the mist and the scraper in the hand while you watch, and saves it for everyone.</p>
+    </div>
+</section>
+
+<!-- ================================================================== PERFORMANCE -->
+<section id="perf" class="win">
+    <svg class="cn tl"><use href="#corner"/></svg><svg class="cn tr"><use href="#corner"/></svg>
+    <div class="win-head"><svg class="sw"><use href="#swallow"/></svg><h2>Light for 200 players</h2><span class="sub">how it stays fast</span></div>
+    <div class="win-body">
+        <div class="grid g3">
+            <div class="card"><h3><svg><use href="#i-image"/></svg>Pictures</h3><p>Never over the game connection: the page uploads them to the server's own web port and every player downloads only the pictures of cars near them, cached by the browser. A slow route through the game takes over by itself if the port can't be reached.</p></div>
+            <div class="card"><h3><svg><use href="#i-move"/></svg>Only cars near you</h3><p>At join each player gets one short list of which cars have stickers (plate + model), then small updates. A car's stickers are asked for only when that car comes near, a few cars per message, never for cars without stickers. At most 24 stickers are drawn, the 6 closest sharp.</p></div>
+            <div class="card"><h3><svg><use href="#i-light"/></svg>Nothing idle</h3><p>No sticker car near you = no drawing loop; the look-around runs every 0.6 s (2 s when nothing is near). A car's position is read once per frame, not per sticker. Server: no loops per player, owners looked up only on stick / scrape. Measure with <code>/carsprayperf</code> and <code>resmon</code>.</p></div>
+        </div>
+    </div>
+</section>
+
+<!-- ================================================================== CONFIG -->
+<section id="config" class="win">
+    <svg class="cn tl"><use href="#corner"/></svg><svg class="cn tr"><use href="#corner"/></svg>
+    <div class="win-head"><svg class="sw"><use href="#swallow"/></svg><h2>Settings</h2><span class="sub">in game + config.lua</span></div>
+    <div class="win-body">
+        <p class="lead">Everything in <code>Config.Settings</code> is only the default: admins change it in game (<code>/carsprayadmin</code> &gt; Settings), saved on the server, no restart. The rest is set once in <code>config.lua</code>.</p>
+        <div class="finder"><input class="inp" id="cfgQ" type="search" placeholder="Search: owner, jobs, size, sound ..."></div>
+        <table class="cfg"><thead><tr><th>Setting</th><th>Default</th><th>What it does</th></tr></thead><tbody id="cfgRows"></tbody></table>
+    </div>
+</section>
+
+<!-- ================================================================== DEV -->
+<section id="dev" class="win">
+    <svg class="cn tl"><use href="#corner"/></svg><svg class="cn tr"><use href="#corner"/></svg>
+    <div class="win-head"><svg class="sw"><use href="#swallow"/></svg><h2>For developers</h2><span class="sub">exports &amp; events</span></div>
+    <div class="win-body">
+        <div class="grid g2">
+            <div class="card"><h3><svg><use href="#i-plus"/></svg>Server exports</h3><pre class="code">exports.rklcarspray:Count()                   -- stickers on the server
+exports.rklcarspray:Remove(id)                -- remove one sticker
+exports.rklcarspray:RemoveCar(plate, model)   -- every sticker of a car (model nil = every car with that plate)
+exports.rklcarspray:CarStickers(plate, model) -- { { id, picture, by, at, model, width, height } }
+exports.rklcarspray:PlateChanged(oldPlate, newPlate, model)
+exports.rklcarspray:PlayerCrews(source)       -- { ballas = 'Ballas' }
+exports.rklcarspray:SetPlayerCrew(source, name, label)
+exports.rklcarspray:SetCrewLabel(crew, label)
+exports.rklcarspray:CrewLabel(crew) / CrewKey(name)</pre></div>
+            <div class="card"><h3><svg><use href="#i-plus"/></svg>Server events</h3><pre class="code">AddEventHandler('rklcarspray:stuck', function(src, stickerId, plate, model, crew) end)
+AddEventHandler('rklcarspray:scraped', function(src, stickerId, plate, placerKey) end)</pre>
+                <p style="margin-top:.6rem"><code>model</code> is the model name or hash (<code>'sultan'</code> or <code>joaat('sultan')</code>). A plate changer or fake plate script calls <code>PlateChanged</code> after it changed a plate, or the stickers stay with the old plate.</p></div>
+        </div>
+        <p class="note" style="margin-top:1rem"><b>Client exports</b> for your inventory: <code>exports.rklcarspray:useSticker()</code> and <code>exports.rklcarspray:useScraper()</code>. <code>server/vehicles.lua</code> (car owners) and <code>server/gangs.lua</code> (crews) are open to edit.</p>
+    </div>
+</section>
+
+<!-- ================================================================== HELP -->
+<section id="help" class="win wiz">
+    <svg class="cn tl"><use href="#corner"/></svg><svg class="cn tr"><use href="#corner"/></svg>
+    <div class="win-head"><svg class="sw"><use href="#swallow"/></svg><h2>Problems &amp; fixes</h2><span class="sub">answer a few questions</span></div>
+    <div class="win-body"><div id="wiz"></div></div>
+</section>
+
+<!-- ================================================================== CHANGELOG -->
+<section id="changelog" class="win">
+    <svg class="cn tl"><use href="#corner"/></svg><svg class="cn tr"><use href="#corner"/></svg>
+    <div class="win-head"><svg class="sw"><use href="#swallow"/></svg><h2>What's new</h2></div>
+    <div class="win-body"><ul class="log" id="log"></ul></div>
+</section>
+</main>
+
+<footer>RKL Car Spray &middot; RKL Scripts. Pictures on this page are the script's own screens and models. Fonts: Montserrat (OFL), Rochester (Apache 2.0), Sedgwick Ave Display (OFL).</footer>
+<div id="toast"></div>
+<script src="assets/carspray-data.js"></script>
+<script src="assets/carspray.js"></script>
+</body>
+</html>
