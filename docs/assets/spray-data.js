@@ -1,6 +1,6 @@
 /* RKL Spray Paint guide - the words and tables (plain data, no game code) */
 window.SG = {
-    version: '1.3.0',
+    version: '1.4.0',
     tebex: '',              // the Tebex page of the script: the download buttons use it when it is filled in
 
     // ---------------------------------------------------------------------------------------------------------
@@ -31,7 +31,7 @@ window.SG = {
         { x: 59, y: 9, t: 'Preview on a wall', d: 'Try the piece on brick, concrete or the road (or a clear background). Only a preview: the real wall is wherever you aim.' },
         { x: 43, y: 52, t: 'The canvas', d: 'Draw here. A text or picture layer shows a dashed frame: drag it, turn it and size it with the Move tool.' },
         { x: 81.5, y: 21, t: 'Layers', d: 'Up to 16 layers: paint, text and pictures. Add, copy, up, down, delete, hide.' },
-        { x: 84, y: 49, t: 'Text + graffiti styles', d: 'The words, the font and one-click graffiti styles (Clean, Tag, Bubble, Wild, Stencil, Drippy, Spray, Marker, Shuffle), then bounce, fat letters, drips, overspray, outline, a 3D block, fade to a second colour and shine.' },
+        { x: 84, y: 55, t: 'Text + graffiti styles', d: 'The words, one of 21 street fonts and one-click graffiti styles (Clean, Tag, Bubble, Wild, Stencil, Drippy, Spray, Marker, Cholo, Handstyle, Brush, Shuffle), then bounce, fat letters, drips, overspray, outline, a 3D block, fade to a second colour and shine.' },
         { x: 69, y: 91, t: 'On the wall', d: 'How big the piece is in the world (the long side, 0.3 - 3 m by default). The mouse wheel changes it while you aim too.' },
         { x: 85, y: 91, t: 'SPRAY IT', d: 'Closes the studio and starts aiming: the piece shows where it lands. Left click sprays (with the can animation and the mist), right click cancels. Admins also get Save as design next to it.' },
     ],
@@ -46,6 +46,9 @@ window.SG = {
         { id: 'drippy', t: 'Drippy', d: 'Wet paint letters (Rubik Wet Paint) dripping from every letter.' },
         { id: 'spray', t: 'Spray', d: 'Soft sprayed letters (Rubik Spray Paint) with a misty overspray and a few drips.' },
         { id: 'marker', t: 'Marker', d: 'A thick marker hand (Permanent Marker) with drips: for writing on doors, poles and bins.' },
+        { id: 'cholo', t: 'Cholo', d: 'Old English blackletter (UnifrakturMaguntia) with a gold shine and a 3D block: classic LA gang lettering for a crew name.' },
+        { id: 'hand', t: 'Handstyle', d: 'A fast marker tag (Rock Salt), bouncing and dripping: the handstyle you leave on every pole.' },
+        { id: 'brush', t: 'Brush', d: 'A brush script (Kaushan Script) with an outline, a block and a soft overspray: for a name with flow.' },
     ],
 
     // ---------------------------------------------------------------------------------------------------------
@@ -153,6 +156,7 @@ window.SG = {
 
     // ---------------------------------------------------------------------------------------------------------
     changelog: [
+        ['1.4.0', 'The studio looks like a street wall: a brick wall to paint on, concrete panels, paint dripping from the top, graffiti lettering, masking-tape labels, hand-drawn buttons, sticker-style messages. 13 new street fonts (21 in all) and three new styles: Cholo, Handstyle, Brush.'],
         ['1.3.0', 'Crews come from your own gang system (server/gangs.lua, Config.Gangs): QBCore / Qbox gangs, ESX jobs (+ job2), rcore_gangs built in; any other with Gangs.Custom, the SCRIPTS list or exports.rklspray:SetPlayerCrew. Gang names wherever players read a crew (/sprayturf, map areas, messages, Discord, /sprayadmin). Pick the crew from the crews the server knows. New exports PlayerCrews, SetPlayerCrew, SetCrewLabel, CrewLabel, CrewKey, TurfBoard, TurfAt; event rklspray:crewSprayed; console rklspray crews <id>. A soft paint haze round the spray jet. A softer, real can sound with uneven shake knocks.'],
         ['1.2.0', 'Spray sounds (shake, hiss, sponge) made in the page, heard by players nearby by distance and side. Police alerts: a chance per spray, a cooldown, legal walls, ps-dispatch / cd_dispatch / qs-dispatch or our own alert (note, sound, an area on the map). Gang turf from crew designs: squares held by the crew with the most tags, map areas in crew colours, crossing out rival tags, /sprayturf, /sprayadmin > Turf, exports and events. Pay for cleaning other people\'s sprays, with rules against abuse.'],
         ['1.1.0', '8 graffiti fonts and one-click text styles (Clean, Tag, Bubble, Wild, Stencil, Drippy, Spray, Marker) + Shuffle: bounce, fat letters, drips per letter, overspray colour, stencil cuts. 24 built-in stickers. Crew designs (job / gang). Discord log with the picture. Weathering.'],

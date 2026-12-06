@@ -1,6 +1,6 @@
 /* RKL Car Spray guide - the words and tables (plain data, no game code) */
 window.CG = {
-    version: '1.0.0',
+    version: '1.1.0',
     tebex: '',              // the Tebex page of the script: the download buttons use it when it is filled in
 
     // ---------------------------------------------------------------------------------------------------------
@@ -24,15 +24,16 @@ window.CG = {
     // ---------------------------------------------------------------------------------------------------------
     // the studio (car_studio.webp, 1600 x 900): x / y in % of the picture
     spots: [
-        { x: 11.4, y: 44, t: 'Tools', d: 'Spray (B), Fat cap (F), Marker (M), Splatter (S), Line (L), Fill (G), Eraser (E), Pick a colour (I), Move (V); then Text (T) and Picture.' },
-        { x: 26, y: 15, t: 'Size, flow and drips', d: 'Size and Flow (how much paint) of the brush. Drips: the paint runs down after each stroke.' },
+        { x: 11.4, y: 44, t: 'Tools', d: 'Airbrush (B), Big brush (F), Pen (M), Splatter (S), Line (L), Fill (G), Eraser (E), Pick a colour (I), Move (V); then Text (T) and Picture.' },
+        { x: 26, y: 15, t: 'Size and flow', d: 'Size and Flow (how much paint) of the brush. Vinyl never drips, so there is no drips switch here.' },
         { x: 52, y: 15, t: 'Colours', d: '16 colours (Config.Palette) and any colour you like (the big square).' },
         { x: 67, y: 15, t: 'Undo, redo, clear', d: 'Ctrl+Z, Ctrl+Y, or clear everything.' },
         { x: 38, y: 9, t: 'Shape', d: 'The shape of the sticker: square, 4:3, 3:4, 2:1, 1:2, 3:1 (long ones for a side stripe or the windscreen banner).' },
         { x: 65, y: 9, t: 'Preview on car paint', d: 'Try the sticker on black, white, red or blue car paint or carbon (or a clear background). Only a preview: the real car is the one you aim at.' },
         { x: 43, y: 52, t: 'The canvas', d: 'Draw here. A text or picture layer shows a dashed frame: drag it, turn it and size it with the Move tool. What you leave empty stays see-through on the car.' },
-        { x: 81.5, y: 21, t: 'Layers', d: 'Up to 16 layers: paint, text and pictures. Add, copy, up, down, delete, hide.' },
-        { x: 84, y: 49, t: 'Text + graffiti styles', d: 'The words, the font and one-click styles (Clean, Tag, Bubble, Wild, Stencil, Drippy, Spray, Marker, Shuffle), then bounce, fat letters, drips, glow, outline, a 3D block, fade to a second colour and shine.' },
+        { x: 81.5, y: 21, t: 'Preview on a car', d: 'Your sticker on the side of a sports car at its real size (the size from On the car) in the paint picked at Preview on. Click the car to move the sticker. Only a preview: the real spot is where you aim.' },
+        { x: 81.5, y: 41, t: 'Layers', d: 'Up to 16 layers: paint, text and pictures. Add, copy, up, down, delete, hide.' },
+        { x: 84, y: 71, t: 'Text + car looks', d: 'The words, one of 26 fonts (18 car-culture fonts: JDM script, lowrider blackletter, hot-rod western, stencil, pinstripe ...) and one-click looks (Clean, Racing, JDM, Lowrider, Hot rod, Drift, Stencil, Pinstripe, Neon, Shuffle), then bounce, fat letters, glow, outline, a 3D block, fade to a second colour and shine.' },
         { x: 67.5, y: 91, t: 'On the car', d: 'How big the sticker is on the car (the long side, 0.1 - 1.5 m by default). The mouse wheel changes it while you aim too.' },
         { x: 85.5, y: 91, t: 'STICK IT', d: 'Closes the studio and starts aiming: the sticker shows on the car where it lands. Left click puts it on, right click cancels. It says SPRAY IT when the server uses the spray style. Admins also get Save as design next to it.' },
     ],
@@ -136,6 +137,7 @@ window.CG = {
 
     // ---------------------------------------------------------------------------------------------------------
     changelog: [
+        ['1.1.0', 'The studio looks like a wrap shop (carbon panels, chequered-flag strips, a vinyl cutting mat, licence plates in the lists). Preview on a car: the sticker on a sports car at its real size in the chosen paint; click the car to move it. 18 new car lettering fonts and car looks (Racing, JDM, Lowrider, Hot rod, Drift, Stencil, Pinstripe, Neon). Vinyl tool names (Airbrush, Big brush, Pen); vinyl never drips.'],
         ['1.0.0', 'First release: the sticker studio (the RKL Spray Paint studio made for cars: car paint previews, graffiti fonts and styles, 24 shapes, crew designs), stickers that bend with the body and drive with the car, kept on plate + model through garages and restarts, owners from your garage, wrap-shop and scraper jobs, sticker or spray style, own squeegee / can / scraper props, /mystickers, /carstickers, /carsprayadmin, Discord log, sounds.'],
     ],
 };
