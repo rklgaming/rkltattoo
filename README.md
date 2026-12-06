@@ -8,6 +8,8 @@ and **every player sees it**. Artists, grades, salaries, studios, rules and furn
 
 ### [Open the step-by-step guide (with pictures and demos)](https://rklgaming.github.io/rkltattoo/)
 
+The same site also has the guide for **RKL Spray Paint**: [Spray Paint guide](https://rklgaming.github.io/rkltattoo/spray.html)
+
 [Install](https://rklgaming.github.io/rkltattoo/#install) ·
 [Commands](https://rklgaming.github.io/rkltattoo/#commands) ·
 [A tattoo session](https://rklgaming.github.io/rkltattoo/#session) ·

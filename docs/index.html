@@ -12,6 +12,7 @@
 
 <button class="btn sm" id="navBtn" aria-label="Menu">&#9776; Menu</button>
 <nav id="nav">
+    <div class="prods"><a class="on" href="index.html">Tattoo Studio</a><a href="spray.html">Spray Paint</a></div>
     <a class="brand" href="#home"><svg><use href="#swallow"/></svg><span><b>Tattoo Studio</b><small>RKL Scripts &middot; guide</small></span></a>
     <div class="group">Start</div>
     <a class="n" href="#home"><svg class="i"><use href="#f-flash"/></svg>Overview</a>
@@ -88,7 +89,7 @@
             <li data-k="drop"><div class="num"><span>2</span></div><div><b>Put the folder in your resources</b><p>The folder is called <code>rkltattoo</code>. Needs <code>oxmysql</code>. ESX, QBCore and Qbox are found by themselves; nothing = standalone.</p></div></li>
             <li data-k="cfg"><div class="num"><span>3</span></div><div><b>Start it after your framework</b><p>In <code>server.cfg</code>, after oxmysql and your framework:</p><pre>ensure rkltattoo</pre></div></li>
             <li data-k="restart"><div class="num"><span>4</span></div><div><b>Restart the whole server and join</b><p>The first start makes the database tables and the grades by itself. The tattoo slots and props are streamed files, so restart the server (not only the resource).</p></div></li>
-            <li data-k="items"><div class="num"><span>5</span></div><div><b>Add the tattoo machine, ink and aftercare cream to your inventory</b><p><strong>ox_inventory</strong> (any framework): paste this into <code>ox_inventory/data/items.lua</code>, inside the big <code>return { ... }</code>, and copy the three pictures from <code>install/images</code> into <code>ox_inventory/web/images</code>.</p><pre>    ['tattoo_machine'] = {
+            <li data-k="items"><div class="num"><span>5</span></div><div><b>Add the tattoo machine, ink, aftercare cream and gift voucher to your inventory</b><p><strong>ox_inventory</strong> (any framework): paste this into <code>ox_inventory/data/items.lua</code>, inside the big <code>return { ... }</code>, and copy the four pictures from <code>install/images</code> into <code>ox_inventory/web/images</code>.</p><pre>    ['tattoo_machine'] = {
         label = 'Tattoo Machine',
         weight = 800,
         stack = false,
@@ -111,12 +112,22 @@
         close = true,
         description = 'Tattoo aftercare cream. Put it on a fresh tattoo and it heals faster.',
         client = { export = 'rkltattoo.useCream' },
+    },
+
+    ['tattoo_voucher'] = {
+        label = 'Tattoo Gift Voucher',
+        weight = 0,
+        stack = true,
+        close = true,
+        description = 'A gift voucher for a tattoo studio. Pays for tattoos (an artist, the tattoo shop, your own work).',
     },</pre><p><strong>QBCore / Qbox without ox_inventory</strong>: paste into <code>qb-core/shared/items.lua</code> and copy the pictures to <code>qb-inventory/html/images</code>.</p><pre>tattoo_machine = { name = 'tattoo_machine', label = 'Tattoo Machine', weight = 800, type = 'item', image = 'tattoo_machine.png', unique = true, useable = false, shouldClose = true, description = 'A coil tattoo machine. Tattoo artists need one for custom work.' },
 tattoo_ink     = { name = 'tattoo_ink', label = 'Tattoo Ink', weight = 100, type = 'item', image = 'tattoo_ink.png', unique = false, useable = false, shouldClose = true, description = 'A bottle of tattoo ink. An artist uses one per body part of custom work.' },
-tattoo_cream   = { name = 'tattoo_cream', label = 'Aftercare Cream', weight = 100, type = 'item', image = 'tattoo_cream.png', unique = false, useable = true, shouldClose = true, description = 'Tattoo aftercare cream. Put it on a fresh tattoo and it heals faster.' },</pre><p><strong>ESX without ox_inventory</strong>: run once in your database (also in <code>install/esx_items.sql</code>).</p><pre>INSERT IGNORE INTO `items` (`name`, `label`, `weight`, `rare`, `can_remove`) VALUES
+tattoo_cream   = { name = 'tattoo_cream', label = 'Aftercare Cream', weight = 100, type = 'item', image = 'tattoo_cream.png', unique = false, useable = true, shouldClose = true, description = 'Tattoo aftercare cream. Put it on a fresh tattoo and it heals faster.' },
+tattoo_voucher = { name = 'tattoo_voucher', label = 'Tattoo Gift Voucher', weight = 0, type = 'item', image = 'tattoo_voucher.png', unique = false, useable = false, shouldClose = true, description = 'A gift voucher for a tattoo studio. Pays for tattoos (an artist, the tattoo shop, your own work).' },</pre><p><strong>ESX without ox_inventory</strong>: run once in your database (also in <code>install/esx_items.sql</code>).</p><pre>INSERT IGNORE INTO `items` (`name`, `label`, `weight`, `rare`, `can_remove`) VALUES
     ('tattoo_machine', 'Tattoo Machine', 1, 0, 1),
     ('tattoo_ink', 'Tattoo Ink', 1, 0, 1),
-    ('tattoo_cream', 'Aftercare Cream', 1, 0, 1);</pre><p>The same code is in the script's <code>README.md</code> (Install &gt; Items). Restart the server after adding them. ESX, QBCore and Qbox make the cream usable by themselves; ox_inventory uses the <code>client = { export = ... }</code> line. Not wanted: <code>Config.ArtistItems = false</code> (machine + ink), the cream in <code>/tattooadmin</code> &gt; Extras.</p></div></li>
+    ('tattoo_cream', 'Aftercare Cream', 1, 0, 1),
+    ('tattoo_voucher', 'Tattoo Gift Voucher', 0, 0, 1);</pre><p>The same code is in the script's <code>README.md</code> (Install &gt; Items). Restart the server after adding them. ESX, QBCore and Qbox make the cream usable by themselves; ox_inventory uses the <code>client = { export = ... }</code> line. Not wanted: <code>Config.ArtistItems = false</code> (machine + ink), the cream in <code>/tattooadmin</code> &gt; Extras.</p></div></li>
             <li data-k="artist"><div class="num"><span>6</span></div><div><b>Make yourself the studio owner</b><p>In game as an admin (1 = your server id, 4 = Studio Owner). In the server console, leave out the <code>/</code>.</p><pre>/settattoo 1 4</pre></div></li>
             <li data-k="illenium"><div class="num"><span>7</span></div><div><b>illenium-appearance? One setting</b><p>In <code>illenium-appearance/shared/config.lua</code>. rcore is <b>not</b> needed, the setting only has that name: illenium then leaves tattoos to rkltattoo (its own tattoo shop is hidden) and tells it to put them back every time it changes clothes / hair. Other appearance scripts: nothing to do.</p><pre>Config.RCoreTattoosCompatibility = true</pre></div></li>
             <li data-k="calib"><div class="num"><span>8</span></div><div><b>Optional: check a tattoo and the studio</b><p>Tattoo a friend next to you (<code>/tattoo</code> &gt; new session, or as an admin <code>/tattooadmin</code> &gt; Players &gt; Edit tattoos). If it sits wrong, <code>/tattooadmin</code> &gt; Calibrate. Add your studio where you stand: <code>/tattooadmin</code> &gt; Studios.</p></div></li>

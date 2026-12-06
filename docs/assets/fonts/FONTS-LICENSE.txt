@@ -7,3 +7,7 @@ Montserrat (montserrat.woff2, Latin subset of the variable font)
 Rochester (rochester.woff2, Latin subset)
   Copyright (c) 2010 by Font Diner, Inc DBA Sideshow
   Apache License 2.0 - https://www.apache.org/licenses/LICENSE-2.0
+
+Sedgwick Ave Display (sedgwick-display.woff, Latin subset, used for the Spray Paint guide titles)
+  Copyright 2017 The Sedgwick Ave Project Authors (https://github.com/googlefonts/sedgwickave)
+  SIL Open Font License 1.1 - https://openfontlicense.org (full text: sedgwickave-OFL.txt)

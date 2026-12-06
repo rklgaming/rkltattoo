@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RKL Spray Paint - Guide</title>
+<meta name="description" content="RKL Spray Paint for FiveM: draw graffiti or use a picture and spray it on walls, roads and poles. Graffiti fonts and styles, stickers, crew designs, gang turf, police alerts, cleaning pay. Step-by-step guide.">
+<link rel="stylesheet" href="assets/guide.css">
+</head>
+<body class="spray">
+<script src="assets/icons.js"></script>
+
+<button class="btn sm" id="navBtn" aria-label="Menu">&#9776; Menu</button>
+<nav id="nav">
+    <div class="prods"><a href="index.html">Tattoo Studio</a><a class="on" href="spray.html">Spray Paint</a></div>
+    <a class="brand" href="#home"><svg><use href="#swallow"/></svg><span><b>Spray Paint</b><small>RKL Scripts &middot; guide</small></span></a>
+    <div class="group">Start</div>
+    <a class="n" href="#home"><svg class="i"><use href="#f-flash"/></svg>Overview</a>
+    <a class="n" href="#install"><svg class="i"><use href="#i-down"/></svg>Install</a>
+    <a class="n" href="#commands"><svg class="i"><use href="#i-text"/></svg>Commands</a>
+    <div class="group">Spraying</div>
+    <a class="n" href="#studio"><svg class="i"><use href="#i-brush"/></svg>The spray studio</a>
+    <a class="n" href="#styles"><svg class="i"><use href="#i-text"/></svg>Graffiti text</a>
+    <a class="n" href="#stickers"><svg class="i"><use href="#i-image"/></svg>Stickers &amp; crew designs</a>
+    <a class="n" href="#aim"><svg class="i"><use href="#i-move"/></svg>Aim &amp; spray</a>
+    <a class="n" href="#clean"><svg class="i"><use href="#i-erase"/></svg>Cleaning &amp; pay</a>
+    <div class="group">The streets</div>
+    <a class="n" href="#turf"><svg class="i"><use href="#i-hand"/></svg>Gang turf</a>
+    <a class="n" href="#police"><svg class="i"><use href="#i-eye"/></svg>Police alerts</a>
+    <a class="n" href="#sound"><svg class="i"><use href="#i-light"/></svg>Sound &amp; weathering</a>
+    <div class="group">Owners</div>
+    <a class="n" href="#admin"><svg class="i"><use href="#i-edit"/></svg>Admin panel</a>
+    <a class="n" href="#perf"><svg class="i"><use href="#i-light"/></svg>200 players</a>
+    <a class="n" href="#config"><svg class="i"><use href="#i-turn"/></svg>Settings</a>
+    <a class="n" href="#dev"><svg class="i"><use href="#i-plus"/></svg>For developers</a>
+    <a class="n" href="#help"><svg class="i"><use href="#i-erase"/></svg>Problems &amp; fixes</a>
+    <a class="n" href="#changelog"><svg class="i"><use href="#i-redo"/></svg>What's new</a>
+</nav>
+
+<main>
+<!-- ================================================================== OVERVIEW -->
+<section id="home">
+    <div class="hero">
+        <div>
+            <span class="tag red kick">FiveM &middot; ESX &middot; QBCore &middot; Qbox &middot; ox_inventory &middot; standalone</span>
+            <h1>RKL Spray Paint</h1>
+            <p>Draw your own <b>graffiti</b> (or use a picture: a file, a link or Ctrl+V) and <b>spray it on walls, roads, poles</b>, car parks, anywhere.
+               <b>Everyone sees it</b>, and it stays after restarts.</p>
+            <p class="dim">Own spray can and sponge, the game's own spraying animations, a paint mist in the colour of your piece and the hiss of the can.
+               Crews claim the streets with their tags; witnesses call the police; the city pays for cleaning it off.</p>
+            <div class="row">
+                <a class="btn red" id="buyBtn" href="#install">Get it on Tebex</a>
+                <a class="btn" href="#install">How to install</a>
+                <a class="btn" href="#help">Problems &amp; fixes</a>
+            </div>
+        </div>
+        <img class="shot" src="img/spray_studio.webp" alt="The spray studio: a piece on a brick wall preview" loading="eager">
+    </div>
+    <div class="feat">
+        <div class="card"><svg><use href="#i-brush"/></svg><div><b>A real spray studio</b><span>Spray, fat cap, marker, splatter, line, fill, drips, 16 layers, undo. Try it on brick, concrete or the road.</span></div></div>
+        <div class="card"><svg><use href="#i-text"/></svg><div><b>Graffiti text</b><span>8 graffiti fonts and one-click styles: Tag, Bubble, Wild, Stencil, Drippy ... Bouncing letters, real drips, overspray.</span></div></div>
+        <div class="card"><svg><use href="#i-image"/></svg><div><b>Pictures &amp; stickers</b><span>Your own picture by file, link or Ctrl+V, with filters (stencil, poster, line ...), or one of 24 stickers.</span></div></div>
+        <div class="card"><svg><use href="#i-move"/></svg><div><b>Anywhere</b><span>Walls, the road, poles, corners and kerbs: uneven surfaces get up to 4 x 4 pieces that follow them.</span></div></div>
+        <div class="card"><svg><use href="#i-hand"/></svg><div><b>Gang turf</b><span>Crew designs claim the part of the map they are sprayed in. Held areas show on the map in the crew's colour.</span></div></div>
+        <div class="card"><svg><use href="#i-eye"/></svg><div><b>Police alerts</b><span>A witness may call it in: ps-dispatch, cd_dispatch, qs-dispatch or our own alert. Never on legal walls.</span></div></div>
+        <div class="card"><svg><use href="#i-erase"/></svg><div><b>Clean it off, get paid</b><span>Scrub sprays off with the sponge. The city pays for cleaning other people's sprays, with rules against abuse.</span></div></div>
+        <div class="card"><svg><use href="#i-light"/></svg><div><b>Light for 200 players</b><span>Pictures go over the web port, only nearby sprays are drawn, no database. Measure it with <code>/sprayperf</code>.</span></div></div>
+    </div>
+</section>
+
+<!-- ================================================================== INSTALL -->
+<section id="install" class="win">
+    <svg class="cn tl"><use href="#corner"/></svg><svg class="cn tr"><use href="#corner"/></svg>
+    <div class="win-head"><svg class="sw"><use href="#swallow"/></svg><h2>Install</h2><span class="sub">tick the steps as you go</span></div>
+    <div class="win-body">
+        <div class="progress"><i id="instBar"></i></div>
+        <ol class="steps" id="instSteps">
+            <li data-k="dl"><div class="num"><span>1</span></div><div><b>Download the script</b><p>From the RKL Scripts store on Tebex. This page and GitHub only hold the guide, not the script.</p></div></li>
+            <li data-k="drop"><div class="num"><span>2</span></div><div><b>Put the folder in your resources and start it</b><p>The folder is called <code>rklspray</code>. ESX, QBCore, Qbox and ox_inventory are found by themselves; nothing = standalone. No database needed (the server's own store + a pictures folder).</p><pre>ensure rklspray</pre></div></li>
+            <li data-k="items"><div class="num"><span>3</span></div><div><b>Add the Spray Can and the Graffiti Cleaner to your inventory</b><p>Pick your inventory. The pictures are in <code>install/images</code>. Not wanted: <code>Config.Item.Required = false</code> (then <code>/spray</code> opens the studio for everyone).</p>
+                <div class="tabs" id="invTabs" style="margin:.6rem 0 0"></div><div id="invBox"></div></div></li>
+            <li data-k="ace"><div class="num"><span>4</span></div><div><b>Optional: an admin ACE</b><p>Framework admins already count (ESX owner / admin / superadmin, QBCore + Qbox god / admin). Any other group:</p><pre>add_ace group.admin rklspray.admin allow</pre></div></li>
+            <li data-k="start"><div class="num"><span>5</span></div><div><b>Start the server, rejoin once</b><p>The can and the sponge are new streamed props: players who were already in the server rejoin once.</p></div></li>
+            <li data-k="test"><div class="num"><span>6</span></div><div><b>Spray your first piece</b><p>As an admin type <code>/spray</code> (players use a Spray Can). Draw something, press <b>SPRAY IT</b>, look at a wall and left click.</p></div></li>
+            <li data-k="zones"><div class="num"><span>7</span></div><div><b>Optional: zones, crews and the log</b><p><code>/sprayadmin</code> &gt; Zones: no-spray zones (hospitals, police stations) and legal walls. Crew designs for your gangs, their turf colours, and a Discord log.</p></div></li>
+        </ol>
+        <p class="note"><b>Updating?</b> Keep the <code>rklspray/saved</code> folder (the pictures) and replace the rest. The sprays themselves are in the server's own store.</p>
+    </div>
+</section>
+
+<!-- ================================================================== COMMANDS -->
+<section id="commands" class="win">
+    <svg class="cn tl"><use href="#corner"/></svg><svg class="cn tr"><use href="#corner"/></svg>
+    <div class="win-head"><svg class="sw"><use href="#swallow"/></svg><h2>Commands</h2><span class="sub">search or pick who you are</span></div>
+    <div class="win-body">
+        <div class="finder">
+            <input class="inp" id="cmdQ" type="search" placeholder="Search: clean, turf, hand ...">
+            <div class="row" id="cmdWho"></div>
+        </div>
+        <table><thead><tr><th>Command</th><th>Who</th><th>What it does</th></tr></thead><tbody id="cmdList"></tbody></table>
+        <p class="faint" style="margin-top:.6rem">The names are in <code>Config.Commands</code>.</p>
+    </div>
+</section>
+
+<!-- ================================================================== STUDIO -->
+<section id="studio" class="win">
+    <svg class="cn tl"><use href="#corner"/></svg><svg class="cn tr"><use href="#corner"/></svg>
+    <div class="win-head"><svg class="sw"><use href="#swallow"/></svg><h2>The spray studio</h2><span class="sub">click the dots</span></div>
+    <div class="win-body">
+        <div class="spots" id="spots"><img class="shot" src="img/spray_studio.webp" alt="The spray studio" loading="lazy"></div>
+        <div class="spotinfo" id="spotInfo"><div class="num">?</div><div><b>Click a dot</b><div class="dim">Each part of the studio is explained here.</div></div></div>
+        <div class="grid g3" style="margin-top:1rem">
+            <div class="card"><h3><svg><use href="#i-image"/></svg>Your own picture</h3><p>Paste a link (https://...), press <b>Ctrl+V</b> with a copied picture, or drop a file on the studio. Filters: no white, no black, stencil, ink, poster, line, grey. Up to 6 pictures in one piece. Off for players: Settings &gt; Uploads.</p></div>
+            <div class="card"><h3><svg><use href="#i-redo"/></svg>My tags</h3><p>Your last 8 pieces stay in the studio: one click and spray it again. The same picture sprayed twice is stored once.</p></div>
+            <div class="card"><h3><svg><use href="#i-brush"/></svg>Fonts</h3><p>8 graffiti fonts ship with the script (free licences), plus Montserrat and the fonts every Windows PC has. The words are baked into the sprayed picture, so viewers never need the font.</p></div>
+        </div>
+    </div>
+</section>
+
+<!-- ================================================================== STYLES -->
+<section id="styles" class="win">
+    <svg class="cn tl"><use href="#corner"/></svg><svg class="cn tr"><use href="#corner"/></svg>
+    <div class="win-head"><svg class="sw"><use href="#swallow"/></svg><h2>Graffiti text</h2><span class="sub">click a style</span></div>
+    <div class="win-body">
+        <p class="lead">Type the words, then one click gives them a graffiti look. <b>Shuffle</b> rolls a new bounce and new drips. Everything stays editable after.</p>
+        <div class="stylepick">
+            <div class="tabs" id="styTabs"></div>
+            <div class="grid g2" style="align-items:center">
+                <div class="stybig" id="styPic"></div>
+                <div class="card" id="styTxt"></div>
+            </div>
+        </div>
+        <div class="grid g3" style="margin-top:1.2rem">
+            <div class="card"><h3><svg><use href="#i-move"/></svg>Bounce &amp; fat letters</h3><p><b>Bounce</b> moves every letter up and down like a hand style; <b>Fat letters</b> makes them thicker.</p></div>
+            <div class="card"><h3><svg><use href="#i-brush"/></svg>Drips &amp; overspray</h3><p><b>Drips</b> run from the bottom of each letter. <b>Overspray</b> is the soft halo a can leaves, in the paint colour or its own colour.</p></div>
+            <div class="card"><h3><svg><use href="#i-edit"/></svg>Outline, block, fade, shine</h3><p>A thick outline, a 3D block behind the letters, a fade to a second colour, a shine, stencil cuts, bold / slant and a curve.</p></div>
+        </div>
+        <div class="grid g2" style="margin-top:1.2rem;align-items:center">
+            <img class="shot" src="img/spray_piece.webp" alt="A finished piece: RKL SPRAY" loading="lazy" style="max-width:24rem;justify-self:center">
+            <div class="card"><h3><svg><use href="#i-brush"/></svg>One piece, many layers</h3><p>This piece is a Bubble text layer with a fade from pink to orange, a blue block and an overspray halo, on top of two fat cap strokes with drips, a few splatter dots and a line. Every layer stays editable until you press <b>SPRAY IT</b>; then the whole piece is one picture on the wall.</p></div>
+        </div>
+    </div>
+</section>
+
+<!-- ================================================================== STICKERS + DESIGNS -->
+<section id="stickers" class="win">
+    <svg class="cn tl"><use href="#corner"/></svg><svg class="cn tr"><use href="#corner"/></svg>
+    <div class="win-head"><svg class="sw"><use href="#swallow"/></svg><h2>Stickers &amp; crew designs</h2><span class="sub">ready to spray</span></div>
+    <div class="win-body">
+        <div class="grid g2" style="align-items:center">
+            <img class="shot" src="img/spray_stickers.webp" alt="The 24 stickers" loading="lazy">
+            <div class="card"><h3><svg><use href="#i-image"/></svg>24 stickers</h3><p>Crown, skull, heart, star, bolt, flame, spade, dice, 8-ball, eye, lips, arrow, smiley, wings, burst, rose, bomb, spray can, money bag, diamond, ace, dollar, mask, cloud. Click one: it lands on the canvas in its own colours, or press <b>My colour</b> to use your paint colour. Mix them with your own drawing and text.</p></div>
+        </div>
+        <div class="grid g2" style="margin-top:1.2rem;align-items:center">
+            <div class="card"><h3><svg><use href="#i-hand"/></svg>Crew designs</h3><p>Admins save a finished piece with <b>Save as design</b> (next to SPRAY IT, or from <code>/sprayadmin</code> &gt; Sprays): a name and a crew, a job or gang name as the framework has it (<code>ballas</code>, or several: <code>ballas,vagos</code>; empty = everyone).</p><p style="margin-top:.6rem">Members see their crew's designs at the top of the studio and spray them with one click. The lock follows the picture itself: someone else uploading the same picture can't spray it either. Extra members without the job / gang: <code>add_ace identifier.license:xxxx rklspray.crew.ballas allow</code>. Up to 40 designs. Crew designs are what <a href="#turf">gang turf</a> counts.</p></div>
+            <img class="shot" src="img/spray_designs.webp" alt="Crew designs and stickers in the studio" loading="lazy" style="max-width:17rem;justify-self:center">
+        </div>
+    </div>
+</section>
+
+<!-- ================================================================== AIM -->
+<section id="aim" class="win">
+    <svg class="cn tl"><use href="#corner"/></svg><svg class="cn tr"><use href="#corner"/></svg>
+    <div class="win-head"><svg class="sw"><use href="#swallow"/></svg><h2>Aim &amp; spray</h2><span class="sub">after SPRAY IT</span></div>
+    <div class="win-body">
+        <div class="grid g2" style="align-items:center">
+            <div><table><thead><tr><th>Do</th><th>What happens</th></tr></thead><tbody id="aimKeys"></tbody></table></div>
+            <div class="grid">
+                <img class="shot" src="img/spray_hud.webp" alt="Spraying: the progress and the keys" loading="lazy" style="max-width:24rem;justify-self:center">
+                <div class="card"><h3><svg><use href="#i-light"/></svg>Spraying takes time</h3><p><b>3 s</b> per metre of the long side, plus <b>1.5 s</b> per square metre: <span id="sprT"></span></p>
+                    <div class="calc" style="margin-top:.6rem"><label>Long side (m)<input class="inp" type="number" id="sprW" min="0.3" max="3" step="0.1" value="1.5"></label><label>Shape<select class="inp" id="sprR"><option value="1">1:1</option><option value="0.75">4:3</option><option value="0.5">2:1</option><option value="0.333">3:1</option></select></label></div></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================================================================== CLEAN -->
+<section id="clean" class="win">
+    <svg class="cn tl"><use href="#corner"/></svg><svg class="cn tr"><use href="#corner"/></svg>
+    <div class="win-head"><svg class="sw"><use href="#swallow"/></svg><h2>Cleaning &amp; pay</h2><span class="sub">the sponge</span></div>
+    <div class="win-body">
+        <div class="grid g2" style="align-items:center">
+            <div class="row" style="gap:1.5rem;justify-content:center;align-items:center">
+                <img src="img/item_spray_can.webp" alt="Spray Can" width="96" height="96"><img src="img/item_spray_cleaner.webp" alt="Graffiti Cleaner" width="96" height="96">
+                <img src="img/spray_prop_can.webp" alt="The spray can model" height="150"><img src="img/spray_prop_sponge.webp" alt="The sponge model" height="110">
+            </div>
+            <div class="card"><h3><svg><use href="#i-erase"/></svg>Scrub it off</h3><p>Look at a spray and press <kbd>E</kbd> (<code>/sprayclean</code>, or use the Graffiti Cleaner): you scrub it with the sponge for <b>6 s</b>. Your own sprays: always (also from <code>/mysprays</code>). Other people's sprays need the <b>Graffiti Cleaner</b> item (kept, not used up). Admins remove any spray from <code>/sprayadmin</code>.</p></div>
+        </div>
+        <div class="card" style="margin-top:1.2rem">
+            <h3><svg><use href="#i-hand"/></svg>What does cleaning pay? <span class="faint" style="font-weight:400;font-size:.8em">(the same rules as the script)</span></h3>
+            <div class="calc">
+                <label>Sprays you clean in an hour<input class="inp" type="number" id="cpN" min="0" max="200" value="15"></label>
+                <label>Of them younger than the min. age<input class="inp" type="number" id="cpYoung" min="0" max="200" value="3"></label>
+                <label>Pay per spray (CleanPay)<input class="inp" type="number" id="cpPay" min="0" value="100"></label>
+                <label>Paid per hour max (CleanPayHourMax)<input class="inp" type="number" id="cpMax" min="0" value="10"></label>
+                <div class="out" id="cpOut"></div>
+            </div>
+            <p class="faint" style="margin-top:.6rem">Never for your own sprays. Sprays younger than <b>CleanPayMinAge</b> (30 min) pay nothing, so spraying and cleaning your friend's tag pays nothing. <b>CleanPayJobs</b> (e.g. <code>cleaner,garbage</code>) pays only those jobs. Cash or bank: CleanPayAccount.</p>
+        </div>
+    </div>
+</section>
+
+<!-- ================================================================== TURF -->
+<section id="turf" class="win">
+    <svg class="cn tl"><use href="#corner"/></svg><svg class="cn tr"><use href="#corner"/></svg>
+    <div class="win-head"><svg class="sw"><use href="#swallow"/></svg><h2>Gang turf</h2><span class="sub">try it: spray tags on the map</span></div>
+    <div class="win-body">
+        <p class="lead">The map is cut into squares of <b>150 m</b>. The crew with the most of its <b>crew designs</b> in a square, at least <b>2</b>, holds it, and everyone sees it on the map in the crew's colour. On a tie the crew that held it keeps it. Plain sprays never count.</p>
+        <div class="turfsim">
+            <div>
+                <div class="row" id="tfCrews" style="margin-bottom:.6rem"></div>
+                <div class="turfgrid" id="tfGrid"></div>
+                <div class="row" style="margin-top:.7rem">
+                    <label class="chk"><input type="checkbox" id="tfCover" checked> Spray over a rival tag (crosses it out)</label>
+                    <label class="chk">Tags needed <input class="inp" type="number" id="tfMin" min="1" max="10" value="2" style="width:4.5rem"></label>
+                    <button class="btn sm" id="tfReset">Clear the map</button>
+                </div>
+                <p class="faint" style="margin-top:.4rem">Click a square to spray your crew's design there. Shift + click (or right click) cleans one of the tags off.</p>
+            </div>
+            <div class="card"><h3><svg><use href="#i-hand"/></svg>What the crews hear</h3><ul class="tflog" id="tfLog"></ul></div>
+        </div>
+        <div class="grid g2" style="margin-top:1.2rem;align-items:center">
+            <img class="shot" src="img/spray_turf.webp" alt="/sprayturf" loading="lazy">
+            <div class="card"><h3><svg><use href="#i-eye"/></svg>/sprayturf</h3><p>Who holds the square you stand in, how many tags each crew has there, every crew's areas and tags, and how to take one. Members hear when their crew wins or loses a square (TurfTell); the Discord log can post it too.</p><p style="margin-top:.6rem"><b>Crossing out</b> (TurfCover): spraying your crew design over a rival crew's tag on the same wall crosses it out. It no longer counts until your spray is cleaned off or fades. Admins pick each crew's colour in <code>/sprayadmin</code> &gt; Turf; a crew without a pick gets one by its name.</p></div>
+        </div>
+    </div>
+</section>
+
+<!-- ================================================================== POLICE -->
+<section id="police" class="win">
+    <svg class="cn tl"><use href="#corner"/></svg><svg class="cn tr"><use href="#corner"/></svg>
+    <div class="win-head"><svg class="sw"><use href="#swallow"/></svg><h2>Police alerts</h2><span class="sub">a witness may call it in</span></div>
+    <div class="win-body">
+        <p class="lead">Each spray has a <b>35 %</b> chance to be reported, at most one alert per player every <b>120 s</b>. Never on <b>legal walls</b>, never for admins or police players. The sprayer hears "a witness called the police".</p>
+        <div class="tabs" id="dspTabs"></div>
+        <div class="grid g2">
+            <div class="card" id="dspTxt"></div>
+            <div class="card">
+                <h3><svg><use href="#i-light"/></svg>How often?</h3>
+                <div class="calc">
+                    <label>Sprays in a row<input class="inp" type="number" id="alN" min="1" max="50" value="3"></label>
+                    <label>Alert chance %<input class="inp" type="number" id="alP" min="0" max="100" value="35"></label>
+                    <div class="out" id="alOut"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================================================================== SOUND + WEATHER -->
+<section id="sound" class="win">
+    <svg class="cn tl"><use href="#corner"/></svg><svg class="cn tr"><use href="#corner"/></svg>
+    <div class="win-head"><svg class="sw"><use href="#swallow"/></svg><h2>Sound &amp; weathering</h2><span class="sub">it feels real</span></div>
+    <div class="win-body">
+        <div class="grid g2">
+            <div class="card"><h3><svg><use href="#i-light"/></svg>Sound</h3><p>The can being shaken, the hiss of the spray and the scrub of the sponge, made in the game itself (no sound files to download). Players nearby hear it too, quieter with distance and from the side it comes from (<b>SoundRange</b> 25 m, <b>SoundVolume</b> 0.7). Nothing runs while nobody sprays near you.</p></div>
+            <div class="card"><h3><svg><use href="#i-eye"/></svg>Weathering &amp; light</h3><p>A spray lives <b>14 days</b> (LifetimeDays, 0 = forever). After 60 % of its life it fades, down to 35 % on its last day. Sprays follow the light: darker outside at night (NightShade) and a little darker inside (IndoorShade).</p>
+                <div class="calc" style="margin-top:.6rem"><label>Days old<input class="inp" type="range" id="wxD" min="0" max="14" step="0.5" value="11"></label><div class="out" id="wxOut"></div></div></div>
+        </div>
+    </div>
+</section>
+
+<!-- ================================================================== ADMIN -->
+<section id="admin" class="win">
+    <svg class="cn tl"><use href="#corner"/></svg><svg class="cn tr"><use href="#corner"/></svg>
+    <div class="win-head"><svg class="sw"><use href="#swallow"/></svg><h2>Admin panel</h2><span class="sub">/sprayadmin</span></div>
+    <div class="win-body">
+        <div class="tabs" id="admTabs"></div>
+        <div class="grid g2">
+            <div id="admPic"></div>
+            <div class="card" id="admTxt"></div>
+        </div>
+        <p class="note" style="margin-top:1rem"><b>/sprayhand</b> moves the can, the sponge and the paint mist in the hand while you watch, and saves it for everyone.</p>
+    </div>
+</section>
+
+<!-- ================================================================== PERFORMANCE -->
+<section id="perf" class="win">
+    <svg class="cn tl"><use href="#corner"/></svg><svg class="cn tr"><use href="#corner"/></svg>
+    <div class="win-head"><svg class="sw"><use href="#swallow"/></svg><h2>Light for 200 players</h2><span class="sub">how it stays fast</span></div>
+    <div class="win-body">
+        <div class="grid g3">
+            <div class="card"><h3><svg><use href="#i-image"/></svg>Pictures</h3><p>Never over the game connection: the page uploads them to the server's own web port and every player downloads only the pictures of sprays near them, cached by the browser. A slow route through the game takes over by itself if the port can't be reached.</p></div>
+            <div class="card"><h3><svg><use href="#i-move"/></svg>Only what is near</h3><p>The map is cut into 128 m cells; a player only gets the sprays of the 3 x 3 cells around them, and only what changed. Each player draws at most 24 sprays within 45 m; only the 6 closest get the sharp picture.</p></div>
+            <div class="card"><h3><svg><use href="#i-light"/></svg>Nothing idle</h3><p>No sprays near you = no drawing loop; the look-around runs every 2 s. Aiming and cleaning rays only while you aim or clean. Turf counts are kept as sprays come and go (no scans). Server: no loops per player. Measure with <code>/sprayperf</code> and <code>resmon</code>.</p></div>
+        </div>
+    </div>
+</section>
+
+<!-- ================================================================== CONFIG -->
+<section id="config" class="win">
+    <svg class="cn tl"><use href="#corner"/></svg><svg class="cn tr"><use href="#corner"/></svg>
+    <div class="win-head"><svg class="sw"><use href="#swallow"/></svg><h2>Settings</h2><span class="sub">in game + config.lua</span></div>
+    <div class="win-body">
+        <p class="lead">Everything in <code>Config.Settings</code> is only the default: admins change it in game (<code>/sprayadmin</code> &gt; Settings), saved on the server, no restart. The rest is set once in <code>config.lua</code>.</p>
+        <div class="finder"><input class="inp" id="cfgQ" type="search" placeholder="Search: police, turf, size, sound ..."></div>
+        <table class="cfg"><thead><tr><th>Setting</th><th>Default</th><th>What it does</th></tr></thead><tbody id="cfgRows"></tbody></table>
+    </div>
+</section>
+
+<!-- ================================================================== DEV -->
+<section id="dev" class="win">
+    <svg class="cn tl"><use href="#corner"/></svg><svg class="cn tr"><use href="#corner"/></svg>
+    <div class="win-head"><svg class="sw"><use href="#swallow"/></svg><h2>For developers</h2><span class="sub">exports &amp; events</span></div>
+    <div class="win-body">
+        <div class="grid g2">
+            <div class="card"><h3><svg><use href="#i-plus"/></svg>Server exports</h3><pre class="code">exports.rklspray:Count()              -- sprays on the server
+exports.rklspray:Remove(id)           -- remove a spray
+exports.rklspray:TurfOwner(coords)    -- crew holding that spot, or nil
+exports.rklspray:TurfAreas('ballas')  -- squares the crew holds
+exports.rklspray:TurfSquares()        -- { ['3:-12'] = crew }, square size</pre></div>
+            <div class="card"><h3><svg><use href="#i-plus"/></svg>Server events</h3><pre class="code">AddEventHandler('rklspray:alert', function(src, coords) end)
+AddEventHandler('rklspray:turfChanged', function(square, newCrew, oldCrew, centre) end)
+AddEventHandler('rklspray:cleaned', function(src, sprayId, ownerKey, paid) end)</pre></div>
+        </div>
+        <p class="note" style="margin-top:1rem"><b>Client exports</b> for your inventory: <code>exports.rklspray:useCan()</code> and <code>exports.rklspray:useCleaner()</code>. The dispatch calls are in <code>client/police.lua</code>, open to edit.</p>
+    </div>
+</section>
+
+<!-- ================================================================== HELP -->
+<section id="help" class="win wiz">
+    <svg class="cn tl"><use href="#corner"/></svg><svg class="cn tr"><use href="#corner"/></svg>
+    <div class="win-head"><svg class="sw"><use href="#swallow"/></svg><h2>Problems &amp; fixes</h2><span class="sub">answer a few questions</span></div>
+    <div class="win-body"><div id="wiz"></div></div>
+</section>
+
+<!-- ================================================================== CHANGELOG -->
+<section id="changelog" class="win">
+    <svg class="cn tl"><use href="#corner"/></svg><svg class="cn tr"><use href="#corner"/></svg>
+    <div class="win-head"><svg class="sw"><use href="#swallow"/></svg><h2>What's new</h2></div>
+    <div class="win-body"><ul class="log" id="log"></ul></div>
+</section>
+</main>
+
+<footer>RKL Spray Paint &middot; RKL Scripts. Pictures on this page are the script's own screens and models. Fonts: Montserrat (OFL), Rochester (Apache 2.0), Sedgwick Ave Display (OFL).</footer>
+<div id="toast"></div>
+<script src="assets/spray-data.js"></script>
+<script src="assets/spray.js"></script>
+</body>
+</html>

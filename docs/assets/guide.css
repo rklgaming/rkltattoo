@@ -276,3 +276,63 @@ footer { margin-left: var(--nav); padding: 1.5rem clamp(1rem, 3vw, 3rem) 2.5rem;
 /* long setting names / values wrap instead of widening the page (1.11 guide) */
 table.cfg td, table.cfg th { overflow-wrap: anywhere; }
 table.cfg td:first-child { min-width: 9rem; }
+
+/* ---------- product switch (Tattoo Studio | Spray Paint) ---------- */
+#nav .prods { display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin: 0 .1rem .9rem; border: 2px solid var(--line); border-radius: .4rem; overflow: hidden; box-shadow: var(--hard); }
+#nav .prods a { padding: .38rem .3rem; text-align: center; font-size: .68rem; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; text-decoration: none; color: var(--txt-dim); background: var(--ink-3); }
+#nav .prods a + a { border-left: 2px solid var(--line); }
+#nav .prods a:hover { color: var(--txt); }
+#nav .prods a.on { background: var(--paper); color: var(--on-paper); }
+
+/* ---------- the Spray Paint page: street colours + graffiti titles ---------- */
+@font-face { font-family: 'Sedgwick Ave Display'; src: url('fonts/sedgwick-display.woff') format('woff'); font-weight: 400; font-display: swap; }
+body.spray { --red: #f0357f; --red-dk: #a3155a; --teal: #1f9cc2; --teal-dk: #136a86; --mustard: #ffd21a; }
+body.spray #nav .brand b, body.spray .hero h1, body.spray .win-head h2 { font-family: 'Sedgwick Ave Display', 'Rochester', cursive; letter-spacing: .02em; }
+body.spray .hero h1 { color: var(--mustard); text-shadow: 3px 3px 0 var(--red), 6px 6px 0 var(--line); }
+body.spray .win-head::after { background: repeating-linear-gradient(90deg, var(--red) 0 14px, var(--paper) 14px 20px, var(--mustard) 20px 34px, var(--paper) 34px 40px); }
+body.spray .spots .dot { animation-name: pulseS; }
+@keyframes pulseS { 0%, 100% { box-shadow: 0 0 0 3px rgba(240, 230, 207, .9), 0 0 0 0 rgba(240, 53, 127, .6); } 50% { box-shadow: 0 0 0 3px rgba(240, 230, 207, .9), 0 0 0 10px rgba(240, 53, 127, 0); } }
+.stybig { min-height: 10rem; }
+.chk { display: inline-flex; align-items: center; gap: .45rem; font-size: .88rem; font-weight: 700; cursor: pointer; }
+.chk input[type=checkbox] { width: 1.1rem; height: 1.1rem; accent-color: var(--red); }
+.sw8 { display: inline-block; width: .8rem; height: .8rem; border-radius: 50%; border: 2px solid var(--line); }
+
+/* gang turf simulator */
+.turfsim { display: flex; flex-wrap: wrap; gap: 1.2rem; align-items: flex-start; }
+.turfsim > :first-child { flex: 3 1 26rem; } .turfsim > .card { flex: 1 1 15rem; }
+.turfgrid { display: grid; gap: 3px; padding: 3px; border: 3px solid var(--line); border-radius: .4rem; user-select: none;
+    background: linear-gradient(135deg, #2b2f33, #1d2023); box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px var(--line); }
+.turfgrid .tc { position: relative; aspect-ratio: 1; min-width: 0; display: flex; flex-wrap: wrap; align-content: center; justify-content: center; gap: 3px; padding: 4px; cursor: crosshair;
+    background: #3a3f44; border: 2px solid #23272a; border-radius: .25rem; font: inherit; }
+.turfgrid .tc:hover { background: #4a5056; }
+.turfgrid .tc.held { background: color-mix(in srgb, var(--h) 45%, #2b2f33); border-color: var(--h); box-shadow: inset 0 0 0 2px rgba(0, 0, 0, .35); }
+.turfgrid .tc i { width: .7rem; height: .7rem; border-radius: 50%; border: 2px solid var(--line); }
+.turfgrid .tc i.x { opacity: .35; position: relative; }
+.turfgrid .tc i.x::after { content: ''; position: absolute; left: -4px; right: -4px; top: 50%; height: 2px; background: #fff; transform: rotate(-35deg); }
+.turfgrid .tc em { font-style: normal; font-size: .6rem; font-weight: 900; color: var(--txt); }
+.tflog { list-style: none; margin: .3rem 0 0; padding: 0; display: grid; gap: .4rem; font-size: .86rem; color: var(--txt-dim); }
+.tflog li:first-child { color: var(--txt); font-weight: 700; }
+
+/* weathering wall */
+.wxwall { height: 4.2rem; margin-bottom: .5rem; display: grid; place-items: center; border: 2px solid var(--line); border-radius: .35rem;
+    background: repeating-linear-gradient(0deg, transparent 0 14px, rgba(0, 0, 0, .35) 14px 16px), repeating-linear-gradient(90deg, #8a4a36 0 40px, #7a3f2d 40px 42px); }
+.wxwall span { font-family: 'Sedgwick Ave Display', cursive; font-size: 2.6rem; line-height: 1; color: var(--red); -webkit-text-stroke: 2px var(--line); text-shadow: 3px 3px 0 var(--mustard); }
+pre.code { margin: .5rem 0 0; padding: .6rem .8rem; background: #0a0908; border: 2px solid #2c2622; border-radius: .35rem; color: #ffd9a0; overflow-x: auto; font-size: .82rem; }
+body.spray .grid > *, body.spray .turfsim > * { min-width: 0; }
+body.spray .hero .kick { white-space: normal; }
+
+/* long setting names and values wrap (1.17 names are long), tables become cards on phones */
+table.cfg td:first-child code, table.cfg td:nth-child(2) { white-space: normal; overflow-wrap: anywhere; }
+@media (max-width: 640px) {
+    table:not(.matrix), table:not(.matrix) tbody, table:not(.matrix) tr, table:not(.matrix) td { display: block; width: 100%; }
+    table:not(.matrix) thead { display: none; }
+    table:not(.matrix) tr { margin-bottom: .55rem; }
+    table:not(.matrix) td { border: 2px solid var(--line); border-top-width: 0; border-bottom-width: 0; border-radius: 0; padding: .35rem .7rem; }
+    table:not(.matrix) td:first-child { border-top-width: 2px; border-radius: .35rem .35rem 0 0; padding-top: .55rem; }
+    table:not(.matrix) td:last-child { border-bottom-width: 2px; border-radius: 0 0 .35rem .35rem; padding-bottom: .55rem; }
+    table:not(.matrix) td:only-child { border-radius: .35rem; }
+    .cmd code { white-space: normal; }
+    table.matrix { display: block; overflow-x: auto; }
+}
+.log li { grid-template-columns: 4.5rem minmax(0, 1fr); }
+.log li > span:last-child { overflow-wrap: anywhere; }
