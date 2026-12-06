@@ -332,7 +332,7 @@
     (function () {
         const T = [
             ['settings', 'Settings', 'admin', 'Prices (lowest, highest, starting), the artist\'s %, the studio / chair rule, outside stations on / off, the tattoo sharpness, and the Tattoo Supply (on / off, machine and ink prices).'],
-            ['extras', 'Extras', 'extras', '1.15.0: the self tattoo price, Show design (the customer says yes first), the flash wall, healing (hours) + the aftercare cream (price, % it takes off), ratings + portfolio, crew / gang designs and the Discord sales log (Send a test). 1.16.0 Lettering: artists import fonts / save text designs (on / off, biggest font, most fonts, most designs). All saved in game and working at once.'],
+            ['extras', 'Extras', 'extras', '1.15.0: the self tattoo price, Show design (the customer says yes first), the flash wall, healing (hours) + the aftercare cream (price, % it takes off), ratings + portfolio, crew / gang designs and the Discord sales log (Send a test). 1.16.0 Lettering: artists import fonts / save text designs (on / off, biggest font, most fonts, most designs). 1.17.0: Ink care (ageing, touch-up price, laser price + visits, only by laser), Bookings (limit, days), Gift vouchers (value), Walk-in customers (minutes, pay, tip). All saved in game and working at once.'],
             ['studios', 'Studios', 'studio_rules', 'Add a studio where you stand, rename it, its size (radius), a map blip, move it, remove it; each row shows its artists and money. Rules = what that studio may tattoo: free drawing, own pictures, game tattoos + which collections, which body parts, its own prices and game tattoo %.'],
             ['game', 'Game tattoos', 'admin_game', 'Game tattoos on / off, the game tattoo shop (no artist on duty) on / off, the price as a % of the game\'s own price, the lowest price, and an own price for a whole collection. The table shows each collection\'s tattoos and prices now.'],
             ['players', 'Players', null, 'Everybody online with their tattoos: edit anybody\'s tattoos (no asking, no payment) or remove all tattoos of a player (drawn and game tattoos).'],
@@ -392,6 +392,32 @@
             show();
         };
         show();
+    })();
+
+    // ------------------------------------------------------------------------------------------------- 1.17.0 walk-in pay (server/walkins.lua score)
+    (function () {
+        const SIZES = { small: [0.003, 0.035], medium: [0.02, 0.09], big: [0.06, 1.0] };
+        const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+        const money = (n) => '$' + Math.floor(n).toLocaleString('en-US');
+        function calc() {
+            const want = $('wkWant').value, style = $('wkStyle').value, cov = Number($('wkDid').value), col = Number($('wkInk').value);
+            const secs = Number($('wkTime').value), extra = Number($('wkExtra').value);
+            const base = Math.max(0, Math.floor(Number($('wkPay').value) || 0)), tipPct = clamp(Math.floor(Number($('wkTip').value) || 0), 0, 500);
+            const cutPct = clamp(Number($('wkCut').value) || 0, 0, 100);
+            const r = SIZES[want];
+            const sizeS = cov >= r[0] && cov <= r[1] ? 1 : (cov >= r[0] * 0.5 && cov <= r[1] * 1.6 ? 0.6 : 0.25);
+            const styleS = style === 'colour' ? (col >= 0.25 ? 1 : col >= 0.1 ? 0.6 : 0.2) : (col <= 0.12 ? 1 : col <= 0.3 ? 0.6 : 0.2);
+            const timeS = secs >= 75 ? 1 : secs >= 40 ? 0.6 : 0.2;
+            const s = (sizeS * 0.4 + styleS * 0.35 + timeS * 0.25) * (extra > 0 ? 0.7 : 1);
+            const pay = s < 0.45 ? Math.floor(base * 0.6) : base;
+            const tip = Math.floor(base * tipPct / 100 * clamp((s - 0.5) / 0.45, 0, 1));
+            const total = pay + tip, cut = Math.floor(total * cutPct / 100);
+            const feel = s >= 0.85 ? 'loves it' : s >= 0.6 ? 'is happy with it' : s >= 0.45 ? 'is OK with it' : 'is not happy with it';
+            $('wkOut').innerHTML = `The walk-in <b>${feel}</b> (${Math.round(s * 100)}%): pays <b>${money(total)}</b>` + (tip ? ` (${money(pay)} + ${money(tip)} tip)` : '') +
+                `. You get <b>${money(cut)}</b>, the studio ${money(total - cut)}.`;
+        }
+        ['wkWant', 'wkStyle', 'wkDid', 'wkInk', 'wkTime', 'wkExtra', 'wkPay', 'wkTip', 'wkCut'].forEach((id) => $(id).addEventListener('input', calc));
+        calc();
     })();
 
     // a link to a section (#station ...) lands on it after the pictures above it have loaded

@@ -1,6 +1,6 @@
 /* RKL Tattoo Studio guide - the words and tables (plain data, no game code) */
 window.TG = {
-    version: '1.16.0',
+    version: '1.17.0',
     tebex: '',              // the Tebex page of the script: the download buttons use it when it is filled in
 
     // ---------------------------------------------------------------------------------------------------------
@@ -11,6 +11,7 @@ window.TG = {
         { cmd: '/tattoostation bed', who: ['artist'], what: 'The same, starting with a tattoo bed.' },
         { cmd: '/tattoostation pack', who: ['artist'], what: 'Pack your whole outside station up.' },
         { cmd: '/tattoocream', who: ['everyone'], what: 'Put aftercare cream on your fresh tattoos: they heal faster (uses one Aftercare Cream; the item from the inventory does the same).' },
+        { cmd: 'E at a walk-in customer', who: ['artist'], what: '1.17.0: a townsperson waiting in your studio with a wish (body part, size, colour, idea): the studio opens on them, Finish & get paid pays by how well it matches.' },
         { cmd: 'E at a flash wall', who: ['everyone'], what: 'Look at the flash wall: browse the studio\'s designs, pick one and call an artist with it.' },
         { cmd: '/tattoodebug', who: ['everyone'], what: 'Shows on screen which of your tattoos are worn (and more in F8, also your game tattoos). Use it when a tattoo does not show.' },
         { cmd: '/tattoorefresh', who: ['everyone'], what: 'Loads every tattoo picture again and dresses your character again.' },
@@ -19,7 +20,7 @@ window.TG = {
         { cmd: '/settattoo [id] [grade]', who: ['admin', 'console'], what: 'Make a player a tattoo artist or change their grade (0 = Apprentice ... 4 = Studio Owner). They keep their normal job. A new artist works in the studio you stand in (else the first one).' },
         { cmd: '/settattoo [id] [grade] [studio]', who: ['admin', 'console'], what: 'The same, for one studio: the studio number from /tattooadmin > Studios. Every artist works in one studio.' },
         { cmd: '/settattoo [id] fire', who: ['admin', 'console'], what: 'Take a player off the artist list.' },
-        { cmd: '/tattooadmin', who: ['admin'], what: 'The admin panel: settings (+ Tattoo Supply prices), Extras (flash wall, Show design, healing + cream, ratings, crew designs, Discord log, self tattoo price), studios (+ each studio\'s rules), game tattoos, players, artists, calibration.' },
+        { cmd: '/tattooadmin', who: ['admin'], what: 'The admin panel: settings (+ Tattoo Supply prices), Extras (flash wall, Show design, healing + cream, ratings, crew designs, Discord log, self tattoo price, lettering, ink care, bookings, gift vouchers, walk-ins), studios (+ each studio\'s rules), game tattoos, players, artists, calibration.' },
         { cmd: '/selftattoo', who: ['admin'], what: 'Tattoo yourself to test designs, the body guide and game tattoos: your own body, every body part, free, saved straight away.' },
         { cmd: '/selftattoo', who: ['everyone'], what: 'Only with the admin setting "Players can tattoo themselves while no tattoo artist is on duty" and nobody on duty: tattoo yourself anywhere, your own drawings and pictures too (free), game tattoos at their listed price. Also the Tattoo yourself card in /tattoo.' },
         { cmd: '/tattooprop x y z rx ry rz', who: ['admin'], what: 'Move the tattoo machine in the artist\'s hand; the numbers for the config are printed in F8.' },
@@ -170,6 +171,14 @@ window.TG = {
         { k: 'Config.Extras.Webhook', v: "''", d: 'A Discord webhook for every sale. Better pasted in game (/tattooadmin > Extras); never sent to players.' },
         { k: 'Config.Extras.ImportFonts / FontMaxKB / FontLimit', v: 'true / 800 / 40', d: '1.16.0: studio artists import their own fonts (.ttf / .otf / .woff / .woff2) for everyone (admins always can); the biggest file; the most fonts on the server.' },
         { k: 'Config.Extras.TextDesigns / TextDesignLimit', v: 'true / 60', d: '1.16.0: studio artists save the look of a text as a text design for everyone; the most saved designs.' },
+        { k: 'Config.Extras.Age / AgeDays', v: 'true / 30', d: '1.17.0: healed tattoos fade a little every AgeDays days (3 steps); a touch-up makes them new again.' },
+        { k: 'Config.Extras.TouchUp / TouchPrice', v: 'true / 250', d: '1.17.0: artists mark Touch-up on an old tattoo in a session; the price per body part.' },
+        { k: 'Config.Extras.Laser / LaserPrice / LaserVisits', v: 'true / 400 / 3', d: '1.17.0: laser removal by an artist in visits: each visit fades it more, the last takes it off; price per visit.' },
+        { k: 'Config.Extras.LaserOnly', v: 'true', d: '1.17.0: a saved tattoo only comes off with laser visits, not by wiping it (a cover-up over it is fine; admins always can).' },
+        { k: 'Config.Extras.Bookings / BookingLimit / BookingDays', v: 'true / 30 / 7', d: '1.17.0: the booking board: customers book at a studio, its artists take them; the most per studio; days before an untaken booking goes.' },
+        { k: 'Config.Extras.Vouchers / VoucherItem / VoucherValue', v: "true / 'tattoo_voucher' / 500", d: '1.17.0: gift vouchers: the item, sold in studios for its value, pays for tattoos. Needs an inventory (ESX, QBCore, Qbox or ox_inventory).' },
+        { k: 'Config.Extras.WalkIns / WalkInMinutes / WalkInPay / WalkInTip', v: 'true / 8 / 350 / 50', d: '1.17.0: walk-in customers in studios with an artist on duty: about every WalkInMinutes; the pay per job; the best tip in % of the pay.' },
+        { k: 'Config.WalkInLooks', v: 'male / female lists', d: '1.17.0: the clothes (component = { drawable, texture }) and hair styles walk-ins wear. Change them to the clothes of your server if you like.' },
         { k: 'Config.Design.Tilt', v: 'true', d: '1.15.0: the gizmo can lean a piece (slopes, a sign on a wall). false = turn only.' },
         { k: 'Config.Commands', v: '+ tattoocream', d: '1.15.0: Cream = the aftercare cream command.' },
         { k: 'Config.HttpBase', v: 'nil', d: 'Leave empty. Only behind a proxy / domain: the address of the server\'s web port, e.g. https://my-domain.com/rkltattoo' },
@@ -191,6 +200,9 @@ window.TG = {
             ['The artist cannot press Finish ("Show the design first")', 'approve'],
             ['The tattoo looks red / swollen', 'fresh'],
             ['A font will not import / is not in the list', 'font'],
+            ['A tattoo cannot be taken off ("takes laser visits")', 'laser'],
+            ['No walk-in customers come', 'walkin'],
+            ['Gift vouchers: no card / not offered when paying', 'voucher'],
             ['A customer cannot buy game tattoos', 'shopno'],
             ['Tattoos vanish after joining / changing clothes (illenium-appearance)', 'illenium'],
             ['The tattoos are gone after I updated the script', 'savedgone'],
@@ -218,6 +230,9 @@ window.TG = {
         approve: { fix: 'Since 1.15.0 the customer says yes to the design first: press Show design, the customer answers Looks good / Change it, then Finish. A change after the yes needs a new Show design. Not wanted: /tattooadmin > Extras > untick "The customer sees the design first".' },
         fresh: { fix: 'That is a fresh tattoo (1.15.0): it heals by itself (Extras > Hours to heal, 12 by default; lighter after half the time). Aftercare cream heals it faster: use the item or /tattoocream. Not wanted: /tattooadmin > Extras > untick the healing (every fresh look goes away at once).' },
         font: { fix: 'Import a font (1.16.0): a .ttf, .otf, .woff or .woff2 file up to the size in /tattooadmin > Extras > Lettering (800 KB). Artists need "Studio artists import their own fonts" ticked (admins always can). "The font list is full": remove an old one (the x on its card, by the one who added it or an admin) or raise Most fonts. A font that is not a real font file is refused. Fonts of your own PC are listed under This PC only on PCs that have them.' },
+        laser: { fix: 'Since 1.17.0 a saved tattoo only comes off with laser visits (Extras > only by laser): in a session the artist clicks the body part, presses Laser visit and Finish; every visit fades it more and the last one (Visits to remove it, 3) takes it off. Or draw a cover-up over it. Admins can always wipe. Not wanted: /tattooadmin > Extras > untick "A saved tattoo only comes off with laser visits".' },
+        walkin: { fix: 'Walk-ins (1.17.0) come only to a studio with one of ITS OWN artists on duty (an artist of that studio, not one without a studio), about every Minutes between walk-ins (8), one at a time. They stand by a tattoo chair; the artists of that studio get a message. They leave when nobody takes them in time or nobody is on duty. Check /tattooadmin > Extras > Walk-in customers is ticked. Only players within 70 m see them.' },
+        voucher: { fix: 'Gift vouchers (1.17.0) need an inventory: ESX, QBCore, Qbox or ox_inventory (standalone without ox has none). Add the item tattoo_voucher (see Install), restart, and check /tattooadmin > Extras > Gift vouchers. They are sold in /tattoo inside a studio. When paying, the tick "Use gift vouchers" only shows if the player carries one.' },
         shopno: { fix: 'The shop opens with E in a studio only while no artist of that studio is on duty (with one on duty, E calls them). Check /tattooadmin > Game tattoos: game tattoos and the shop switched on, and the studio\'s Rules: Game tattoos ticked.' },
         illenium: { fix: 'illenium-appearance clears every tattoo when it sets clothes / hair. In illenium-appearance/shared/config.lua set Config.RCoreTattoosCompatibility = true (rcore is NOT needed, the setting only has that name): illenium then hides its own tattoo shop and tells rkltattoo to put the tattoos back at once. Without it they come back within a second or two. Tattoos bought in illenium before stay.' },
         savedgone: { fix: 'The pictures are files in rkltattoo/saved. If that folder was deleted with the old files, put it back from a backup (the console says how many files are missing at start). Keep the saved folder when you update.' },
@@ -227,6 +242,7 @@ window.TG = {
 
     // ---------------------------------------------------------------------------------------------------------
     changelog: [
+        ['1.17.0', 'Ink care: healed tattoos fade a little with time (3 steps); artists do touch-ups (new again) and laser removal in visits (each fades it more, the last takes it off), each with its own price; a saved tattoo only comes off by laser or a cover-up. Booking board: customers book at a studio (body parts, when, the idea), its artists take bookings and the customer is told (also at their next login). Gift vouchers: an item sold in studios that pays for tattoos at artists, the shop and /selftattoo. Walk-in customers: townsfolk with a wish come to studios with an artist on duty and pay by how well the tattoo matches (+ a tip). Lettering shapes: text round a circle, text along a line you draw, two-colour ink (+ 4 text designs). Fixed (from 1.16.0): the payment / question popups showed their text over the whole screen, the keyboard shortcuts and Esc in the studio did nothing, and the name box for an imported font / a saved text design did not open.'],
         ['1.16.0', 'Lettering: 32 new tattoo fonts (script, Old English, old school, Roman, typewriter, marker, dark, medieval: 36 with the old ones), picked from a font list that writes your own words in every font. New text effects: letter spacing, a second outline, a drop shade (distance, direction, colour), a black and grey fade, and a banner behind the words (a ribbon with folded ends or a pennant band) that follows the arc. Text designs: 22 ready-made tattoo letterings (Memorial, Chest arc, Chicano shade, Old school banner, Roman date ...) with your own words, and Roman numerals for dates. Artists save their own text designs and import their own fonts (.ttf / .otf / .woff) for the whole server; both switched and limited in /tattooadmin > Extras > Lettering.'],
         ['1.15.0', 'Six extras, each switched and tuned in game (/tattooadmin > Extras): a flash wall customers browse to pick a design (the artist gets it as Customer\'s pick); Show design: the customer says yes before Finish; fresh tattoos look red and heal over time, with an aftercare cream item; a self tattoo price; artist ratings (stars + a note) and a portfolio of each artist\'s newest work on the hub; crew / gang-only library designs and a Discord sales log. The gizmo can lean a piece now: red / green rings, X / Y / Z in degrees, Fit slope and Level.'],
         ['1.14.2', 'A new admin setting (a checkbox in /tattooadmin > Settings): players can tattoo themselves while no tattoo artist is on duty, their own drawings and pictures too (free; game tattoos at their listed price). /selftattoo or the Tattoo yourself card in /tattoo. Off by default.'],
