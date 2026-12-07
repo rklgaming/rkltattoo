@@ -1,6 +1,6 @@
 /* RKL Car Spray guide - the words and tables (plain data, no game code) */
 window.CG = {
-    version: '1.4.0',
+    version: '1.4.1',
     tebex: '',              // the Tebex page of the script: the download buttons use it when it is filled in
 
     // ---------------------------------------------------------------------------------------------------------
@@ -140,6 +140,7 @@ window.CG = {
 
     // ---------------------------------------------------------------------------------------------------------
     changelog: [
+        ['1.4.1', 'Fix: a strip of a sticker could go missing (often near the bottom of a door): the rays that lay a sticker hit the car's collision shape, and in a gap of it that row hid behind the paint. Narrow dips are now laid straight across, for stickers and liveries; stickers already on cars are fixed without putting them on again. A door left a little ajar no longer cuts its sticker at the seam.'],
         ['1.4.0', 'Liveries: a whole side of the car like a race car (the Car side shape, 4:1). 10 ready designs (Predator, Inferno, Shatter, Venom, Velocity, Storm, Swoosh, Pixel camo, Retro stripes, Tribal) in 8 colour kits, with your race number, team name and a mascot (wolf, panther, eagle, bull); every part stays a layer you can change. On the car it is cut round the wheel arches and at the door seams, and the other side gets a mirrored copy with readable words. New settings Wraps and WrapMaxSize.'],
         ['1.3.0', 'Stickers are laid over the body like real vinyl: they follow the curves of the car (up to 10 x 10 pieces) instead of lying flat. Stickers on doors, the hood and the trunk move with them when they open; a sticker over a door gap is cut at the seam, and a door that breaks off takes its piece with it. Shut the doors, hood and trunk while you aim.'],
         ['1.2.0', '6 racing fonts (Racing Sans One, Russo One, Orbitron, Audiowide, Teko, Bebas Neue; 32 fonts in all) and three new car looks: Sport (team livery), Tech (glowing tuner lettering), Rally (race numbers). Racing now uses Racing Sans One.'],
