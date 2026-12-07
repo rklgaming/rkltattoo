@@ -58,6 +58,7 @@
     <div class="feat">
         <div class="card"><svg><use href="#i-brush"/></svg><div><b>A wrap-shop studio</b><span>Airbrush, big brush, pen, splatter, line, fill, 16 layers, undo. Try it on black, white, red, blue paint or carbon, and see it on a car at its real size.</span></div></div>
         <div class="card"><svg><use href="#i-text"/></svg><div><b>Car lettering &amp; shapes</b><span>32 fonts, one-click looks: Racing, Sport, Tech, Rally, JDM, Lowrider, Hot rod, Drift, Pinstripe, Neon ... 24 shapes: crown, skull, flame, dice, money ...</span></div></div>
+        <div class="card"><svg><use href="#i-image"/></svg><div><b>Liveries</b><span>A whole side like a race car: 10 designs, 8 colour kits, your number, team and mascot. Cut round the wheels and at the doors, mirrored on the other side.</span></div></div>
         <div class="card"><svg><use href="#i-move"/></svg><div><b>Follows the body</b><span>Laid over the curves like real vinyl (up to 10 x 10 pieces). On a door, the hood or the trunk it moves with it when it opens.</span></div></div>
         <div class="card"><svg><use href="#i-redo"/></svg><div><b>Stays with the car</b><span>Kept on plate + model: back from the garage, after a restart, at any speed, the sticker is there.</span></div></div>
         <div class="card"><svg><use href="#i-hand"/></svg><div><b>Whose car</b><span>Owners from your garage table. Only the owner, a wrap shop (mechanic) and admins put stickers on an owned car.</span></div></div>
@@ -115,8 +116,14 @@
         </div>
         <div class="grid g2" style="margin-top:1.2rem;align-items:center">
             <img class="shot" src="img/car_stickers.webp" alt="Shapes on white car paint" loading="lazy">
-            <div class="card"><h3><svg><use href="#i-image"/></svg>24 shapes</h3><p>Crown, skull, heart, star, bolt, flame, spade, dice, 8-ball, eye, lips, arrow, smiley, wings, burst, rose, bomb, spray can, money bag, diamond, ace, dollar, mask, cloud. Click one: it lands on the canvas in its own colours, or press <b>My colour</b> to use your paint colour. Mix them with text and your own drawing.</p><p style="margin-top:.6rem">What you leave empty on the canvas stays see-through on the car: the car's own paint shows round the sticker.</p></div>
+            <div class="card"><h3><svg><use href="#i-image"/></svg>24 shapes + 4 mascots</h3><p>Crown, skull, heart, star, bolt, flame, spade, dice, 8-ball, eye, lips, arrow, smiley, wings, burst, rose, bomb, spray can, money bag, diamond, ace, dollar, mask, cloud, and the racing mascots wolf, panther, eagle and bull. Click one: it lands on the canvas in its own colours, or press <b>My colour</b> to use your paint colour. Mix them with text and your own drawing.</p><p style="margin-top:.6rem">What you leave empty on the canvas stays see-through on the car: the car's own paint shows round the sticker.</p></div>
         </div>
+        <h3 style="margin-top:1.6rem">Liveries: a whole side of the car</h3>
+        <div class="grid g2" style="margin-top:.8rem;align-items:center">
+            <img class="shot" src="img/car_livery.webp" alt="The studio with the Predator livery in the Toxic kit, race number 99, RACING TEAM and the wolf mascot" loading="lazy">
+            <div class="card"><h3><svg><use href="#i-brush"/></svg>Like a race car</h3><p>Pick <b>Car side</b> (or a livery in the <b>Liveries</b> box): the canvas becomes one side of the car (4:1) with the car's outline over it, so you see where the windows, the doors and the wheels are. Pick a colour kit, type your race number and team name, choose a mascot, then click a livery. Every part is a layer: move the number, change the font, paint over it, or draw a livery of your own.</p><p style="margin-top:.6rem">On the car it covers the whole side, is cut round the wheel arches and at the door seams (the doors still open with their piece), and the other side gets a mirrored copy so the words read the right way. A livery always goes under the stickers. Admins: Settings &gt; Wraps, WrapMaxSize.</p></div>
+        </div>
+        <img class="shot" src="img/car_liveries.webp" alt="The 10 liveries on a car: Predator, Inferno, Shatter, Venom, Velocity, Storm, Swoosh, Pixel camo, Retro stripes, Tribal, each in another colour kit" loading="lazy" style="display:block;margin:1rem auto 0;max-width:56rem">
     </div>
 </section>
 
@@ -256,7 +263,7 @@
     <div class="win-body">
         <div class="grid g3">
             <div class="card"><h3><svg><use href="#i-image"/></svg>Pictures</h3><p>Never over the game connection: the page uploads them to the server's own web port and every player downloads only the pictures of cars near them, cached by the browser. A slow route through the game takes over by itself if the port can't be reached.</p></div>
-            <div class="card"><h3><svg><use href="#i-move"/></svg>Only cars near you</h3><p>At join each player gets one short list of which cars have stickers (plate + model), then small updates. A car's stickers are asked for only when that car comes near, a few cars per message, never for cars without stickers. At most 24 stickers are drawn, the 6 closest sharp.</p></div>
+            <div class="card"><h3><svg><use href="#i-move"/></svg>Only cars near you</h3><p>At join each player gets one short list of which cars have stickers (plate + model), then small updates. A car's stickers are asked for only when that car comes near, a few cars per message, never for cars without stickers. At most 24 stickers are drawn, the 6 closest sharp; at most 10 liveries, the 2 closest sharp. A livery is about 2 KB on the wire.</p></div>
             <div class="card"><h3><svg><use href="#i-light"/></svg>Nothing idle</h3><p>No sticker car near you = no drawing loop; the look-around runs every 0.6 s (2 s when nothing is near). A car's position is read once per frame, not per sticker. Server: no loops per player, owners looked up only on stick / scrape. Measure with <code>/carsprayperf</code> and <code>resmon</code>.</p></div>
         </div>
     </div>

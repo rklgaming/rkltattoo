@@ -1,6 +1,6 @@
 /* RKL Car Spray guide - the words and tables (plain data, no game code) */
 window.CG = {
-    version: '1.3.0',
+    version: '1.4.0',
     tebex: '',              // the Tebex page of the script: the download buttons use it when it is filled in
 
     // ---------------------------------------------------------------------------------------------------------
@@ -28,7 +28,7 @@ window.CG = {
         { x: 26, y: 15, t: 'Size and flow', d: 'Size and Flow (how much paint) of the brush. Vinyl never drips, so there is no drips switch here.' },
         { x: 52, y: 15, t: 'Colours', d: '16 colours (Config.Palette) and any colour you like (the big square).' },
         { x: 67, y: 15, t: 'Undo, redo, clear', d: 'Ctrl+Z, Ctrl+Y, or clear everything.' },
-        { x: 38, y: 9, t: 'Shape', d: 'The shape of the sticker: square, 4:3, 3:4, 2:1, 1:2, 3:1 (long ones for a side stripe or the windscreen banner).' },
+        { x: 38, y: 9, t: 'Shape', d: 'The shape of the sticker: square, 4:3, 3:4, 2:1, 1:2, 3:1 (long ones for a side stripe or the windscreen banner), and Car side (4:1): a livery over a whole side of the car.' },
         { x: 65, y: 9, t: 'Preview on car paint', d: 'Try the sticker on black, white, red or blue car paint or carbon (or a clear background). Only a preview: the real car is the one you aim at.' },
         { x: 43, y: 52, t: 'The canvas', d: 'Draw here. A text or picture layer shows a dashed frame: drag it, turn it and size it with the Move tool. What you leave empty stays see-through on the car.' },
         { x: 81.5, y: 21, t: 'Preview on a car', d: 'Your sticker on the side of a sports car at its real size (the size from On the car) in the paint picked at Preview on. Click the car to move the sticker. Only a preview: the real spot is where you aim.' },
@@ -51,6 +51,7 @@ window.CG = {
         ['Shift + wheel, or Q / E', 'Turn the sticker.'],
         ['Left click / Enter', 'Put it on: the squeegee (or the can in the spray style), with its sound. Takes StickTime + StickPerM2 per m².'],
         ['Right click / Backspace / Esc', 'Cancel: nothing goes on and the roll is not used. Walking off or the car driving off while you stick cancels too.'],
+        ['A livery (Car side)', 'Look at the side of the car: it covers the whole side, cut round the wheel arches and at the door seams (the doors still open with their piece). The other side gets a mirrored copy, so the words read the right way. Mouse wheel = length (up to WrapMaxSize, 6 m). It always goes under the stickers.'],
         ['Curves and doors', 'The sticker follows the curves of the car (up to 10 x 10 pieces: fenders, bumpers, the bulge of the hood) instead of lying flat. On a door, the hood or the trunk it moves with that part when it opens; over a door gap it is cut at the seam. Shut the doors, hood and trunk before you aim. Stickers over stickers stack in the order they went on.'],
     ],
 
@@ -79,6 +80,7 @@ window.CG = {
         { k: 'Style', v: "'sticker'", d: "'sticker' = vinyl + squeegee, 'spray' = spray can + mist." },
         { k: 'MaxPerVehicle / MaxPerPlayer / MaxTotal', v: '8 / 30 / 5000', d: 'Stickers on one car / one character can have on cars (admins: no limit) / on the whole server.' },
         { k: 'MinSize / MaxSize', v: '0.1 / 1.5 m', d: 'The long side of a sticker.' },
+        { k: 'Wraps / WrapMaxSize', v: 'on / 6 m', d: 'Liveries (a whole side of a car, the studio\'s Liveries) and how long one may be. Off: players can not put liveries on (admins still can).' },
         { k: 'StickTime / StickPerM2', v: '3 s / 2 s', d: 'Seconds to put on a 1 m sticker, plus seconds per square metre.' },
         { k: 'Cooldown', v: '10 s', d: 'Between two stickers of one player.' },
         { k: 'LifetimeDays', v: '0', d: 'Every sticker is gone after this many days (0 = it stays until removed).' },
@@ -94,9 +96,9 @@ window.CG = {
         { k: 'Winding / DoubleSided', v: "'ccw' / off", d: 'Only if stickers are invisible on your game build: Winding \'cw\' (DoubleSided only to test, it costs 2x).' },
         { k: 'Haze / HazeSize', v: '0.3 / 1.8', d: 'Spray style: a soft cloud in the paint\'s colour round the spray jet.' },
         { k: 'Sound / SoundVolume / SoundRange', v: 'on / 0.7 / 20 m', d: 'The peel, the squeegee, the scraper (or the can and its hiss), made in the page; others hear them by distance and side.' },
-        { k: 'Config.Limits', v: '700 KB, 1024 px ...', d: 'Config only: picture size, canvas, 16 layers, 6 pictures per design, 8 recent stickers, 40 crew designs, 5 stickers on top of each other, up to 10 x 10 pieces on curved panels (Grid).' },
-        { k: 'Config.Texture', v: '512 / 128 / 24 MB', d: 'Sharp and far picture sizes, the picture cache in the drawing page.' },
-        { k: 'Config.Aim', v: 'Reach 3 m ...', d: 'Aiming: reach, how far a sticker may bend (MaxDepth), the size of the pieces it is laid with (Cell 7 cm), stickers moving with doors / hood / trunk (Parts), facing, the car must stand still (MaxSpeed 0.5 m/s).' },
+        { k: 'Config.Limits', v: '700 KB, 1024 px ...', d: 'Config only: picture size, canvas, 16 layers, 6 pictures per design, 8 recent stickers, 40 crew designs, 5 stickers on top of each other, up to 10 x 10 pieces on curved panels (Grid), up to 48 x 16 pieces for a livery (WrapGrid, WrapRows).' },
+        { k: 'Config.Texture', v: '512 / 128 / 24 MB', d: 'Sharp and far picture sizes, the picture cache in the drawing page. Liveries: Wrap 1024 x 256 close up, WrapFar 512 x 128, at most WrapMax (10) drawn and WrapSharp (2) sharp.' },
+        { k: 'Config.Aim', v: 'Reach 3 m ...', d: 'Aiming: reach, how far a sticker may bend (MaxDepth), the size of the pieces it is laid with (Cell 7 cm), stickers moving with doors / hood / trunk (Parts), facing, the car must stand still (MaxSpeed 0.5 m/s). Liveries: WrapCell (14 cm pieces), WrapDepth (0.9 m), ArchGap (7 cm round the tyres), WrapOffset.' },
         { k: 'Config.Sync', v: 'Scan 600 ms ...', d: 'How often the cars near you are looked at, cars per message, cars remembered after they drive off.' },
     ],
 
@@ -118,13 +120,14 @@ window.CG = {
         invisible: { fix: 'Some game builds draw the other side of a surface: /carsprayadmin > Settings > Winding: cw. To test, switch DoubleSided on (it costs twice as much: switch it off again). Too far? Only stickers within DrawDistance (40 m) and the nearest MaxDrawn (24) are drawn: /carsprayperf shows what is drawn.' },
         web: { fix: 'Pictures go through the server\'s own web port (the port players join on, usually 30120): http://<server>/rklcarspray/... It must be reachable from players\' PCs. Behind a proxy / domain: set Config.HttpBase. When the port is blocked a slow route through the game takes over by itself.' },
         cant: { q: 'What does the message say?', a: [
-            ['This is not your car', 'notyours'], ['Only cars someone owns', 'onlyowned'], ['You need a sticker roll', 'roll'], ['The car must stand still / aim at a car', 'aim'], ['No room for more stickers / wait', 'limit'], ['Not shared with other players', 'local'],
+            ['This is not your car', 'notyours'], ['Only cars someone owns', 'onlyowned'], ['You need a sticker roll', 'roll'], ['The car must stand still / aim at a car', 'aim'], ['No room for more stickers / wait', 'limit'], ['Not shared with other players', 'local'], ['Look at the side of the car / liveries are off', 'livery'],
         ] },
         notyours: { fix: 'OwnerOnly is on: a car someone owns only gets stickers from its owner, from players with a StickJobs job (mechanic) and from admins. Want a wrap shop? Give its workers that job, or add the job to StickJobs in /carsprayadmin > Settings. Check who the server thinks owns the car: rklcarspray owner <plate> in the console.' },
         onlyowned: { fix: 'Unowned is off: cars nobody owns (locals, rentals, stolen cars) can not get stickers. Turn Unowned on in /carsprayadmin > Settings (those stickers come off after UnownedHours).' },
         roll: { fix: 'Players need a Sticker Roll (Config.Item.Name) in their inventory: add the items (see Install) and sell them in a shop. A roll holds StickerUses (3) stickers. No items wanted: Config.Item.Required = false.' },
         aim: { fix: 'Stand next to the car (reach 3 m) and look at the face of a panel. The car must stand still. Doors, the hood and the trunk must be shut while you aim. A sticker that would wrap round a sharp corner, hang off the car or bend deeper than Config.Aim.MaxDepth is refused: make it smaller with the mouse wheel or move it.' },
         limit: { fix: 'MaxPerVehicle (8 on one car), MaxPerPlayer (30 at once: remove old ones with /mystickers), MaxTotal (5000 on the server) or the Cooldown (10 s). All in /carsprayadmin > Settings.' },
+        livery: { fix: 'A livery covers a whole side: aim at the side of the car, not the front, back or roof. "Liveries are turned off": Settings > Wraps is off for players (admins can still put them on). The wheel arches come from the car model\'s wheel bones; a model without them gets the livery uncut. Too long for a small car? Mouse wheel = length.' },
         local: { fix: 'The car only exists for you (a local car the server can not see), or it has no plate the server can read. Stickers need a car every player sees: a spawned or owned car.' },
         scrape: { fix: 'Your own stickers and the ones on your own car come off by hand (OwnerRemove on). Anything else needs the Sticker Scraper item; on a car someone else owns you also need a ScrapeJobs job (mechanic, police). Admins scrape anything. Or remove them from /mystickers or /carstickers.' },
         gone: { fix: 'A sticker is kept on the plate + model of the car. A new plate (a plate changer or fake plate) hides it until the old plate is back: plate scripts should call exports.rklcarspray:PlateChanged. Stickers on cars nobody owns go after UnownedHours (24); every sticker goes after LifetimeDays if it is set. Keep the saved folder when you update.' },
@@ -137,6 +140,7 @@ window.CG = {
 
     // ---------------------------------------------------------------------------------------------------------
     changelog: [
+        ['1.4.0', 'Liveries: a whole side of the car like a race car (the Car side shape, 4:1). 10 ready designs (Predator, Inferno, Shatter, Venom, Velocity, Storm, Swoosh, Pixel camo, Retro stripes, Tribal) in 8 colour kits, with your race number, team name and a mascot (wolf, panther, eagle, bull); every part stays a layer you can change. On the car it is cut round the wheel arches and at the door seams, and the other side gets a mirrored copy with readable words. New settings Wraps and WrapMaxSize.'],
         ['1.3.0', 'Stickers are laid over the body like real vinyl: they follow the curves of the car (up to 10 x 10 pieces) instead of lying flat. Stickers on doors, the hood and the trunk move with them when they open; a sticker over a door gap is cut at the seam, and a door that breaks off takes its piece with it. Shut the doors, hood and trunk while you aim.'],
         ['1.2.0', '6 racing fonts (Racing Sans One, Russo One, Orbitron, Audiowide, Teko, Bebas Neue; 32 fonts in all) and three new car looks: Sport (team livery), Tech (glowing tuner lettering), Rally (race numbers). Racing now uses Racing Sans One.'],
         ['1.1.0', 'The studio looks like a wrap shop (carbon panels, chequered-flag strips, a vinyl cutting mat, licence plates in the lists). Preview on a car: the sticker on a sports car at its real size in the chosen paint; click the car to move it. 18 new car lettering fonts and car looks (Racing, JDM, Lowrider, Hot rod, Drift, Stencil, Pinstripe, Neon). Vinyl tool names (Airbrush, Big brush, Pen); vinyl never drips.'],
