@@ -1,6 +1,6 @@
 /* RKL Car Spray guide - the words and tables (plain data, no game code) */
 window.CG = {
-    version: '1.4.1',
+    version: '1.4.2',
     tebex: '',              // the Tebex page of the script: the download buttons use it when it is filled in
 
     // ---------------------------------------------------------------------------------------------------------
@@ -92,7 +92,7 @@ window.CG = {
         { k: 'DrawDistance / MaxDrawn', v: '40 m / 24', d: 'What each player draws: the nearest stickers.' },
         { k: 'SharpDistance / MaxSharp', v: '10 m / 6', d: 'Close stickers use the sharp 512 px picture, the rest 128 px.' },
         { k: 'NightShade', v: '0.5', d: 'Stickers follow the light: brightness at midnight.' },
-        { k: 'Lead', v: '1.0', d: 'Fast cars: the sticker is drawn a frame ahead so it does not trail behind the car (0 = off).' },
+        { k: 'Lead', v: '1.0', d: 'Moving cars: the sticker is drawn where the car will be this frame (its speed and its turn), so it does not shake or trail behind the car (0 = off).' },
         { k: 'DepthBias', v: '0.03 m', d: 'Always on the paint: stickers are drawn this much towards the camera (they stay on the same spot of the screen) so the paint never covers bits of them on round parts. Raise it if bits still hide on one car model, lower it if stickers show over a door handle (0 = off).' },
         { k: 'Winding / DoubleSided', v: "'ccw' / off", d: 'Only if stickers are invisible on your game build: Winding \'cw\' (DoubleSided only to test, it costs 2x).' },
         { k: 'Haze / HazeSize', v: '0.3 / 1.8', d: 'Spray style: a soft cloud in the paint\'s colour round the spray jet.' },
@@ -112,7 +112,7 @@ window.CG = {
             ['I can not put a sticker on this car', 'cant'],
             ['I can not scrape a sticker off', 'scrape'],
             ['The sticker is gone from my car', 'gone'],
-            ['The sticker trails behind a fast car', 'lead'],
+            ['The sticker shakes or trails behind a moving car', 'lead'],
             ['The squeegee or the scraper sits wrong in the hand', 'hand'],
             ['A crew design does not show for the gang', 'crew'],
             ['I hear no sound', 'sound'],
@@ -132,7 +132,7 @@ window.CG = {
         local: { fix: 'The car only exists for you (a local car the server can not see), or it has no plate the server can read. Stickers need a car every player sees: a spawned or owned car.' },
         scrape: { fix: 'Your own stickers and the ones on your own car come off by hand (OwnerRemove on). Anything else needs the Sticker Scraper item; on a car someone else owns you also need a ScrapeJobs job (mechanic, police). Admins scrape anything. Or remove them from /mystickers or /carstickers.' },
         gone: { fix: 'A sticker is kept on the plate + model of the car. A new plate (a plate changer or fake plate) hides it until the old plate is back: plate scripts should call exports.rklcarspray:PlateChanged. Stickers on cars nobody owns go after UnownedHours (24); every sticker goes after LifetimeDays if it is set. Keep the saved folder when you update.' },
-        lead: { fix: 'Lead draws the sticker ahead by the car\'s speed so it stays on the paint at high speed. Raise or lower Lead in /carsprayadmin > Settings (1.0 by default, 0 = off) and watch a fast car.' },
+        lead: { fix: 'Update to 1.4.2 or newer: the sticker is drawn where the car will be, moved with its speed and turned with its turn. Lead in /carsprayadmin > Settings sets how far ahead (1.0 = right, 0 = off); watch a car in a bend.' },
         hand: { fix: 'Admins: /carsprayhand moves the squeegee, the can, the mist and the scraper live; Save keeps it for everyone (Settings SqueegeePos / ScraperPos / CanPos ...).' },
         crew: { fix: 'The player must be in the design\'s crew: a gang or job from your gang system (Config.Gangs). Check with rklcarspray crews <id> in the console. A gang script we do not read by itself: fill Gangs.Custom in server/gangs.lua or call exports.rklcarspray:SetPlayerCrew. Extra members: add_ace identifier.license:xxxx rklcarspray.crew.<crew> allow.' },
         sound: { fix: 'The sounds are made in the page (Web Audio), no files. Check Settings > Sound on, SoundVolume (0.7) and SoundRange (20 m for others). FiveM\'s own volume for the NUI / browser counts too.' },
@@ -141,6 +141,7 @@ window.CG = {
 
     // ---------------------------------------------------------------------------------------------------------
     changelog: [
+        ['1.4.2', 'Fix: stickers and liveries shook on a moving car and when the view changed. A sticker is drawn where the car will be this frame: moved with its speed at every speed (before only above 2 m/s, so it jumped about 3 cm when a car went past that) and now also turned with the turn the car itself makes in bends and over bumps. The camera used by DepthBias is moved ahead the same way. A sticker right at SharpDistance no longer flips between the sharp and the small picture.'],
         ['1.4.1', 'Stickers sit on the paint of every part (hood, fenders, bumpers, doors, roof, trunk): each point is drawn a few cm towards the camera on the same line, so it stays on the same spot of the screen but the paint can no longer cover bits of it (new setting DepthBias, 3 cm). Fix: a strip of a sticker could go missing (often near the bottom of a door): the rays that lay a sticker hit the collision shape of the car, and in a gap of it that row hid behind the paint. Narrow dips are now laid straight across, for stickers and liveries; stickers already on cars are fixed without putting them on again. A door left a little ajar no longer cuts its sticker at the seam.'],
         ['1.4.0', 'Liveries: a whole side of the car like a race car (the Car side shape, 4:1). 10 ready designs (Predator, Inferno, Shatter, Venom, Velocity, Storm, Swoosh, Pixel camo, Retro stripes, Tribal) in 8 colour kits, with your race number, team name and a mascot (wolf, panther, eagle, bull); every part stays a layer you can change. On the car it is cut round the wheel arches and at the door seams, and the other side gets a mirrored copy with readable words. New settings Wraps and WrapMaxSize.'],
         ['1.3.0', 'Stickers are laid over the body like real vinyl: they follow the curves of the car (up to 10 x 10 pieces) instead of lying flat. Stickers on doors, the hood and the trunk move with them when they open; a sticker over a door gap is cut at the seam, and a door that breaks off takes its piece with it. Shut the doors, hood and trunk while you aim.'],
